@@ -1,5 +1,5 @@
 """
-Official Evaluation Utilities for HaSpeeDe-2 Benchmark.
+Official Evaluation Utilities for HaSpeeDe-2 Benchmark (EVALITA 2020).
 Computes Macro-F1 (primary metric), per-class F1, Precision, Recall, and Confusion Matrices.
 """
 
@@ -10,7 +10,7 @@ from sklearn.metrics import f1_score, precision_recall_fscore_support, confusion
 
 def compute_official_metrics(y_true: Sequence[int], y_pred: Sequence[int], task_name: str = "Task") -> Dict[str, Any]:
     """
-    Calcola la metrica primaria ufficiale (Macro-F1) e le metriche secondarie.
+    Computes official Macro-F1 along with secondary classification metrics.
     """
     y_true = np.asarray(y_true)
     y_pred = np.asarray(y_pred)
@@ -42,6 +42,9 @@ def compute_official_metrics(y_true: Sequence[int], y_pred: Sequence[int], task_
 
 
 def print_metrics_summary(report: Dict[str, Any]):
+    """
+    Prints a formatted summary of classification metrics.
+    """
     print(f"\n{'=' * 45}")
     print(f"EVALUATION RESULTS: {report['task']}")
     print(f"{'=' * 45}")

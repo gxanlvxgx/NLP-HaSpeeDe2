@@ -1,6 +1,6 @@
 """
-Data Ingestion, Sanity Check and Stratified Splitting for HaSpeeDe-2 (EVALITA 2020).
-Uses the official Hugging Face EVALITA benchmark repository (evalitahf/hatespeech_detection).
+Data Ingestion, Sanity Check, and Stratified Splitting for HaSpeeDe-2 (EVALITA 2020).
+Uses the official Hugging Face benchmark repository (evalitahf/hatespeech_detection).
 Guarantees zero data leakage and strict experimental reproducibility.
 """
 
@@ -20,18 +20,18 @@ def fetch_and_prepare_haspeede2():
     os.makedirs(PROCESSED_DATA_DIR, exist_ok=True)
 
     print("[*] Loading official EVALITA 2020 HaSpeeDe-2 dataset from Hugging Face...")
-    # I tre split ufficiali: dev (train), test_tweets (in-domain), test_news (out-of-domain)
+    # Official benchmark splits: dev (train), test_tweets (in-domain), test_news (out-of-domain)
     hf_dataset = load_dataset("evalitahf/hatespeech_detection")
 
-    print("[+] Dataset loaded successfully from Hugging Face.")
+    print("[+] Dataset loaded successfully.")
     print("Available splits:", list(hf_dataset.keys()))
 
-    # Converti in DataFrame Pandas
+    # Convert HF datasets to Pandas DataFrames
     df_raw_train = hf_dataset["dev"].to_pandas()
     df_test_tw = hf_dataset["test_tweets"].to_pandas()
     df_test_news = hf_dataset["test_news"].to_pandas()
 
-    # Normalizza i nomi delle colonne: usa sempre 'text', 'hs', 'stereotype'
+    # Standardize column naming: enforce 'text', 'hs', 'stereotype'
     for df in [df_raw_train, df_test_tw, df_test_news]:
         if "full_text" in df.columns and "text" not in df.columns:
             df.rename(columns={"full_text": "text"}, inplace=True)
@@ -39,7 +39,7 @@ def fetch_and_prepare_haspeede2():
         df["hs"] = df["hs"].astype(int)
         df["stereotype"] = df["stereotype"].astype(int)
 
-    # Salvataggio raw per tracciabilità
+    # Cache raw downloads locally for auditability
     df_raw_train.to_csv(os.path.join(RAW_DATA_DIR, "train_raw.tsv"), sep="\t", index=False)
     df_test_tw.to_csv(os.path.join(RAW_DATA_DIR, "test_tw_raw.tsv"), sep="\t", index=False)
     df_test_news.to_csv(os.path.join(RAW_DATA_DIR, "test_news_raw.tsv"), sep="\t", index=False)
@@ -52,7 +52,7 @@ def fetch_and_prepare_haspeede2():
     print(f"Total out-of-domain test samples (News): {len(df_test_news)}")
     print(f"\nMissing values in training set:\n{df_raw_train.isnull().sum()}")
 
-    # Controllo duplicati testuali nel train
+    # Check for duplicate texts within the training partition
     dup_count = df_raw_train.duplicated(subset=["text"]).sum()
     print(f"Duplicate text instances in raw train: {dup_count}")
 
@@ -67,8 +67,7 @@ def fetch_and_prepare_haspeede2():
     print("\n[Contingency Matrix: HS vs Stereotype (Training Set)]")
     print(pd.crosstab(df_raw_train["hs"], df_raw_train["stereotype"], margins=True))
 
-    # Partizionamento stratificato 80/20 sul train set ufficiale
-    # Usiamo la combinazione (HS, Stereotipo) per preservare la correlazione nei due split
+    # Stratify across joint distribution (HS x Stereotype) to preserve joint frequencies
     df_raw_train["joint_strata"] = (
         df_raw_train["hs"].astype(str) + "_" + df_raw_train["stereotype"].astype(str)
     )
@@ -84,7 +83,7 @@ def fetch_and_prepare_haspeede2():
     train_df = train_df.drop(columns=["joint_strata"]).reset_index(drop=True)
     val_df = val_df.drop(columns=["joint_strata"]).reset_index(drop=True)
 
-    # Salvataggio split definitivi in data/processed
+    # Export finalized preprocessed splits
     train_out = os.path.join(PROCESSED_DATA_DIR, "train_split.tsv")
     val_out = os.path.join(PROCESSED_DATA_DIR, "val_split.tsv")
     test_tw_out = os.path.join(PROCESSED_DATA_DIR, "test_tw.tsv")
