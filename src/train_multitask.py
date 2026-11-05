@@ -1,7 +1,7 @@
 """
 Multi-Task Learning (MTL) Experiment for EVALITA 2020 HaSpeeDe-2.
 Architecture: Shared Transformer Backbone + Dual Task Classification Heads.
-Jointly optimizes Task A (Hate Speech) and Task B (Stereotype).
+Supports optional social media text preprocessing.
 """
 
 import os
@@ -15,6 +15,7 @@ from torch.utils.data import Dataset, DataLoader
 from transformers import AutoTokenizer, AutoModel, get_linear_schedule_with_warmup, set_seed
 
 from evaluate import compute_official_metrics, print_metrics_summary
+from preprocess import preprocess_tweet
 
 PROCESSED_DIR = "data/processed"
 RESULTS_DIR = "results/metrics"
@@ -63,7 +64,6 @@ class MultiTaskTransformer(nn.Module):
             kwargs["token_type_ids"] = token_type_ids
 
         outputs = self.encoder(**kwargs)
-        # Use first token representation ([CLS] or <s>)
         cls_rep = outputs.last_hidden_state[:, 0, :]
         cls_rep = self.dropout(cls_rep)
 
@@ -120,25 +120,37 @@ def train_multitask(
     epochs: int = 4,
     batch_size: int = 32,
     learning_rate: float = 2e-5,
-    seed: int = 42
+    seed: int = 42,
+    do_preprocess: bool = False,
 ):
     set_seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    preprocess_tag = "PREPROCESSED" if do_preprocess else "RAW"
     print(f"\n{'=' * 65}")
-    print(f"MULTI-TASK TRAINING: {model_name} | DEVICE: {device}")
+    print(f"MULTI-TASK TRAINING: {model_name} | TEXT: {preprocess_tag} | DEVICE: {device}")
     print(f"{'=' * 65}")
 
     # 1. Load Data
     df_train = pd.read_csv(os.path.join(PROCESSED_DIR, "train_split.tsv"), sep="\t")
     df_val = pd.read_csv(os.path.join(PROCESSED_DIR, "val_split.tsv"), sep="\t")
 
+    train_texts = df_train["text"].values
+    val_texts = df_val["text"].values
+
+    if do_preprocess:
+        print("[*] Applying social media text normalization ([USER], [URL], hashtags)...")
+        train_texts = [preprocess_tweet(t) for t in train_texts]
+        val_texts = [preprocess_tweet(t) for t in val_texts]
+        print(f"Sample preprocessed text:\n  -> Original:     {df_train['text'].values[0]}")
+        print(f"  -> Normalized:   {train_texts[0]}")
+
     tokenizer = AutoTokenizer.from_pretrained(model_name)
 
     train_dataset = MultiTaskDataset(
-        df_train["text"].values, df_train["hs"].values, df_train["stereotype"].values, tokenizer
+        train_texts, df_train["hs"].values, df_train["stereotype"].values, tokenizer
     )
     val_dataset = MultiTaskDataset(
-        df_val["text"].values, df_val["hs"].values, df_val["stereotype"].values, tokenizer
+        val_texts, df_val["hs"].values, df_val["stereotype"].values, tokenizer
     )
 
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
@@ -159,7 +171,8 @@ def train_multitask(
     best_combined_f1 = -1.0
     best_results = None
     model_slug = model_name.split("/")[-1]
-    best_model_path = os.path.join(CHECKPOINTS_DIR, f"multitask_{model_slug}_best.pt")
+    suffix = "_preprocessed" if do_preprocess else ""
+    best_model_path = os.path.join(CHECKPOINTS_DIR, f"multitask_{model_slug}{suffix}_best.pt")
 
     print(f"[*] Training for {epochs} epochs ({total_steps} total steps)...")
 
@@ -208,6 +221,7 @@ def train_multitask(
             best_combined_f1 = combined_f1
             best_results = {
                 "epoch": epoch,
+                "preprocessing": do_preprocess,
                 "combined_macro_f1": float(combined_f1),
                 "hs": metrics_hs,
                 "stereotype": metrics_st,
@@ -217,7 +231,7 @@ def train_multitask(
 
     # Final summary display
     print("\n" + "=" * 60)
-    print(f"BEST MULTI-TASK EVALUATION: {model_name} (Epoch {best_results['epoch']})")
+    print(f"BEST MULTI-TASK ({preprocess_tag}): {model_name} (Epoch {best_results['epoch']})")
     print("=" * 60)
     print(f"Combined Mean Macro-F1: {best_results['combined_macro_f1']:.4f}")
     print_metrics_summary(best_results["hs"])
@@ -225,21 +239,21 @@ def train_multitask(
 
     # Export metrics JSON
     os.makedirs(RESULTS_DIR, exist_ok=True)
-    out_file = os.path.join(RESULTS_DIR, f"multitask_{model_slug}_val.json")
+    out_file = os.path.join(RESULTS_DIR, f"multitask_{model_slug}{suffix}_val.json")
     with open(out_file, "w", encoding="utf-8") as f:
         json.dump(best_results, f, indent=4)
-    print(f"[+] Multi-task metrics successfully saved to: {out_file}")
+    print(f"[+] Metrics successfully saved to: {out_file}")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Multi-Task Transformer Training for HaSpeeDe-2")
+    parser = argparse.ArgumentParser(description="Multi-Task Transformer Training with Preprocessing")
     parser.add_argument(
         "--model_name",
         type=str,
-        default="dbmdz/bert-base-italian-xxl-uncased",
+        default="Musixmatch/umberto-commoncrawl-cased-v1",
         choices=[
-            "dbmdz/bert-base-italian-xxl-uncased",
             "Musixmatch/umberto-commoncrawl-cased-v1",
+            "dbmdz/bert-base-italian-xxl-uncased",
             "dbmdz/bert-base-italian-xxl-cased"
         ],
         help="Pretrained Hugging Face model identifier",
@@ -248,6 +262,7 @@ def main():
     parser.add_argument("--batch_size", type=int, default=32, help="Batch size")
     parser.add_argument("--lr", type=float, default=2e-5, help="Learning rate")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
+    parser.add_argument("--preprocess", action="store_true", help="Apply Twitter social normalization")
     args = parser.parse_args()
 
     train_multitask(
@@ -255,7 +270,8 @@ def main():
         epochs=args.epochs,
         batch_size=args.batch_size,
         learning_rate=args.lr,
-        seed=args.seed
+        seed=args.seed,
+        do_preprocess=args.preprocess,
     )
 
 
