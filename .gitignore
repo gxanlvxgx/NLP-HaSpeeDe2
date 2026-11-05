@@ -1,14 +1,31 @@
-.venv/
+# Virtual Environment
 venv/
+.venv/
+env/
+ENV/
+
+# Python cache
 __pycache__/
-*.pyc
-.pytest_cache/
+*.py[cod]
+*$py.class
+*.so
+
+# Jupyter Notebook checkpoints
 .ipynb_checkpoints/
-.env
-.env.*
-!.env.example
-data/
-datasets/
+
+# Data/Checkpoint
+data/raw/
+data/processed/
 checkpoints/
 models/
-wandb/
+results/predictions/
+results/figures/
+*.pt
+*.bin
+*.safetensors
+
+# OS & IDE
+.DS_Store
+.vscode/
+.idea/
+*.log
