@@ -1,0 +1,63 @@
+{
+    "model": "TF-IDF (word 1-2 + char 2-5) + LinearSVC",
+    "task_a_hs": {
+        "best_c": 0.1,
+        "metrics": {
+            "task": "Task A - Hate Speech (C=0.1)",
+            "macro_f1": 0.7979621165344101,
+            "accuracy": 0.8019005847953217,
+            "class_0": {
+                "precision": 0.8655913978494624,
+                "recall": 0.7901840490797546,
+                "f1": 0.826170622193714,
+                "support": 815
+            },
+            "class_1": {
+                "precision": 0.7259615384615384,
+                "recall": 0.8191681735985533,
+                "f1": 0.7697536108751062,
+                "support": 553
+            },
+            "confusion_matrix": [
+                [
+                    644,
+                    171
+                ],
+                [
+                    100,
+                    453
+                ]
+            ]
+        }
+    },
+    "task_b_stereotype": {
+        "best_c": 0.1,
+        "metrics": {
+            "task": "Task B - Stereotype (C=0.1)",
+            "macro_f1": 0.7272915355637354,
+            "accuracy": 0.72953216374269,
+            "class_0": {
+                "precision": 0.7653478854024557,
+                "recall": 0.7391304347826086,
+                "f1": 0.7520107238605898,
+                "support": 759
+            },
+            "class_1": {
+                "precision": 0.6881889763779527,
+                "recall": 0.7175697865353038,
+                "f1": 0.702572347266881,
+                "support": 609
+            },
+            "confusion_matrix": [
+                [
+                    561,
+                    198
+                ],
+                [
+                    172,
+                    437
+                ]
+            ]
+        }
+    }
+}
