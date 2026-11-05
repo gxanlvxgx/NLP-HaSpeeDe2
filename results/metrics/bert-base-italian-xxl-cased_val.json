@@ -1,0 +1,56 @@
+{
+    "hs": {
+        "task": "dbmdz/bert-base-italian-xxl-cased on Task A - Hate Speech",
+        "macro_f1": 0.7917531315520671,
+        "accuracy": 0.8033625730994152,
+        "class_0": {
+            "precision": 0.8116438356164384,
+            "recall": 0.8723926380368098,
+            "f1": 0.8409225310467179,
+            "support": 815
+        },
+        "class_1": {
+            "precision": 0.7886178861788617,
+            "recall": 0.701627486437613,
+            "f1": 0.7425837320574162,
+            "support": 553
+        },
+        "confusion_matrix": [
+            [
+                711,
+                104
+            ],
+            [
+                165,
+                388
+            ]
+        ]
+    },
+    "stereotype": {
+        "task": "dbmdz/bert-base-italian-xxl-cased on Task B - Stereotype",
+        "macro_f1": 0.7356981394540081,
+        "accuracy": 0.7368421052631579,
+        "class_0": {
+            "precision": 0.7854077253218884,
+            "recall": 0.7233201581027668,
+            "f1": 0.7530864197530864,
+            "support": 759
+        },
+        "class_1": {
+            "precision": 0.6860986547085202,
+            "recall": 0.7536945812807881,
+            "f1": 0.7183098591549296,
+            "support": 609
+        },
+        "confusion_matrix": [
+            [
+                549,
+                210
+            ],
+            [
+                150,
+                459
+            ]
+        ]
+    }
+}
