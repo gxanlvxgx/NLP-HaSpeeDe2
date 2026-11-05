@@ -1,0 +1,196 @@
+"""
+Experiment 3: Large Language Model In-Context Learning for EVALITA 2020 HaSpeeDe-2.
+Evaluates Zero-Shot and Balanced Few-Shot Prompting using Ollama (Llama-3.1-8B-Instruct).
+Enforces structured JSON output and strict zero data leakage.
+"""
+
+import os
+import json
+import argparse
+import time
+import requests
+import pandas as pd
+import numpy as np
+from tqdm import tqdm
+
+from evaluate import compute_official_metrics, print_metrics_summary
+
+PROCESSED_DIR = "data/processed"
+RESULTS_DIR = "results/metrics"
+PREDICTIONS_DIR = "results/predictions"
+OLLAMA_API_URL = "http://localhost:11434/api/chat"
+
+SYSTEM_PROMPT = """You are an expert computational linguist specializing in Italian social media analysis and hate speech detection.
+Your task is to classify Italian tweets according to the official EVALITA 2020 HaSpeeDe-2 guidelines for two distinct binary tasks:
+
+Task A - Hate Speech (hs):
+- Label 1: The text contains hate speech, violent language, insults, harassment, or incitement to hatred against protected groups or individuals based on nationality, ethnicity, religion, or gender.
+- Label 0: The text does NOT contain hate speech.
+
+Task B - Stereotype (stereotype):
+- Label 1: The text promotes, expresses, or perpetuates generic stereotypes, prejudices, or oversimplified preconceptions about social groups (even without vulgar insults).
+- Label 0: The text does NOT contain stereotypes.
+
+Output format requirement:
+You MUST reply with ONLY a valid JSON object containing exactly two integer keys:
+{"hs": <0 or 1>, "stereotype": <0 or 1>}
+Do not include any explanation, markdown formatting, or preamble."""
+
+
+def select_balanced_few_shot_examples(train_path: str, seed: int = 42) -> list:
+    """
+    Selects 4 balanced few-shot examples (one for each joint combination of HS and Stereotype)
+    strictly from the training partition to ensure zero data leakage.
+    """
+    df_train = pd.read_csv(train_path, sep="\t")
+    examples = []
+
+    # One example for each quadrant: (0,0), (0,1), (1,0), (1,1)
+    for hs_val in [0, 1]:
+        for st_val in [0, 1]:
+            subset = df_train[(df_train["hs"] == hs_val) & (df_train["stereotype"] == st_val)]
+            if len(subset) > 0:
+                sampled = subset.sample(n=1, random_state=seed).iloc[0]
+                examples.append({
+                    "text": str(sampled["text"]).strip(),
+                    "hs": int(hs_val),
+                    "stereotype": int(st_val)
+                })
+    return examples
+
+
+def query_ollama(messages: list, model: str = "llama3.1:8b", timeout: int = 60) -> dict:
+    """Sends a chat completion request to the local Ollama instance with JSON format enforcement."""
+    payload = {
+        "model": model,
+        "messages": messages,
+        "format": "json",
+        "stream": False,
+        "options": {
+            "temperature": 0.0,
+            "seed": 42
+        }
+    }
+
+    try:
+        response = requests.post(OLLAMA_API_URL, json=payload, timeout=timeout)
+        response.raise_for_status()
+        res_json = response.json()
+        raw_content = res_json.get("message", {}).get("content", "{}")
+        parsed = json.loads(raw_content)
+        
+        # Validate output schema
+        hs = int(parsed.get("hs", 0))
+        st = int(parsed.get("stereotype", 0))
+        return {"hs": 1 if hs >= 1 else 0, "stereotype": 1 if st >= 1 else 0}
+    except Exception as e:
+        # Fallback in case of parsing or connection glitch
+        return {"hs": 0, "stereotype": 0, "error": str(e)}
+
+
+def build_prompt_messages(tweet_text: str, mode: str, few_shot_examples: list = None) -> list:
+    """Constructs the message history according to zero-shot or few-shot mode."""
+    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+
+    if mode == "few_shot" and few_shot_examples:
+        for ex in few_shot_examples:
+            messages.append({"role": "user", "content": f"Tweet: \"{ex['text']}\""})
+            messages.append({"role": "assistant", "content": json.dumps({"hs": ex["hs"], "stereotype": ex["stereotype"]})})
+
+    messages.append({"role": "user", "content": f"Tweet: \"{tweet_text}\""})
+    return messages
+
+
+def run_llm_evaluation(mode: str = "zero_shot", model_name: str = "llama3.1:8b", limit: int = None):
+    print(f"\n{'=' * 65}")
+    print(f"RUNNING LLM EVALUATION: {model_name.upper()} | MODE: {mode.upper()}")
+    print(f"{'=' * 65}")
+
+    val_path = os.path.join(PROCESSED_DIR, "val_split.tsv")
+    train_path = os.path.join(PROCESSED_DIR, "train_split.tsv")
+
+    df_val = pd.read_csv(val_path, sep="\t")
+    if limit is not None and limit > 0:
+        print(f"[*] Limiting evaluation to first {limit} samples (dry run)...")
+        df_val = df_val.head(limit).copy()
+
+    few_shot_examples = None
+    if mode == "few_shot":
+        few_shot_examples = select_balanced_few_shot_examples(train_path)
+        print(f"[*] Loaded {len(few_shot_examples)} balanced few-shot examples from train set:")
+        for idx, ex in enumerate(few_shot_examples, 1):
+            print(f"  [{idx}] HS={ex['hs']}, ST={ex['stereotype']} | Text: {ex['text'][:60]}...")
+
+    hs_preds, st_preds = [], []
+    latencies = []
+    error_count = 0
+
+    print(f"[*] Starting inference on {len(df_val)} samples...")
+    start_total_time = time.time()
+
+    for _, row in tqdm(df_val.iterrows(), total=len(df_val), desc=f"Inference ({mode})"):
+        text = str(row["text"]).strip()
+        messages = build_prompt_messages(text, mode=mode, few_shot_examples=few_shot_examples)
+
+        t0 = time.time()
+        pred = query_ollama(messages, model=model_name)
+        latencies.append(time.time() - t0)
+
+        if "error" in pred:
+            error_count += 1
+
+        hs_preds.append(pred["hs"])
+        st_preds.append(pred["stereotype"])
+
+    total_time = time.time() - start_total_time
+    avg_latency = np.mean(latencies)
+
+    print(f"\n[+] Inference finished in {total_time:.2f}s (Avg latency: {avg_latency:.3f}s/sample, Errors: {error_count})")
+
+    # Evaluate official benchmark metrics
+    metrics_hs = compute_official_metrics(df_val["hs"].values, hs_preds, task_name=f"LLM {mode} - Task A (Hate Speech)")
+    metrics_st = compute_official_metrics(df_val["stereotype"].values, st_preds, task_name=f"LLM {mode} - Task B (Stereotype)")
+
+    print_metrics_summary(metrics_hs)
+    print_metrics_summary(metrics_st)
+
+    # Save predictions
+    os.makedirs(PREDICTIONS_DIR, exist_ok=True)
+    df_val["pred_hs"] = hs_preds
+    df_val["pred_stereotype"] = st_preds
+    preds_out = os.path.join(PREDICTIONS_DIR, f"llm_{mode}_{model_name.replace(':', '_')}.tsv")
+    df_val.to_csv(preds_out, sep="\t", index=False)
+    print(f"[+] Predictions saved to: {preds_out}")
+
+    # Save summary metrics JSON
+    os.makedirs(RESULTS_DIR, exist_ok=True)
+    summary = {
+        "model": model_name,
+        "mode": mode,
+        "num_samples": len(df_val),
+        "total_inference_time_sec": float(total_time),
+        "avg_latency_per_sample_sec": float(avg_latency),
+        "error_count": error_count,
+        "hs": metrics_hs,
+        "stereotype": metrics_st,
+        "combined_macro_f1": float((metrics_hs["macro_f1"] + metrics_st["macro_f1"]) / 2.0)
+    }
+    metrics_out = os.path.join(RESULTS_DIR, f"llm_{mode}_{model_name.replace(':', '_')}_val.json")
+    with open(metrics_out, "w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=4)
+    print(f"[+] Official metrics summary saved to: {metrics_out}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="LLM In-Context Learning for HaSpeeDe-2")
+    parser.add_argument("--mode", type=str, default="zero_shot", choices=["zero_shot", "few_shot"],
+                        help="Prompting strategy: zero_shot or few_shot")
+    parser.add_argument("--model", type=str, default="llama3.1:8b", help="Ollama model tag")
+    parser.add_argument("--limit", type=int, default=None, help="Optional limit for dry-run testing")
+    args = parser.parse_args()
+
+    run_llm_evaluation(mode=args.mode, model_name=args.model, limit=args.limit)
+
+
+if __name__ == "__main__":
+    main()
