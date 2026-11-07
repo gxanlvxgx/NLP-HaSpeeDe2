@@ -1,6 +1,6 @@
 """
-Experiment 3: Large Language Model In-Context Learning for EVALITA 2020 HaSpeeDe-2.
-Evaluates Zero-Shot and Balanced Few-Shot Prompting using Ollama (Llama-3.1-8B-Instruct).
+Experiment 3 & 3-Plus: Large Language Model In-Context Learning for HaSpeeDe-2.
+Evaluates Zero-Shot, Balanced Few-Shot, and Chain-of-Thought (CoT) Prompting.
 Enforces structured JSON output and strict zero data leakage.
 """
 
@@ -20,7 +20,7 @@ RESULTS_DIR = "results/metrics"
 PREDICTIONS_DIR = "results/predictions"
 OLLAMA_API_URL = "http://localhost:11434/api/chat"
 
-SYSTEM_PROMPT = """You are an expert computational linguist specializing in Italian social media analysis and hate speech detection.
+SYSTEM_PROMPT_STANDARD = """You are an expert computational linguist specializing in Italian social media analysis and hate speech detection.
 Your task is to classify Italian tweets according to the official EVALITA 2020 HaSpeeDe-2 guidelines for two distinct binary tasks:
 
 Task A - Hate Speech (hs):
@@ -36,16 +36,56 @@ You MUST reply with ONLY a valid JSON object containing exactly two integer keys
 {"hs": <0 or 1>, "stereotype": <0 or 1>}
 Do not include any explanation, markdown formatting, or preamble."""
 
+SYSTEM_PROMPT_COT = """You are an expert computational linguist specializing in Italian social media analysis and hate speech detection.
+Your task is to classify Italian tweets according to official EVALITA 2020 HaSpeeDe-2 guidelines for two distinct binary tasks:
+
+Task A - Hate Speech (hs):
+- Label 1: The text contains hate speech, violent insults, harassment, or incitement to hatred against protected groups or individuals (nationality, ethnicity, religion, gender).
+- Label 0: The text does NOT contain hate speech (harsh political criticism, irony without slurs, or disagreement are NOT hate speech).
+
+Task B - Stereotype (stereotype):
+- Label 1: The text promotes or perpetuates generic stereotypes, prejudices, or oversimplified generalizations about social groups.
+- Label 0: The text does NOT contain stereotypes.
+
+Evaluation Protocol:
+Before deciding the labels, provide a brief, one-sentence linguistic reasoning identifying whether an insult, target, or generalization is present.
+Output format requirement:
+You MUST reply with ONLY a valid JSON object matching this schema:
+{"reasoning": "<concise explanation in Italian>", "hs": <0 or 1>, "stereotype": <0 or 1>}"""
+
+
+COT_EXAMPLES = [
+    {
+        "text": "Al Sud più poveri italiani che stranieri vanno alla #Caritas ma la priorità sono sempre gli altri",
+        "reasoning": "Il testo esprime una critica sociale/politica sulla distribuzione degli aiuti ma non contiene insulti violenti o incitamento all'odio contro minoranze, né generalizzazioni offensive sistematiche.",
+        "hs": 0,
+        "stereotype": 0
+    },
+    {
+        "text": "#dallavostraparte ma la <PERSON_1> quanto guadagna al mese per difendere sempre e comunque chi non ha voglia di lavorare?",
+        "reasoning": "La frase attribuisce la caratteristica di 'non aver voglia di lavorare' a un'intera categoria di persone (immigrati/richiedenti asilo sottintesi dal contesto del programma), configurando uno stereotipo, ma senza odio esplicito.",
+        "hs": 0,
+        "stereotype": 1
+    },
+    {
+        "text": "@user @user Bravo Matteo bisogna parlare chiaro! Stop islamici assassini cacciateli tutti via!",
+        "reasoning": "L'espressione associa direttamente l'intera comunità islamica al terrorismo ('islamici assassini') e incita alla cacciata forzata, integrando chiaramente odio religioso e incitamento all'ostilità.",
+        "hs": 1,
+        "stereotype": 0
+    },
+    {
+        "text": "@user Evidentemente chi semina raccoglie, desta stupore che gli stupratori siano sempre e solo delle solite risorse boldriniane delinquenti nate",
+        "reasoning": "Il testo veicola sia uno stereotipo etnico-sociale (l'associazione generalizzata tra migranti e reati sessuali) sia odio esplicito e denigratorio verso la categoria ('delinquenti nate').",
+        "hs": 1,
+        "stereotype": 1
+    }
+]
+
 
 def select_balanced_few_shot_examples(train_path: str, seed: int = 42) -> list:
-    """
-    Selects 4 balanced few-shot examples (one for each joint combination of HS and Stereotype)
-    strictly from the training partition to ensure zero data leakage.
-    """
+    """Selects 4 balanced few-shot examples from train set to avoid leakage."""
     df_train = pd.read_csv(train_path, sep="\t")
     examples = []
-
-    # One example for each quadrant: (0,0), (0,1), (1,0), (1,1)
     for hs_val in [0, 1]:
         for st_val in [0, 1]:
             subset = df_train[(df_train["hs"] == hs_val) & (df_train["stereotype"] == st_val)]
@@ -78,20 +118,30 @@ def query_ollama(messages: list, model: str = "llama3.1:8b", timeout: int = 60) 
         res_json = response.json()
         raw_content = res_json.get("message", {}).get("content", "{}")
         parsed = json.loads(raw_content)
-        
-        # Validate output schema
+
         hs = int(parsed.get("hs", 0))
         st = int(parsed.get("stereotype", 0))
-        return {"hs": 1 if hs >= 1 else 0, "stereotype": 1 if st >= 1 else 0}
+        reasoning = str(parsed.get("reasoning", ""))
+        return {"hs": 1 if hs >= 1 else 0, "stereotype": 1 if st >= 1 else 0, "reasoning": reasoning}
     except Exception as e:
-        # Fallback in case of parsing or connection glitch
-        return {"hs": 0, "stereotype": 0, "error": str(e)}
+        return {"hs": 0, "stereotype": 0, "reasoning": "", "error": str(e)}
 
 
 def build_prompt_messages(tweet_text: str, mode: str, few_shot_examples: list = None) -> list:
-    """Constructs the message history according to zero-shot or few-shot mode."""
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    """Constructs prompt message history based on mode: zero_shot, few_shot, or cot."""
+    if mode == "cot":
+        messages = [{"role": "system", "content": SYSTEM_PROMPT_COT}]
+        for ex in COT_EXAMPLES:
+            messages.append({"role": "user", "content": f"Tweet: \"{ex['text']}\""})
+            messages.append({
+                "role": "assistant",
+                "content": json.dumps({"reasoning": ex["reasoning"], "hs": ex["hs"], "stereotype": ex["stereotype"]}, ensure_ascii=False)
+            })
+        messages.append({"role": "user", "content": f"Tweet: \"{tweet_text}\""})
+        return messages
 
+    # Standard modes (zero_shot or few_shot)
+    messages = [{"role": "system", "content": SYSTEM_PROMPT_STANDARD}]
     if mode == "few_shot" and few_shot_examples:
         for ex in few_shot_examples:
             messages.append({"role": "user", "content": f"Tweet: \"{ex['text']}\""})
@@ -117,11 +167,8 @@ def run_llm_evaluation(mode: str = "zero_shot", model_name: str = "llama3.1:8b",
     few_shot_examples = None
     if mode == "few_shot":
         few_shot_examples = select_balanced_few_shot_examples(train_path)
-        print(f"[*] Loaded {len(few_shot_examples)} balanced few-shot examples from train set:")
-        for idx, ex in enumerate(few_shot_examples, 1):
-            print(f"  [{idx}] HS={ex['hs']}, ST={ex['stereotype']} | Text: {ex['text'][:60]}...")
 
-    hs_preds, st_preds = [], []
+    hs_preds, st_preds, reasons = [], [], []
     latencies = []
     error_count = 0
 
@@ -141,13 +188,15 @@ def run_llm_evaluation(mode: str = "zero_shot", model_name: str = "llama3.1:8b",
 
         hs_preds.append(pred["hs"])
         st_preds.append(pred["stereotype"])
+        if mode == "cot":
+            reasons.append(pred["reasoning"])
 
     total_time = time.time() - start_total_time
     avg_latency = np.mean(latencies)
 
     print(f"\n[+] Inference finished in {total_time:.2f}s (Avg latency: {avg_latency:.3f}s/sample, Errors: {error_count})")
 
-    # Evaluate official benchmark metrics
+    # Metrics
     metrics_hs = compute_official_metrics(df_val["hs"].values, hs_preds, task_name=f"LLM {mode} - Task A (Hate Speech)")
     metrics_st = compute_official_metrics(df_val["stereotype"].values, st_preds, task_name=f"LLM {mode} - Task B (Stereotype)")
 
@@ -158,11 +207,14 @@ def run_llm_evaluation(mode: str = "zero_shot", model_name: str = "llama3.1:8b",
     os.makedirs(PREDICTIONS_DIR, exist_ok=True)
     df_val["pred_hs"] = hs_preds
     df_val["pred_stereotype"] = st_preds
+    if mode == "cot":
+        df_val["reasoning"] = reasons
+
     preds_out = os.path.join(PREDICTIONS_DIR, f"llm_{mode}_{model_name.replace(':', '_')}.tsv")
     df_val.to_csv(preds_out, sep="\t", index=False)
     print(f"[+] Predictions saved to: {preds_out}")
 
-    # Save summary metrics JSON
+    # Save metrics JSON
     os.makedirs(RESULTS_DIR, exist_ok=True)
     summary = {
         "model": model_name,
@@ -183,8 +235,8 @@ def run_llm_evaluation(mode: str = "zero_shot", model_name: str = "llama3.1:8b",
 
 def main():
     parser = argparse.ArgumentParser(description="LLM In-Context Learning for HaSpeeDe-2")
-    parser.add_argument("--mode", type=str, default="zero_shot", choices=["zero_shot", "few_shot"],
-                        help="Prompting strategy: zero_shot or few_shot")
+    parser.add_argument("--mode", type=str, default="zero_shot", choices=["zero_shot", "few_shot", "cot"],
+                        help="Prompting strategy: zero_shot, few_shot, or cot")
     parser.add_argument("--model", type=str, default="llama3.1:8b", help="Ollama model tag")
     parser.add_argument("--limit", type=int, default=None, help="Optional limit for dry-run testing")
     args = parser.parse_args()
