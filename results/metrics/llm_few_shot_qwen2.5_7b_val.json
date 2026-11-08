@@ -1,0 +1,63 @@
+{
+    "model": "qwen2.5:7b",
+    "mode": "few_shot",
+    "num_samples": 1368,
+    "total_inference_time_sec": 469.78295397758484,
+    "avg_latency_per_sample_sec": 0.3424909256006542,
+    "error_count": 0,
+    "hs": {
+        "task": "LLM few_shot - Task A (Hate Speech)",
+        "macro_f1": 0.6191565796398417,
+        "accuracy": 0.6798245614035088,
+        "class_0": {
+            "precision": 0.6715195632393085,
+            "recall": 0.905521472392638,
+            "f1": 0.7711598746081505,
+            "support": 815
+        },
+        "class_1": {
+            "precision": 0.7137546468401487,
+            "recall": 0.3471971066907776,
+            "f1": 0.46715328467153283,
+            "support": 553
+        },
+        "confusion_matrix": [
+            [
+                738,
+                77
+            ],
+            [
+                361,
+                192
+            ]
+        ]
+    },
+    "stereotype": {
+        "task": "LLM few_shot - Task B (Stereotype)",
+        "macro_f1": 0.6147805137511342,
+        "accuracy": 0.6381578947368421,
+        "class_0": {
+            "precision": 0.6395348837209303,
+            "recall": 0.7971014492753623,
+            "f1": 0.7096774193548387,
+            "support": 759
+        },
+        "class_1": {
+            "precision": 0.6350710900473934,
+            "recall": 0.4400656814449918,
+            "f1": 0.5198836081474297,
+            "support": 609
+        },
+        "confusion_matrix": [
+            [
+                605,
+                154
+            ],
+            [
+                341,
+                268
+            ]
+        ]
+    },
+    "combined_macro_f1": 0.616968546695488
+}
