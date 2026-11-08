@@ -1,4 +1,120 @@
 {
+    "llama_few_shot": {
+        "twitter": {
+            "hs": {
+                "task": "Llama HS - Twitter (In-Domain)",
+                "macro_f1": 0.5669123664403692,
+                "accuracy": 0.6231195566112431,
+                "class_0": {
+                    "precision": 0.9940119760479041,
+                    "recall": 0.2589703588143526,
+                    "f1": 0.41089108910891087,
+                    "support": 641
+                },
+                "class_1": {
+                    "precision": 0.5666058394160584,
+                    "recall": 0.9983922829581994,
+                    "f1": 0.7229336437718277,
+                    "support": 622
+                },
+                "confusion_matrix": [
+                    [
+                        166,
+                        475
+                    ],
+                    [
+                        1,
+                        621
+                    ]
+                ]
+            },
+            "stereotype": {
+                "task": "Llama ST - Twitter (In-Domain)",
+                "macro_f1": 0.6098223884586642,
+                "accuracy": 0.6239113222486145,
+                "class_0": {
+                    "precision": 0.8328267477203647,
+                    "recall": 0.39481268011527376,
+                    "f1": 0.5356793743890518,
+                    "support": 694
+                },
+                "class_1": {
+                    "precision": 0.550321199143469,
+                    "recall": 0.9033391915641477,
+                    "f1": 0.6839654025282768,
+                    "support": 569
+                },
+                "confusion_matrix": [
+                    [
+                        274,
+                        420
+                    ],
+                    [
+                        55,
+                        514
+                    ]
+                ]
+            },
+            "combined_f1": 0.5883673774495167
+        },
+        "news": {
+            "hs": {
+                "task": "Llama HS - News (Out-Domain)",
+                "macro_f1": 0.7383568812140241,
+                "accuracy": 0.742,
+                "class_0": {
+                    "precision": 0.8958333333333334,
+                    "recall": 0.6739811912225705,
+                    "f1": 0.7692307692307693,
+                    "support": 319
+                },
+                "class_1": {
+                    "precision": 0.6,
+                    "recall": 0.861878453038674,
+                    "f1": 0.7074829931972789,
+                    "support": 181
+                },
+                "confusion_matrix": [
+                    [
+                        215,
+                        104
+                    ],
+                    [
+                        25,
+                        156
+                    ]
+                ]
+            },
+            "stereotype": {
+                "task": "Llama ST - News (Out-Domain)",
+                "macro_f1": 0.7282426918188507,
+                "accuracy": 0.74,
+                "class_0": {
+                    "precision": 0.8494623655913979,
+                    "recall": 0.7292307692307692,
+                    "f1": 0.7847682119205298,
+                    "support": 325
+                },
+                "class_1": {
+                    "precision": 0.6018099547511312,
+                    "recall": 0.76,
+                    "f1": 0.6717171717171717,
+                    "support": 175
+                },
+                "confusion_matrix": [
+                    [
+                        237,
+                        88
+                    ],
+                    [
+                        42,
+                        133
+                    ]
+                ]
+            },
+            "combined_f1": 0.7332997865164375
+        }
+    },
     "svm": {
         "twitter": {
             "hs": {
@@ -118,7 +234,7 @@
     "umberto_mtl": {
         "twitter": {
             "hs": {
-                "task": "UmBERTo HS - Twitter (In-Domain)",
+                "task": "UmBERTo Multi-Task (Cased) HS - Twitter (In-Domain)",
                 "macro_f1": 0.8073481582331139,
                 "accuracy": 0.8083927157561361,
                 "class_0": {
@@ -145,7 +261,7 @@
                 ]
             },
             "stereotype": {
-                "task": "UmBERTo ST - Twitter (In-Domain)",
+                "task": "UmBERTo Multi-Task (Cased) ST - Twitter (In-Domain)",
                 "macro_f1": 0.7536564914364628,
                 "accuracy": 0.7537608867775138,
                 "class_0": {
@@ -175,7 +291,7 @@
         },
         "news": {
             "hs": {
-                "task": "UmBERTo HS - News (Out-Domain)",
+                "task": "UmBERTo Multi-Task (Cased) HS - News (Out-Domain)",
                 "macro_f1": 0.6453686241952067,
                 "accuracy": 0.742,
                 "class_0": {
@@ -202,7 +318,7 @@
                 ]
             },
             "stereotype": {
-                "task": "UmBERTo ST - News (Out-Domain)",
+                "task": "UmBERTo Multi-Task (Cased) ST - News (Out-Domain)",
                 "macro_f1": 0.6770732153845371,
                 "accuracy": 0.746,
                 "class_0": {
@@ -231,120 +347,120 @@
             "combined_f1": 0.661220919789872
         }
     },
-    "llama_few_shot": {
+    "dbmdz_uncased_mtl": {
         "twitter": {
             "hs": {
-                "task": "Llama HS - Twitter (In-Domain)",
-                "macro_f1": 0.5669123664403692,
-                "accuracy": 0.6231195566112431,
+                "task": "DBMDZ Multi-Task (Uncased) HS - Twitter (In-Domain)",
+                "macro_f1": 0.8042920603533346,
+                "accuracy": 0.8044338875692795,
                 "class_0": {
-                    "precision": 0.9940119760479041,
-                    "recall": 0.2589703588143526,
-                    "f1": 0.41089108910891087,
+                    "precision": 0.8350340136054422,
+                    "recall": 0.765990639625585,
+                    "f1": 0.7990235964198535,
                     "support": 641
                 },
                 "class_1": {
-                    "precision": 0.5666058394160584,
-                    "recall": 0.9983922829581994,
-                    "f1": 0.7229336437718277,
+                    "precision": 0.7777777777777778,
+                    "recall": 0.8440514469453376,
+                    "f1": 0.8095605242868157,
                     "support": 622
                 },
                 "confusion_matrix": [
                     [
-                        166,
-                        475
+                        491,
+                        150
                     ],
                     [
-                        1,
-                        621
+                        97,
+                        525
                     ]
                 ]
             },
             "stereotype": {
-                "task": "Llama ST - Twitter (In-Domain)",
-                "macro_f1": 0.6098223884586642,
-                "accuracy": 0.6239113222486145,
+                "task": "DBMDZ Multi-Task (Uncased) ST - Twitter (In-Domain)",
+                "macro_f1": 0.7415328758092151,
+                "accuracy": 0.7426761678543151,
                 "class_0": {
-                    "precision": 0.8328267477203647,
-                    "recall": 0.39481268011527376,
-                    "f1": 0.5356793743890518,
+                    "precision": 0.8804123711340206,
+                    "recall": 0.6152737752161384,
+                    "f1": 0.724342663273961,
                     "support": 694
                 },
                 "class_1": {
-                    "precision": 0.550321199143469,
-                    "recall": 0.9033391915641477,
-                    "f1": 0.6839654025282768,
+                    "precision": 0.6568123393316195,
+                    "recall": 0.8980667838312829,
+                    "f1": 0.7587230883444692,
                     "support": 569
                 },
                 "confusion_matrix": [
                     [
-                        274,
-                        420
+                        427,
+                        267
                     ],
                     [
-                        55,
-                        514
+                        58,
+                        511
                     ]
                 ]
             },
-            "combined_f1": 0.5883673774495167
+            "combined_f1": 0.7729124680812749
         },
         "news": {
             "hs": {
-                "task": "Llama HS - News (Out-Domain)",
-                "macro_f1": 0.7383568812140241,
-                "accuracy": 0.742,
+                "task": "DBMDZ Multi-Task (Uncased) HS - News (Out-Domain)",
+                "macro_f1": 0.6450439258141805,
+                "accuracy": 0.744,
                 "class_0": {
-                    "precision": 0.8958333333333334,
-                    "recall": 0.6739811912225705,
-                    "f1": 0.7692307692307693,
+                    "precision": 0.7146067415730337,
+                    "recall": 0.9968652037617555,
+                    "f1": 0.8324607329842932,
                     "support": 319
                 },
                 "class_1": {
-                    "precision": 0.6,
-                    "recall": 0.861878453038674,
-                    "f1": 0.7074829931972789,
+                    "precision": 0.9818181818181818,
+                    "recall": 0.2983425414364641,
+                    "f1": 0.4576271186440678,
                     "support": 181
                 },
                 "confusion_matrix": [
                     [
-                        215,
-                        104
+                        318,
+                        1
                     ],
                     [
-                        25,
-                        156
+                        127,
+                        54
                     ]
                 ]
             },
             "stereotype": {
-                "task": "Llama ST - News (Out-Domain)",
-                "macro_f1": 0.7282426918188507,
-                "accuracy": 0.74,
+                "task": "DBMDZ Multi-Task (Uncased) ST - News (Out-Domain)",
+                "macro_f1": 0.6550783694030449,
+                "accuracy": 0.742,
                 "class_0": {
-                    "precision": 0.8494623655913979,
-                    "recall": 0.7292307692307692,
-                    "f1": 0.7847682119205298,
+                    "precision": 0.7300469483568075,
+                    "recall": 0.9569230769230769,
+                    "f1": 0.8282290279627164,
                     "support": 325
                 },
                 "class_1": {
-                    "precision": 0.6018099547511312,
-                    "recall": 0.76,
-                    "f1": 0.6717171717171717,
+                    "precision": 0.8108108108108109,
+                    "recall": 0.34285714285714286,
+                    "f1": 0.4819277108433735,
                     "support": 175
                 },
                 "confusion_matrix": [
                     [
-                        237,
-                        88
+                        311,
+                        14
                     ],
                     [
-                        42,
-                        133
+                        115,
+                        60
                     ]
                 ]
             },
-            "combined_f1": 0.7332997865164375
+            "combined_f1": 0.6500611476086127
         }
     }
 }
