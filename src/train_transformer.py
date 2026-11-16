@@ -27,6 +27,7 @@ from evaluate import compute_official_metrics, print_metrics_summary
 
 PROCESSED_DIR = "data/processed"
 RESULTS_DIR = "results/metrics"
+PREDICTIONS_DIR = "results/predictions"
 CHECKPOINTS_DIR = "checkpoints"
 
 
@@ -151,6 +152,17 @@ def train_and_evaluate(
     detailed_report = compute_official_metrics(labels, preds, task_name=f"{model_name} on {task_name}")
 
     print_metrics_summary(detailed_report)
+
+    validation_df = pd.read_csv(os.path.join(PROCESSED_DIR, "val_split.tsv"), sep="\t")
+    prediction_frame = validation_df[["id", "text", "hs", "stereotype"]].copy()
+    prediction_frame[f"pred_{target_col}"] = preds
+    os.makedirs(PREDICTIONS_DIR, exist_ok=True)
+    predictions_file = os.path.join(
+        PREDICTIONS_DIR,
+        f"{model_name.split('/')[-1]}_{target_col}_seed_{seed}_val.tsv",
+    )
+    prediction_frame.to_csv(predictions_file, sep="\t", index=False)
+    print(f"[+] Predictions successfully exported to: {predictions_file}")
 
     return detailed_report
 

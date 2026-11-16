@@ -7,6 +7,8 @@ Supports optional social media text preprocessing.
 import os
 import json
 import argparse
+import re
+from typing import Optional
 import numpy as np
 import pandas as pd
 import torch
@@ -19,6 +21,7 @@ from preprocess import preprocess_tweet
 
 PROCESSED_DIR = "data/processed"
 RESULTS_DIR = "results/metrics"
+PREDICTIONS_DIR = "results/predictions"
 CHECKPOINTS_DIR = "checkpoints"
 
 
@@ -112,7 +115,14 @@ def evaluate(model, dataloader, device):
     avg_loss = total_val_loss / len(dataloader)
     combined_macro_f1 = (metrics_hs["macro_f1"] + metrics_st["macro_f1"]) / 2.0
 
-    return metrics_hs, metrics_st, avg_loss, combined_macro_f1
+    return (
+        metrics_hs,
+        metrics_st,
+        avg_loss,
+        combined_macro_f1,
+        all_hs_preds,
+        all_st_preds,
+    )
 
 
 def train_multitask(
@@ -122,7 +132,11 @@ def train_multitask(
     learning_rate: float = 2e-5,
     seed: int = 42,
     do_preprocess: bool = False,
+    run_id: Optional[str] = None,
 ):
+    if run_id is not None and re.fullmatch(r"[A-Za-z0-9_-]+", run_id) is None:
+        raise ValueError("run_id may contain only letters, numbers, underscores, and hyphens")
+
     set_seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     preprocess_tag = "PREPROCESSED" if do_preprocess else "RAW"
@@ -170,9 +184,14 @@ def train_multitask(
 
     best_combined_f1 = -1.0
     best_results = None
+    best_hs_preds = None
+    best_st_preds = None
     model_slug = model_name.split("/")[-1]
     suffix = "_preprocessed" if do_preprocess else ""
-    best_model_path = os.path.join(CHECKPOINTS_DIR, f"multitask_{model_slug}{suffix}_best.pt")
+    run_suffix = f"_{run_id}" if run_id else ""
+    artifact_name = f"multitask_{model_slug}{suffix}{run_suffix}"
+    best_model_path = os.path.join(CHECKPOINTS_DIR, f"{artifact_name}_best.pt")
+    os.makedirs(CHECKPOINTS_DIR, exist_ok=True)
 
     print(f"[*] Training for {epochs} epochs ({total_steps} total steps)...")
 
@@ -208,7 +227,14 @@ def train_multitask(
             total_train_loss += joint_loss.item()
 
         avg_train_loss = total_train_loss / len(train_loader)
-        metrics_hs, metrics_st, val_loss, combined_f1 = evaluate(model, val_loader, device)
+        (
+            metrics_hs,
+            metrics_st,
+            val_loss,
+            combined_f1,
+            hs_preds,
+            st_preds,
+        ) = evaluate(model, val_loader, device)
 
         print(
             f"Epoch {epoch:02d}/{epochs:02d} | "
@@ -226,6 +252,8 @@ def train_multitask(
                 "hs": metrics_hs,
                 "stereotype": metrics_st,
             }
+            best_hs_preds = hs_preds
+            best_st_preds = st_preds
             torch.save(model.state_dict(), best_model_path)
             print(f"  [+] New best checkpoint saved to: {best_model_path}")
 
@@ -237,12 +265,21 @@ def train_multitask(
     print_metrics_summary(best_results["hs"])
     print_metrics_summary(best_results["stereotype"])
 
+    predictions = df_val[["id", "text", "hs", "stereotype"]].copy()
+    predictions["pred_hs"] = best_hs_preds
+    predictions["pred_stereotype"] = best_st_preds
+    os.makedirs(PREDICTIONS_DIR, exist_ok=True)
+    predictions_file = os.path.join(PREDICTIONS_DIR, f"{artifact_name}_val.tsv")
+    predictions.to_csv(predictions_file, sep="\t", index=False)
+    print(f"[+] Predictions successfully exported to: {predictions_file}")
+
     # Export metrics JSON
     os.makedirs(RESULTS_DIR, exist_ok=True)
-    out_file = os.path.join(RESULTS_DIR, f"multitask_{model_slug}{suffix}_val.json")
+    out_file = os.path.join(RESULTS_DIR, f"{artifact_name}_val.json")
     with open(out_file, "w", encoding="utf-8") as f:
         json.dump(best_results, f, indent=4)
     print(f"[+] Metrics successfully saved to: {out_file}")
+    return best_results
 
 
 def main():

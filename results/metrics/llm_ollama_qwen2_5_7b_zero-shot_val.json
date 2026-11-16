@@ -1,0 +1,60 @@
+{
+    "model": "ollama/qwen2.5:7b",
+    "mode": "zero-shot",
+    "split": "val",
+    "sample_count": 5,
+    "task_a_hs": {
+        "task": "Task A (HS) - qwen2.5:7b [zero-shot]",
+        "macro_f1": 1.0,
+        "accuracy": 1.0,
+        "class_0": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+        },
+        "class_1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+        },
+        "confusion_matrix": [
+            [
+                3,
+                0
+            ],
+            [
+                0,
+                2
+            ]
+        ]
+    },
+    "task_b_stereotype": {
+        "task": "Task B (Stereotype) - qwen2.5:7b [zero-shot]",
+        "macro_f1": 0.8,
+        "accuracy": 0.8,
+        "class_0": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 3
+        },
+        "class_1": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 2
+        },
+        "confusion_matrix": [
+            [
+                2,
+                1
+            ],
+            [
+                0,
+                2
+            ]
+        ]
+    }
+}

@@ -82,6 +82,44 @@ COT_EXAMPLES = [
 ]
 
 
+class InferenceResponseError(RuntimeError):
+    """Raised when Ollama returns a response that cannot be used for evaluation."""
+
+
+def parse_ollama_response(response_json: dict) -> dict:
+    if not isinstance(response_json, dict):
+        raise InferenceResponseError("Ollama response must be a JSON object")
+
+    message = response_json.get("message")
+    if not isinstance(message, dict):
+        raise InferenceResponseError("Ollama response is missing its message object")
+
+    raw_content = message.get("content")
+    if not isinstance(raw_content, str):
+        raise InferenceResponseError("Ollama response is missing message content")
+
+    try:
+        parsed = json.loads(raw_content)
+    except json.JSONDecodeError as exc:
+        raise InferenceResponseError("Ollama message content is not valid JSON") from exc
+
+    if not isinstance(parsed, dict):
+        raise InferenceResponseError("Ollama message content must be a JSON object")
+
+    labels = {}
+    for key in ("hs", "stereotype"):
+        value = parsed.get(key)
+        if type(value) is not int or value not in (0, 1):
+            raise InferenceResponseError(f"Ollama response must contain integer label '{key}' (0 or 1)")
+        labels[key] = value
+
+    reasoning = parsed.get("reasoning", "")
+    if not isinstance(reasoning, str):
+        raise InferenceResponseError("Ollama reasoning must be a string")
+
+    return {**labels, "reasoning": reasoning}
+
+
 def select_balanced_few_shot_examples(train_path: str, seed: int = 42) -> list:
     """Selects 4 balanced few-shot examples from train set to avoid leakage."""
     df_train = pd.read_csv(train_path, sep="\t")
@@ -112,19 +150,13 @@ def query_ollama(messages: list, model: str = "llama3.1:8b", timeout: int = 60) 
         }
     }
 
+    response = requests.post(OLLAMA_API_URL, json=payload, timeout=timeout)
+    response.raise_for_status()
     try:
-        response = requests.post(OLLAMA_API_URL, json=payload, timeout=timeout)
-        response.raise_for_status()
         res_json = response.json()
-        raw_content = res_json.get("message", {}).get("content", "{}")
-        parsed = json.loads(raw_content)
-
-        hs = int(parsed.get("hs", 0))
-        st = int(parsed.get("stereotype", 0))
-        reasoning = str(parsed.get("reasoning", ""))
-        return {"hs": 1 if hs >= 1 else 0, "stereotype": 1 if st >= 1 else 0, "reasoning": reasoning}
-    except Exception as e:
-        return {"hs": 0, "stereotype": 0, "reasoning": "", "error": str(e)}
+    except ValueError as exc:
+        raise InferenceResponseError("Ollama returned an invalid JSON response") from exc
+    return parse_ollama_response(res_json)
 
 
 def build_prompt_messages(tweet_text: str, mode: str, few_shot_examples: list = None) -> list:
@@ -168,7 +200,7 @@ def run_llm_evaluation(mode: str = "zero_shot", model_name: str = "llama3.1:8b",
     if mode == "few_shot":
         few_shot_examples = select_balanced_few_shot_examples(train_path)
 
-    hs_preds, st_preds, reasons = [], [], []
+    hs_preds, st_preds, reasons, inference_errors = [], [], [], []
     latencies = []
     error_count = 0
 
@@ -180,33 +212,33 @@ def run_llm_evaluation(mode: str = "zero_shot", model_name: str = "llama3.1:8b",
         messages = build_prompt_messages(text, mode=mode, few_shot_examples=few_shot_examples)
 
         t0 = time.time()
-        pred = query_ollama(messages, model=model_name)
+        try:
+            pred = query_ollama(messages, model=model_name)
+        except (requests.RequestException, InferenceResponseError) as exc:
+            error_count += 1
+            hs_preds.append(None)
+            st_preds.append(None)
+            reasons.append("")
+            inference_errors.append(f"{type(exc).__name__}: {exc}")
+        else:
+            hs_preds.append(pred["hs"])
+            st_preds.append(pred["stereotype"])
+            reasons.append(pred["reasoning"])
+            inference_errors.append("")
         latencies.append(time.time() - t0)
 
-        if "error" in pred:
-            error_count += 1
-
-        hs_preds.append(pred["hs"])
-        st_preds.append(pred["stereotype"])
-        if mode == "cot":
-            reasons.append(pred["reasoning"])
-
     total_time = time.time() - start_total_time
-    avg_latency = np.mean(latencies)
+    avg_latency = float(np.mean(latencies)) if latencies else 0.0
 
-    print(f"\n[+] Inference finished in {total_time:.2f}s (Avg latency: {avg_latency:.3f}s/sample, Errors: {error_count})")
+    print(
+        f"\n[+] Inference finished in {total_time:.2f}s "
+        f"(Avg latency: {avg_latency:.3f}s/sample, Errors: {error_count})"
+    )
 
-    # Metrics
-    metrics_hs = compute_official_metrics(df_val["hs"].values, hs_preds, task_name=f"LLM {mode} - Task A (Hate Speech)")
-    metrics_st = compute_official_metrics(df_val["stereotype"].values, st_preds, task_name=f"LLM {mode} - Task B (Stereotype)")
-
-    print_metrics_summary(metrics_hs)
-    print_metrics_summary(metrics_st)
-
-    # Save predictions
     os.makedirs(PREDICTIONS_DIR, exist_ok=True)
-    df_val["pred_hs"] = hs_preds
-    df_val["pred_stereotype"] = st_preds
+    df_val["pred_hs"] = pd.array(hs_preds, dtype="Int64")
+    df_val["pred_stereotype"] = pd.array(st_preds, dtype="Int64")
+    df_val["inference_error"] = inference_errors
     if mode == "cot":
         df_val["reasoning"] = reasons
 
@@ -214,18 +246,48 @@ def run_llm_evaluation(mode: str = "zero_shot", model_name: str = "llama3.1:8b",
     df_val.to_csv(preds_out, sep="\t", index=False)
     print(f"[+] Predictions saved to: {preds_out}")
 
+    valid_rows = df_val["inference_error"].eq("")
+    evaluated_count = int(valid_rows.sum())
+    if evaluated_count:
+        metrics_hs = compute_official_metrics(
+            df_val.loc[valid_rows, "hs"].values,
+            df_val.loc[valid_rows, "pred_hs"].astype(int).values,
+            task_name=f"LLM {mode} - Task A (Hate Speech)",
+        )
+        metrics_st = compute_official_metrics(
+            df_val.loc[valid_rows, "stereotype"].values,
+            df_val.loc[valid_rows, "pred_stereotype"].astype(int).values,
+            task_name=f"LLM {mode} - Task B (Stereotype)",
+        )
+        print_metrics_summary(metrics_hs)
+        print_metrics_summary(metrics_st)
+        combined_macro_f1 = float((metrics_hs["macro_f1"] + metrics_st["macro_f1"]) / 2.0)
+    else:
+        metrics_hs = None
+        metrics_st = None
+        combined_macro_f1 = None
+        print("[!] No successful predictions; metrics were not calculated.")
+
     # Save metrics JSON
     os.makedirs(RESULTS_DIR, exist_ok=True)
     summary = {
         "model": model_name,
         "mode": mode,
         "num_samples": len(df_val),
+        "evaluated_count": evaluated_count,
+        "failed_count": error_count,
+        "failed_sample_ids": df_val.loc[~valid_rows, "id"].tolist(),
+        "evaluation_status": (
+            "failed" if evaluated_count == 0 else
+            "partial" if error_count else
+            "complete"
+        ),
         "total_inference_time_sec": float(total_time),
-        "avg_latency_per_sample_sec": float(avg_latency),
+        "avg_latency_per_sample_sec": avg_latency,
         "error_count": error_count,
         "hs": metrics_hs,
         "stereotype": metrics_st,
-        "combined_macro_f1": float((metrics_hs["macro_f1"] + metrics_st["macro_f1"]) / 2.0)
+        "combined_macro_f1": combined_macro_f1,
     }
     metrics_out = os.path.join(RESULTS_DIR, f"llm_{mode}_{model_name.replace(':', '_')}_val.json")
     with open(metrics_out, "w", encoding="utf-8") as f:
