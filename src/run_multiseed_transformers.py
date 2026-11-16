@@ -8,13 +8,35 @@ import os
 import json
 import argparse
 import numpy as np
-import pandas as pd
-import torch
 
 from train_multitask import train_multitask
 
 RESULTS_DIR = "results/metrics"
 SEEDS = [42, 123, 999]
+
+
+def summarize_runs(runs: dict) -> dict:
+    if len(runs) < 2:
+        raise ValueError("At least two seed runs are required to calculate sample standard deviation")
+
+    hs_scores = [run["hs"]["macro_f1"] for run in runs.values()]
+    st_scores = [run["stereotype"]["macro_f1"] for run in runs.values()]
+    combined_scores = [run["combined_macro_f1"] for run in runs.values()]
+
+    def summarize(scores):
+        return {
+            "mean": float(np.mean(scores)),
+            "std": float(np.std(scores, ddof=1)),
+            "min": float(np.min(scores)),
+            "max": float(np.max(scores)),
+            "scores": scores,
+        }
+
+    return {
+        "task_a_hs": summarize(hs_scores),
+        "task_b_st": summarize(st_scores),
+        "combined": summarize(combined_scores),
+    }
 
 
 def run_transformer_multiseed(model_name: str = "Musixmatch/umberto-commoncrawl-cased-v1"):
@@ -27,64 +49,35 @@ def run_transformer_multiseed(model_name: str = "Musixmatch/umberto-commoncrawl-
     print("=" * 70)
 
     per_seed_data = {}
-    f1_hs_list = []
-    f1_st_list = []
-    combined_list = []
 
     for seed in SEEDS:
         print(f"\n[*] Training and Evaluating SEED {seed}...")
-        train_multitask(
+        metrics = train_multitask(
             model_name=model_name,
             epochs=4,
             batch_size=32,
             learning_rate=2e-5,
             seed=seed,
-            do_preprocess=False
+            do_preprocess=False,
+            run_id=f"seed_{seed}",
         )
 
-        metrics_file = os.path.join(RESULTS_DIR, f"multitask_{model_slug}_val.json")
-        with open(metrics_file, "r", encoding="utf-8") as f:
-            metrics = json.load(f)
-
-        hs_f1 = metrics["hs"]["macro_f1"]
-        st_f1 = metrics["stereotype"]["macro_f1"]
-        comb_f1 = metrics["combined_macro_f1"]
-
-        f1_hs_list.append(hs_f1)
-        f1_st_list.append(st_f1)
-        combined_list.append(comb_f1)
-
         per_seed_data[f"seed_{seed}"] = {
-            "hs_macro_f1": hs_f1,
-            "stereotype_macro_f1": st_f1,
-            "combined_macro_f1": comb_f1,
-            "epoch_selected": metrics["epoch"]
+            **metrics,
+            "epoch_selected": metrics["epoch"],
         }
-        print(f"  -> Seed {seed:<4} -> HS F1: {hs_f1:.4f} | ST F1: {st_f1:.4f} | Mean: {comb_f1:.4f}")
+        print(
+            f"  -> Seed {seed:<4} -> HS F1: {metrics['hs']['macro_f1']:.4f} | "
+            f"ST F1: {metrics['stereotype']['macro_f1']:.4f} | "
+            f"Mean: {metrics['combined_macro_f1']:.4f}"
+        )
 
+    aggregate = summarize_runs(per_seed_data)
     stats_summary = {
         "model": model_name,
         "seeds": SEEDS,
         "runs": per_seed_data,
-        "task_a_hs": {
-            "mean": float(np.mean(f1_hs_list)),
-            "std": float(np.std(f1_hs_list, ddof=1)),
-            "min": float(np.min(f1_hs_list)),
-            "max": float(np.max(f1_hs_list)),
-            "scores": f1_hs_list
-        },
-        "task_b_st": {
-            "mean": float(np.mean(f1_st_list)),
-            "std": float(np.std(f1_st_list, ddof=1)),
-            "min": float(np.min(f1_st_list)),
-            "max": float(np.max(f1_st_list)),
-            "scores": f1_st_list
-        },
-        "combined": {
-            "mean": float(np.mean(combined_list)),
-            "std": float(np.std(combined_list, ddof=1)),
-            "scores": combined_list
-        }
+        **aggregate,
     }
 
     print("\n" + "=" * 70)
