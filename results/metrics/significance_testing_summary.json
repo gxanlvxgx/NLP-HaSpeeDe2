@@ -1,0 +1,42 @@
+{
+    "Llama CoT vs. Llama Few-Shot": {
+        "task_a_hs": {
+            "model_a_exclusive_correct": 423,
+            "model_b_exclusive_correct": 193,
+            "total_discordant": 616,
+            "statistic": 85.13149350649351,
+            "p_value": 2.7916845065047834e-20,
+            "is_significant_005": true,
+            "is_significant_001": true
+        },
+        "task_b_st": {
+            "model_a_exclusive_correct": 298,
+            "model_b_exclusive_correct": 206,
+            "total_discordant": 504,
+            "statistic": 16.430555555555557,
+            "p_value": 5.046516395756883e-05,
+            "is_significant_005": true,
+            "is_significant_001": true
+        }
+    },
+    "Qwen Few-Shot vs. Llama Few-Shot": {
+        "task_a_hs": {
+            "model_a_exclusive_correct": 506,
+            "model_b_exclusive_correct": 357,
+            "total_discordant": 863,
+            "statistic": 25.381228273464657,
+            "p_value": 4.704740535293122e-07,
+            "is_significant_005": true,
+            "is_significant_001": true
+        },
+        "task_b_st": {
+            "model_a_exclusive_correct": 313,
+            "model_b_exclusive_correct": 272,
+            "total_discordant": 585,
+            "statistic": 2.735042735042735,
+            "p_value": 0.09816887524729158,
+            "is_significant_005": false,
+            "is_significant_001": false
+        }
+    }
+}

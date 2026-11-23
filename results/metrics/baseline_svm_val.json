@@ -2,6 +2,8 @@
     "model": "TF-IDF (word 1-2 + char 2-5) + LinearSVC",
     "task_a_hs": {
         "best_c": 0.1,
+        "cv_mean_macro_f1": 0.768627971658111,
+        "cv_std_macro_f1": 0.015898881901725767,
         "metrics": {
             "task": "Task A - Hate Speech (C=0.1)",
             "macro_f1": 0.7979621165344101,
@@ -32,6 +34,8 @@
     },
     "task_b_stereotype": {
         "best_c": 0.1,
+        "cv_mean_macro_f1": 0.7133340570837481,
+        "cv_std_macro_f1": 0.012601846947235242,
         "metrics": {
             "task": "Task B - Stereotype (C=0.1)",
             "macro_f1": 0.7272915355637354,

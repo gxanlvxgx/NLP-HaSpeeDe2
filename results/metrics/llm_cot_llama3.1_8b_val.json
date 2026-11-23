@@ -2,18 +2,24 @@
     "model": "llama3.1:8b",
     "mode": "cot",
     "num_samples": 1368,
-    "total_inference_time_sec": 2180.1981914043427,
-    "avg_latency_per_sample_sec": 1.5926685768958422,
+    "evaluated_count": 1367,
+    "failed_count": 1,
+    "failed_sample_ids": [
+        612
+    ],
+    "evaluation_status": "partial",
+    "total_inference_time_sec": 2067.368727207184,
+    "avg_latency_per_sample_sec": 1.510585731930203,
     "error_count": 1,
     "hs": {
         "task": "LLM cot - Task A (Hate Speech)",
-        "macro_f1": 0.7269840700344432,
-        "accuracy": 0.7397660818713451,
+        "macro_f1": 0.7268553442175405,
+        "accuracy": 0.7395757132406731,
         "class_0": {
-            "precision": 0.7703180212014135,
-            "recall": 0.8024539877300614,
-            "f1": 0.7860576923076923,
-            "support": 815
+            "precision": 0.7700471698113207,
+            "recall": 0.8022113022113022,
+            "f1": 0.7858002406738869,
+            "support": 814
         },
         "class_1": {
             "precision": 0.6897880539499036,
@@ -23,7 +29,7 @@
         },
         "confusion_matrix": [
             [
-                654,
+                653,
                 161
             ],
             [
@@ -34,19 +40,19 @@
     },
     "stereotype": {
         "task": "LLM cot - Task B (Stereotype)",
-        "macro_f1": 0.6669817424200888,
-        "accuracy": 0.6754385964912281,
+        "macro_f1": 0.6674760386895202,
+        "accuracy": 0.675932699341624,
         "class_0": {
-            "precision": 0.6904474002418379,
+            "precision": 0.6912832929782082,
             "recall": 0.7523056653491436,
-            "f1": 0.7200504413619168,
+            "f1": 0.7205047318611988,
             "support": 759
         },
         "class_1": {
             "precision": 0.6524953789279113,
-            "recall": 0.5796387520525451,
-            "f1": 0.6139130434782609,
-            "support": 609
+            "recall": 0.5805921052631579,
+            "f1": 0.6144473455178416,
+            "support": 608
         },
         "confusion_matrix": [
             [
@@ -54,10 +60,10 @@
                 188
             ],
             [
-                256,
+                255,
                 353
             ]
         ]
     },
-    "combined_macro_f1": 0.696982906227266
+    "combined_macro_f1": 0.6971656914535304
 }

@@ -1,6 +1,7 @@
 {
     "epoch": 2,
-    "combined_macro_f1": 0.7843537582059785,
+    "preprocessing": false,
+    "combined_macro_f1": 0.784712138704554,
     "hs": {
         "task": "Task A - Hate Speech (MTL)",
         "macro_f1": 0.8176930950336287,
@@ -30,24 +31,24 @@
     },
     "stereotype": {
         "task": "Task B - Stereotype (MTL)",
-        "macro_f1": 0.7510144213783283,
-        "accuracy": 0.7514619883040936,
+        "macro_f1": 0.7517311823754793,
+        "accuracy": 0.7521929824561403,
         "class_0": {
-            "precision": 0.8140929535232384,
-            "recall": 0.7154150197628458,
-            "f1": 0.761570827489481,
+            "precision": 0.8143712574850299,
+            "recall": 0.7167325428194994,
+            "f1": 0.7624386825508059,
             "support": 759
         },
         "class_1": {
-            "precision": 0.6918687589158345,
+            "precision": 0.6928571428571428,
             "recall": 0.7963875205254516,
-            "f1": 0.7404580152671756,
+            "f1": 0.7410236822001528,
             "support": 609
         },
         "confusion_matrix": [
             [
-                543,
-                216
+                544,
+                215
             ],
             [
                 124,

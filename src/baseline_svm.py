@@ -88,10 +88,11 @@ def tune_and_evaluate_task(task_name: str, target_col: str, df_train: pd.DataFra
     print(f"  OPTIMIZING & EVALUATING: {task_name.upper()}")
     print(f"=======================================================")
 
-    X_train = df_train["text"].values
-    y_train = df_train[target_col].values
-    X_val = df_val["text"].values
-    y_val = df_val[target_col].values
+    # Bypassa il bug di pyarrow convertendo a numpy array standard
+    X_train = np.array(df_train["text"].astype(str).tolist(), dtype=object)
+    y_train = np.array(df_train[target_col].tolist(), dtype=int)
+    X_val = np.array(df_val["text"].astype(str).tolist(), dtype=object)
+    y_val = np.array(df_val[target_col].tolist(), dtype=int)
 
     best_c = None
     if not c_candidates:
@@ -105,7 +106,6 @@ def tune_and_evaluate_task(task_name: str, target_col: str, df_train: pd.DataFra
     cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=42)
     best_cv_macro_f1 = -1.0
     best_cv_std = 0.0
-    best_c = None
 
     for c in c_candidates:
         pipeline = create_pipeline(c_value=c)
@@ -176,9 +176,11 @@ def main():
         c_candidates=args.c_values
     )
 
+    # Export per-sample predictions TSV with IDs and Gold Labels (crucial for Error Analysis!)
+    X_val_safe = np.array(df_val["text"].astype(str).tolist(), dtype=object)
     predictions = df_val[["id", "text", "hs", "stereotype"]].copy()
-    predictions["pred_hs"] = res_a["pipeline"].predict(df_val["text"].values)
-    predictions["pred_stereotype"] = res_b["pipeline"].predict(df_val["text"].values)
+    predictions["pred_hs"] = res_a["pipeline"].predict(X_val_safe)
+    predictions["pred_stereotype"] = res_b["pipeline"].predict(X_val_safe)
     os.makedirs(PREDICTIONS_DIR, exist_ok=True)
     predictions_file = os.path.join(PREDICTIONS_DIR, "baseline_svm_val.tsv")
     predictions.to_csv(predictions_file, sep="\t", index=False)
