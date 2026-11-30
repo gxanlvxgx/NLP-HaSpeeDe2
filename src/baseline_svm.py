@@ -8,6 +8,7 @@ once on the validation split using official Macro-F1.
 import os
 import json
 import argparse
+import joblib
 import pandas as pd
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -20,6 +21,7 @@ from evaluate import compute_official_metrics, print_metrics_summary
 PROCESSED_DIR = "data/processed"
 RESULTS_DIR = "results/metrics"
 PREDICTIONS_DIR = "results/predictions"
+CHECKPOINTS_DIR = "checkpoints"
 
 
 def load_dataset_splits():
@@ -175,6 +177,21 @@ def main():
         df_val=df_val,
         c_candidates=args.c_values
     )
+
+    # Save trained pipelines for held-out evaluation
+    os.makedirs(CHECKPOINTS_DIR, exist_ok=True)
+
+    joblib.dump(
+        res_a["pipeline"],
+        os.path.join(CHECKPOINTS_DIR, "baseline_svm_hs.joblib")
+    )
+
+    joblib.dump(
+        res_b["pipeline"],
+        os.path.join(CHECKPOINTS_DIR, "baseline_svm_stereotype.joblib")
+    )
+
+    print("[+] SVM pipelines successfully saved.")
 
     # Export per-sample predictions TSV with IDs and Gold Labels (crucial for Error Analysis!)
     X_val_safe = np.array(df_val["text"].astype(str).tolist(), dtype=object)

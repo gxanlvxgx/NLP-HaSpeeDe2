@@ -1,0 +1,131 @@
+{
+    "epoch": 3,
+    "preprocessing": true,
+    "combined_macro_f1": 0.7743678384173163,
+    "hs": {
+        "task": "Task A - Hate Speech (MTL)",
+        "macro_f1": 0.8032167428867012,
+        "accuracy": 0.8076639646278556,
+        "class_0": {
+            "precision": 0.8632138114209827,
+            "recall": 0.8044554455445545,
+            "f1": 0.8327994875080077,
+            "support": 808
+        },
+        "class_1": {
+            "precision": 0.7384105960264901,
+            "recall": 0.8123861566484517,
+            "f1": 0.7736339982653946,
+            "support": 549
+        },
+        "confusion_matrix": [
+            [
+                650,
+                158
+            ],
+            [
+                103,
+                446
+            ]
+        ]
+    },
+    "stereotype": {
+        "task": "Task B - Stereotype (MTL)",
+        "macro_f1": 0.7455189339479313,
+        "accuracy": 0.7457627118644068,
+        "class_0": {
+            "precision": 0.8157894736842105,
+            "recall": 0.699867197875166,
+            "f1": 0.7533952823445318,
+            "support": 753
+        },
+        "class_1": {
+            "precision": 0.6821378340365682,
+            "recall": 0.8029801324503312,
+            "f1": 0.7376425855513308,
+            "support": 604
+        },
+        "confusion_matrix": [
+            [
+                527,
+                226
+            ],
+            [
+                119,
+                485
+            ]
+        ]
+    },
+    "epoch_history": [
+        {
+            "epoch": 1,
+            "train_loss": 0.5831391967138241,
+            "val_loss": 0.4847615410847618,
+            "hs_macro_f1": 0.7774161655377125,
+            "stereotype_macro_f1": 0.7512265386294195,
+            "combined_macro_f1": 0.764321352083566
+        },
+        {
+            "epoch": 2,
+            "train_loss": 0.44632730509713703,
+            "val_loss": 0.5027754297569207,
+            "hs_macro_f1": 0.781117663301265,
+            "stereotype_macro_f1": 0.732502798942283,
+            "combined_macro_f1": 0.7568102311217739
+        },
+        {
+            "epoch": 3,
+            "train_loss": 0.3745777975291376,
+            "val_loss": 0.49766707758562656,
+            "hs_macro_f1": 0.8032167428867012,
+            "stereotype_macro_f1": 0.7455189339479313,
+            "combined_macro_f1": 0.7743678384173163
+        },
+        {
+            "epoch": 4,
+            "train_loss": 0.3302203219753326,
+            "val_loss": 0.5113664933136481,
+            "hs_macro_f1": 0.7990432894747872,
+            "stereotype_macro_f1": 0.7455010947408822,
+            "combined_macro_f1": 0.7722721921078347
+        }
+    ],
+    "training_config": {
+        "model_name": "Musixmatch/umberto-commoncrawl-cased-v1",
+        "seed": 999,
+        "run_id": null,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_epochs": 4,
+        "epochs_completed": 4,
+        "max_length": 128,
+        "dropout": 0.1,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "warmup_steps": 68,
+        "optimizer": "AdamW",
+        "loss_weights": {
+            "hs": 0.5,
+            "stereotype": 0.5
+        },
+        "early_stopping_patience": 2,
+        "selection_metric": "mean_of_task_macro_f1",
+        "gradient_clip_norm": 1.0,
+        "fp16": true,
+        "device": "cuda",
+        "train_samples": 5426,
+        "validation_samples": 1357,
+        "best_checkpoint": "checkpoints/multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_999_best.pt",
+        "tokenizer_dir": "checkpoints/multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_999_tokenizer",
+        "model_revision": "fe7b14808cccbbe2984b05e6fbfd71127f11008f",
+        "train_sha256": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+        "validation_sha256": "a45586943d3e74918aad2a83bc6bcbf5d4668f2c9b1a16767597e31074ce61ee",
+        "versions": {
+            "torch": "2.15.0",
+            "transformers": "4.57.6",
+            "datasets": "4.8.5",
+            "scikit-learn": "1.9.1"
+        },
+        "elapsed_seconds": 104.39361190400086
+    }
+}
