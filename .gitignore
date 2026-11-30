@@ -19,7 +19,6 @@ data/processed/
 checkpoints/
 models/
 results/predictions/
-results/figures/
 *.pt
 *.bin
 *.safetensors
@@ -29,3 +28,5 @@ results/figures/
 .vscode/
 .idea/
 *.log
+
+*.joblib

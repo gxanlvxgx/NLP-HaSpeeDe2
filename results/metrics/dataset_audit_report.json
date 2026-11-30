@@ -1,0 +1,99 @@
+{
+    "splits": {
+        "train": {
+            "num_samples": 5426,
+            "dup_text_exact": 0,
+            "dup_text_lower": 0,
+            "dup_id": 0,
+            "hs_positive_rate": 0.4051,
+            "stereotype_positive_rate": 0.4449
+        },
+        "val": {
+            "num_samples": 1357,
+            "dup_text_exact": 0,
+            "dup_text_lower": 0,
+            "dup_id": 0,
+            "hs_positive_rate": 0.4046,
+            "stereotype_positive_rate": 0.4451
+        },
+        "test_tw": {
+            "num_samples": 1263,
+            "dup_text_exact": 7,
+            "dup_text_lower": 7,
+            "dup_id": 0,
+            "hs_positive_rate": 0.4925,
+            "stereotype_positive_rate": 0.4505
+        },
+        "test_news": {
+            "num_samples": 500,
+            "dup_text_exact": 1,
+            "dup_text_lower": 1,
+            "dup_id": 0,
+            "hs_positive_rate": 0.362,
+            "stereotype_positive_rate": 0.35
+        }
+    },
+    "overlaps": {
+        "train_vs_val": {
+            "exact_text": 0,
+            "lowercase_text": 0,
+            "id": 0
+        },
+        "train_vs_test_tw": {
+            "exact_text": 0,
+            "lowercase_text": 0,
+            "id": 0
+        },
+        "train_vs_test_news": {
+            "exact_text": 0,
+            "lowercase_text": 0,
+            "id": 0
+        },
+        "val_vs_test_tw": {
+            "exact_text": 0,
+            "lowercase_text": 0,
+            "id": 0
+        },
+        "val_vs_test_news": {
+            "exact_text": 0,
+            "lowercase_text": 0,
+            "id": 0
+        },
+        "test_tw_vs_test_news": {
+            "exact_text": 0,
+            "lowercase_text": 0,
+            "id": 0
+        }
+    },
+    "few_shot_examples_seed42": [
+        {
+            "id": "2528",
+            "hs": 0,
+            "stereotype": 0,
+            "text": "Ma come si può sbeffeggiare una rom in quel modo? .Ma è esagerato anche mettere a processo quei 2 ragazzi per quella gabbia. #biancoenero"
+        },
+        {
+            "id": "1114",
+            "hs": 0,
+            "stereotype": 1,
+            "text": "«Eh perché sono immigrati, sono matti, hanno una cultura orribile» però, anche se fa male dirlo, quella senza cultura è lei."
+        },
+        {
+            "id": "9149",
+            "hs": 1,
+            "stereotype": 0,
+            "text": "REDDITO DI CITTADINANZA AGLI IMMIGRATI??? (ecco perché io dico: NO GRAZIE!!) #<PERSON_1> #RedditoDiCittadinanza #migranti URL URL"
+        },
+        {
+            "id": "8029",
+            "hs": 1,
+            "stereotype": 1,
+            "text": "@user sta arrivando un altro mezzo,un veliero,con 62 migranti,oltre a barche,barconi.Dove stiamo andando?Cosa diventa l'Italia,un lager di negri?Ci avviciniamo ad una rivolta sociale!"
+        }
+    ],
+    "checkpoints": [],
+    "train_majority_class": {
+        "hs": 0,
+        "stereotype": 0
+    }
+}

@@ -10,6 +10,8 @@ Evaluates both Task A (Hate Speech) and Task B (Stereotype) using official Macro
 import os
 import json
 import argparse
+import inspect
+from importlib.metadata import version
 import numpy as np
 import pandas as pd
 import torch
@@ -106,11 +108,17 @@ def train_and_evaluate(
 
     # Safe folder name for checkpoints
     model_slug = model_name.split("/")[-1]
-    output_dir = os.path.join(CHECKPOINTS_DIR, f"{model_slug}_{target_col}")
+    output_dir = os.path.join(CHECKPOINTS_DIR, f"{model_slug}_{target_col}_seed_{seed}")
 
+    # Support both older and newer Transformers 4.x argument names.
+    strategy_arg = (
+        "eval_strategy"
+        if "eval_strategy" in inspect.signature(TrainingArguments.__init__).parameters
+        else "evaluation_strategy"
+    )
     training_args = TrainingArguments(
         output_dir=output_dir,
-        eval_strategy="epoch",
+        **{strategy_arg: "epoch"},
         save_strategy="epoch",
         learning_rate=learning_rate,
         per_device_train_batch_size=batch_size,
@@ -126,15 +134,21 @@ def train_and_evaluate(
         save_total_limit=1,
         fp16=torch.cuda.is_available(),
         seed=seed,
+        data_seed=seed,
         report_to="none",
     )
 
+    tokenizer_arg = (
+        "processing_class"
+        if "processing_class" in inspect.signature(Trainer.__init__).parameters
+        else "tokenizer"
+    )
     trainer = Trainer(
         model=model,
         args=training_args,
         train_dataset=train_encoded,
         eval_dataset=val_encoded,
-        tokenizer=tokenizer,
+        **{tokenizer_arg: tokenizer},
         compute_metrics=compute_metrics_wrapper,
         callbacks=[EarlyStoppingCallback(early_stopping_patience=2)],
     )
@@ -142,8 +156,16 @@ def train_and_evaluate(
     print("[*] Starting model fine-tuning...")
     trainer.train()
 
+    # Trainer has restored the best checkpoint selected on validation Macro-F1.
+    if trainer.state.best_model_checkpoint is None:
+        raise RuntimeError("No best checkpoint was selected during training.")
+    trainer.save_model(output_dir)
+    tokenizer.save_pretrained(output_dir)
+    print(f"[+] Best model saved to: {output_dir}")
+    print(f"[+] Best checkpoint: {trainer.state.best_model_checkpoint}")
+    print(f"[+] Best validation Macro-F1: {trainer.state.best_metric}")
+
     print("[*] Evaluating best model on validation split...")
-    eval_results = trainer.evaluate()
 
     # Generate full metrics breakdown
     predictions = trainer.predict(val_encoded)
@@ -151,10 +173,40 @@ def train_and_evaluate(
     labels = predictions.label_ids
     detailed_report = compute_official_metrics(labels, preds, task_name=f"{model_name} on {task_name}")
 
+    detailed_report["training_config"] = {
+        "model_name": model_name,
+        "target_col": target_col,
+        "seed": seed,
+        "learning_rate": learning_rate,
+        "batch_size": batch_size,
+        "max_epochs": epochs,
+        "max_length": 128,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "early_stopping_patience": 2,
+        "fp16": bool(training_args.fp16),
+        "device": str(training_args.device),
+        "optimizer": training_args.optim.value,
+        "gradient_accumulation_steps": training_args.gradient_accumulation_steps,
+        "train_samples": len(train_ds),
+        "validation_samples": len(val_ds),
+        "best_checkpoint": trainer.state.best_model_checkpoint,
+        "best_validation_macro_f1": float(trainer.state.best_metric),
+        "saved_model_dir": output_dir,
+        "model_revision": getattr(model.config, "_commit_hash", None),
+        "versions": {name: version(name) for name in (
+            "torch", "transformers", "datasets", "accelerate", "scikit-learn"
+        )},
+    }
+
     print_metrics_summary(detailed_report)
 
     validation_df = pd.read_csv(os.path.join(PROCESSED_DIR, "val_split.tsv"), sep="\t")
     prediction_frame = validation_df[["id", "text", "hs", "stereotype"]].copy()
+    if len(preds) != len(prediction_frame) or not np.array_equal(
+        labels, prediction_frame[target_col].to_numpy()
+    ):
+        raise RuntimeError("Validation predictions and gold labels are not aligned.")
     prediction_frame[f"pred_{target_col}"] = preds
     os.makedirs(PREDICTIONS_DIR, exist_ok=True)
     predictions_file = os.path.join(
@@ -213,7 +265,7 @@ def main():
         all_results[target_col] = report
 
     # Export results
-    out_file = os.path.join(RESULTS_DIR, f"{model_slug}_val.json")
+    out_file = os.path.join(RESULTS_DIR, f"{model_slug}_seed_{args.seed}_{args.task}_val.json")
     with open(out_file, "w", encoding="utf-8") as f:
         json.dump(all_results, f, indent=4)
 

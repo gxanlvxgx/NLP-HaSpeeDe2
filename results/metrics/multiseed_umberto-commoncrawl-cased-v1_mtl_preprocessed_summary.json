@@ -1,0 +1,438 @@
+{
+  "model": "Musixmatch/umberto-commoncrawl-cased-v1",
+  "mode": "mtl",
+  "preprocessing": true,
+  "seeds": [
+    42,
+    123,
+    999
+  ],
+  "runs": {
+    "seed_42": {
+      "epoch": 3,
+      "preprocessing": true,
+      "combined_macro_f1": 0.7694738193795401,
+      "hs": {
+        "task": "Task A - Hate Speech (MTL)",
+        "macro_f1": 0.8044366826894708,
+        "accuracy": 0.812822402358143,
+        "class_0": {
+          "precision": 0.8337349397590361,
+          "recall": 0.8564356435643564,
+          "f1": 0.8449328449328449,
+          "support": 808
+        },
+        "class_1": {
+          "precision": 0.7798861480075902,
+          "recall": 0.7486338797814208,
+          "f1": 0.7639405204460966,
+          "support": 549
+        },
+        "confusion_matrix": [
+          [
+            692,
+            116
+          ],
+          [
+            138,
+            411
+          ]
+        ]
+      },
+      "stereotype": {
+        "task": "Task B - Stereotype (MTL)",
+        "macro_f1": 0.7345109560696095,
+        "accuracy": 0.7391304347826086,
+        "class_0": {
+          "precision": 0.7547892720306514,
+          "recall": 0.7848605577689243,
+          "f1": 0.76953125,
+          "support": 753
+        },
+        "class_1": {
+          "precision": 0.7177700348432056,
+          "recall": 0.6821192052980133,
+          "f1": 0.6994906621392191,
+          "support": 604
+        },
+        "confusion_matrix": [
+          [
+            591,
+            162
+          ],
+          [
+            192,
+            412
+          ]
+        ]
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5870554832528098,
+          "val_loss": 0.502628222448297,
+          "hs_macro_f1": 0.770584311145228,
+          "stereotype_macro_f1": 0.7086883123305654,
+          "combined_macro_f1": 0.7396363117378967
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.45732530666988275,
+          "val_loss": 0.5063759866626981,
+          "hs_macro_f1": 0.7769216240416363,
+          "stereotype_macro_f1": 0.714997086760342,
+          "combined_macro_f1": 0.7459593554009891
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.38395641562334953,
+          "val_loss": 0.4967865266603148,
+          "hs_macro_f1": 0.8044366826894708,
+          "stereotype_macro_f1": 0.7345109560696095,
+          "combined_macro_f1": 0.7694738193795401
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3367233009211832,
+          "val_loss": 0.5063999207826247,
+          "hs_macro_f1": 0.8017639370879537,
+          "stereotype_macro_f1": 0.7371321713858845,
+          "combined_macro_f1": 0.7694480542369191
+        }
+      ],
+      "training_config": {
+        "model_name": "Musixmatch/umberto-commoncrawl-cased-v1",
+        "seed": 42,
+        "run_id": null,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_epochs": 4,
+        "epochs_completed": 4,
+        "max_length": 128,
+        "dropout": 0.1,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "warmup_steps": 68,
+        "optimizer": "AdamW",
+        "loss_weights": {
+          "hs": 0.5,
+          "stereotype": 0.5
+        },
+        "early_stopping_patience": 2,
+        "selection_metric": "mean_of_task_macro_f1",
+        "gradient_clip_norm": 1.0,
+        "fp16": true,
+        "device": "cuda",
+        "train_samples": 5426,
+        "validation_samples": 1357,
+        "best_checkpoint": "checkpoints/multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_42_best.pt",
+        "tokenizer_dir": "checkpoints/multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_42_tokenizer",
+        "model_revision": "fe7b14808cccbbe2984b05e6fbfd71127f11008f",
+        "train_sha256": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+        "validation_sha256": "a45586943d3e74918aad2a83bc6bcbf5d4668f2c9b1a16767597e31074ce61ee",
+        "versions": {
+          "torch": "2.15.0",
+          "transformers": "4.57.6",
+          "datasets": "4.8.5",
+          "scikit-learn": "1.9.1"
+        },
+        "elapsed_seconds": 104.06986967200646
+      }
+    },
+    "seed_123": {
+      "epoch": 3,
+      "preprocessing": true,
+      "combined_macro_f1": 0.773415215106803,
+      "hs": {
+        "task": "Task A - Hate Speech (MTL)",
+        "macro_f1": 0.8023206567132279,
+        "accuracy": 0.8091378039793663,
+        "class_0": {
+          "precision": 0.8426966292134831,
+          "recall": 0.8353960396039604,
+          "f1": 0.839030453697949,
+          "support": 808
+        },
+        "class_1": {
+          "precision": 0.7607913669064749,
+          "recall": 0.7704918032786885,
+          "f1": 0.7656108597285067,
+          "support": 549
+        },
+        "confusion_matrix": [
+          [
+            675,
+            133
+          ],
+          [
+            126,
+            423
+          ]
+        ]
+      },
+      "stereotype": {
+        "task": "Task B - Stereotype (MTL)",
+        "macro_f1": 0.744509773500378,
+        "accuracy": 0.7487103905674282,
+        "class_0": {
+          "precision": 0.7647814910025706,
+          "recall": 0.7901726427622842,
+          "f1": 0.7772697583278902,
+          "support": 753
+        },
+        "class_1": {
+          "precision": 0.7271157167530224,
+          "recall": 0.6970198675496688,
+          "f1": 0.7117497886728656,
+          "support": 604
+        },
+        "confusion_matrix": [
+          [
+            595,
+            158
+          ],
+          [
+            183,
+            421
+          ]
+        ]
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5810763185814303,
+          "val_loss": 0.5614125500203233,
+          "hs_macro_f1": 0.6910725033602465,
+          "stereotype_macro_f1": 0.6758879397549735,
+          "combined_macro_f1": 0.68348022155761
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.4559672644030244,
+          "val_loss": 0.5052926408603249,
+          "hs_macro_f1": 0.7893050677699975,
+          "stereotype_macro_f1": 0.736532798185719,
+          "combined_macro_f1": 0.7629189329778583
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.39179612757137594,
+          "val_loss": 0.4932233378038568,
+          "hs_macro_f1": 0.8023206567132279,
+          "stereotype_macro_f1": 0.744509773500378,
+          "combined_macro_f1": 0.773415215106803
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3469367830286683,
+          "val_loss": 0.5025284807956122,
+          "hs_macro_f1": 0.7974202662174747,
+          "stereotype_macro_f1": 0.7489276745916049,
+          "combined_macro_f1": 0.7731739704045398
+        }
+      ],
+      "training_config": {
+        "model_name": "Musixmatch/umberto-commoncrawl-cased-v1",
+        "seed": 123,
+        "run_id": null,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_epochs": 4,
+        "epochs_completed": 4,
+        "max_length": 128,
+        "dropout": 0.1,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "warmup_steps": 68,
+        "optimizer": "AdamW",
+        "loss_weights": {
+          "hs": 0.5,
+          "stereotype": 0.5
+        },
+        "early_stopping_patience": 2,
+        "selection_metric": "mean_of_task_macro_f1",
+        "gradient_clip_norm": 1.0,
+        "fp16": true,
+        "device": "cuda",
+        "train_samples": 5426,
+        "validation_samples": 1357,
+        "best_checkpoint": "checkpoints/multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_123_best.pt",
+        "tokenizer_dir": "checkpoints/multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_123_tokenizer",
+        "model_revision": "fe7b14808cccbbe2984b05e6fbfd71127f11008f",
+        "train_sha256": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+        "validation_sha256": "a45586943d3e74918aad2a83bc6bcbf5d4668f2c9b1a16767597e31074ce61ee",
+        "versions": {
+          "torch": "2.15.0",
+          "transformers": "4.57.6",
+          "datasets": "4.8.5",
+          "scikit-learn": "1.9.1"
+        },
+        "elapsed_seconds": 104.46639845399477
+      }
+    },
+    "seed_999": {
+      "epoch": 3,
+      "preprocessing": true,
+      "combined_macro_f1": 0.7743678384173163,
+      "hs": {
+        "task": "Task A - Hate Speech (MTL)",
+        "macro_f1": 0.8032167428867012,
+        "accuracy": 0.8076639646278556,
+        "class_0": {
+          "precision": 0.8632138114209827,
+          "recall": 0.8044554455445545,
+          "f1": 0.8327994875080077,
+          "support": 808
+        },
+        "class_1": {
+          "precision": 0.7384105960264901,
+          "recall": 0.8123861566484517,
+          "f1": 0.7736339982653946,
+          "support": 549
+        },
+        "confusion_matrix": [
+          [
+            650,
+            158
+          ],
+          [
+            103,
+            446
+          ]
+        ]
+      },
+      "stereotype": {
+        "task": "Task B - Stereotype (MTL)",
+        "macro_f1": 0.7455189339479313,
+        "accuracy": 0.7457627118644068,
+        "class_0": {
+          "precision": 0.8157894736842105,
+          "recall": 0.699867197875166,
+          "f1": 0.7533952823445318,
+          "support": 753
+        },
+        "class_1": {
+          "precision": 0.6821378340365682,
+          "recall": 0.8029801324503312,
+          "f1": 0.7376425855513308,
+          "support": 604
+        },
+        "confusion_matrix": [
+          [
+            527,
+            226
+          ],
+          [
+            119,
+            485
+          ]
+        ]
+      },
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5831391967138241,
+          "val_loss": 0.4847615410847618,
+          "hs_macro_f1": 0.7774161655377125,
+          "stereotype_macro_f1": 0.7512265386294195,
+          "combined_macro_f1": 0.764321352083566
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.44632730509713703,
+          "val_loss": 0.5027754297569207,
+          "hs_macro_f1": 0.781117663301265,
+          "stereotype_macro_f1": 0.732502798942283,
+          "combined_macro_f1": 0.7568102311217739
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.3745777975291376,
+          "val_loss": 0.49766707758562656,
+          "hs_macro_f1": 0.8032167428867012,
+          "stereotype_macro_f1": 0.7455189339479313,
+          "combined_macro_f1": 0.7743678384173163
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3302203219753326,
+          "val_loss": 0.5113664933136481,
+          "hs_macro_f1": 0.7990432894747872,
+          "stereotype_macro_f1": 0.7455010947408822,
+          "combined_macro_f1": 0.7722721921078347
+        }
+      ],
+      "training_config": {
+        "model_name": "Musixmatch/umberto-commoncrawl-cased-v1",
+        "seed": 999,
+        "run_id": null,
+        "learning_rate": 2e-05,
+        "batch_size": 32,
+        "max_epochs": 4,
+        "epochs_completed": 4,
+        "max_length": 128,
+        "dropout": 0.1,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "warmup_steps": 68,
+        "optimizer": "AdamW",
+        "loss_weights": {
+          "hs": 0.5,
+          "stereotype": 0.5
+        },
+        "early_stopping_patience": 2,
+        "selection_metric": "mean_of_task_macro_f1",
+        "gradient_clip_norm": 1.0,
+        "fp16": true,
+        "device": "cuda",
+        "train_samples": 5426,
+        "validation_samples": 1357,
+        "best_checkpoint": "checkpoints/multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_999_best.pt",
+        "tokenizer_dir": "checkpoints/multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_999_tokenizer",
+        "model_revision": "fe7b14808cccbbe2984b05e6fbfd71127f11008f",
+        "train_sha256": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+        "validation_sha256": "a45586943d3e74918aad2a83bc6bcbf5d4668f2c9b1a16767597e31074ce61ee",
+        "versions": {
+          "torch": "2.15.0",
+          "transformers": "4.57.6",
+          "datasets": "4.8.5",
+          "scikit-learn": "1.9.1"
+        },
+        "elapsed_seconds": 104.39361190400086
+      }
+    }
+  },
+  "task_a_hs": {
+    "mean": 0.8033246940964668,
+    "std": 0.0010621353872275288,
+    "min": 0.8023206567132279,
+    "max": 0.8044366826894708,
+    "scores": [
+      0.8044366826894708,
+      0.8023206567132279,
+      0.8032167428867012
+    ]
+  },
+  "task_b_st": {
+    "mean": 0.7415132211726396,
+    "std": 0.006085095614044326,
+    "min": 0.7345109560696095,
+    "max": 0.7455189339479313,
+    "scores": [
+      0.7345109560696095,
+      0.744509773500378,
+      0.7455189339479313
+    ]
+  },
+  "combined": {
+    "mean": 0.772418957634553,
+    "std": 0.0025946584165915305,
+    "min": 0.7694738193795401,
+    "max": 0.7743678384173163,
+    "scores": [
+      0.7694738193795401,
+      0.773415215106803,
+      0.7743678384173163
+    ]
+  }
+}
