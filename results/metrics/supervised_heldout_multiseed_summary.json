@@ -1,0 +1,3149 @@
+{
+  "protocol_version": "haspeede2-supervised-heldout-v1",
+  "dataset_sha256": {
+    "train": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+    "val": "a45586943d3e74918aad2a83bc6bcbf5d4668f2c9b1a16767597e31074ce61ee",
+    "test_tw": "6e1d0c7077c03ebf6fbdb20003dea74efccb73dbb2803ca9a0c8816505be6c5b",
+    "test_news": "73b551e7ea7a81a6aa611032e6f5b55694ca851eaa366adf3344b6e28251c26d"
+  },
+  "seeds": [
+    42,
+    123,
+    999
+  ],
+  "std_ddof": 1,
+  "splits": {
+    "test_tw": {
+      "num_samples": 1263,
+      "svm": {
+        "protocol_version": "haspeede2-supervised-heldout-v1",
+        "configuration": "baseline_svm",
+        "split": "test_tw",
+        "num_samples": 1263,
+        "config": {
+          "dataset_sha256": {
+            "train": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+            "val": "a45586943d3e74918aad2a83bc6bcbf5d4668f2c9b1a16767597e31074ce61ee",
+            "test_tw": "6e1d0c7077c03ebf6fbdb20003dea74efccb73dbb2803ca9a0c8816505be6c5b",
+            "test_news": "73b551e7ea7a81a6aa611032e6f5b55694ca851eaa366adf3344b6e28251c26d"
+          },
+          "versions": {
+            "torch": "2.15.0",
+            "transformers": "4.57.6",
+            "scikit-learn": "1.9.1",
+            "joblib": "1.6.0",
+            "pandas": "3.1.1"
+          },
+          "script_sha256": "b526bc2bae91dfee250f804366e371e2a42cff9ac07a44aaee014f4142d9a3e4",
+          "model": "TF-IDF + LinearSVC",
+          "mode": "svm",
+          "seed": 42,
+          "checkpoint_sha256": {
+            "hs": "586bddb0cf755feecc81f6bc682ccf03f9f843c965fe6f5f9fdbf27dc53e2f3a",
+            "stereotype": "e1f0175ba77720a77e4651aa03e7aef20d14486c6ae39ae2e685405dc1949c75"
+          }
+        },
+        "hs": {
+          "task": "baseline_svm - test_tw - hs",
+          "macro_f1": 0.7364557250170727,
+          "accuracy": 0.7387173396674585,
+          "class_0": {
+            "precision": 0.807920792079208,
+            "recall": 0.6365054602184087,
+            "f1": 0.7120418848167539,
+            "support": 641
+          },
+          "class_1": {
+            "precision": 0.6926121372031663,
+            "recall": 0.8440514469453376,
+            "f1": 0.7608695652173914,
+            "support": 622
+          },
+          "confusion_matrix": [
+            [
+              408,
+              233
+            ],
+            [
+              97,
+              525
+            ]
+          ]
+        },
+        "stereotype": {
+          "task": "baseline_svm - test_tw - stereotype",
+          "macro_f1": 0.7062199813916061,
+          "accuracy": 0.7070467141726049,
+          "class_0": {
+            "precision": 0.8227091633466136,
+            "recall": 0.5951008645533141,
+            "f1": 0.6906354515050167,
+            "support": 694
+          },
+          "class_1": {
+            "precision": 0.6307490144546649,
+            "recall": 0.843585237258348,
+            "f1": 0.7218045112781954,
+            "support": 569
+          },
+          "confusion_matrix": [
+            [
+              413,
+              281
+            ],
+            [
+              89,
+              480
+            ]
+          ]
+        },
+        "combined_macro_f1": 0.7213378532043394
+      },
+      "configurations": {
+        "umberto-commoncrawl-cased-v1_st": {
+          "model": "Musixmatch/umberto-commoncrawl-cased-v1",
+          "mode": "st",
+          "preprocessing": false,
+          "runs": {
+            "seed_42": {
+              "hs": {
+                "task": "umberto-commoncrawl-cased-v1_hs_seed_42 - test_tw - hs",
+                "macro_f1": 0.8160103681601036,
+                "accuracy": 0.8163103721298496,
+                "class_0": {
+                  "precision": 0.8581436077057794,
+                  "recall": 0.7644305772230889,
+                  "f1": 0.8085808580858086,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7817919075144508,
+                  "recall": 0.8697749196141479,
+                  "f1": 0.8234398782343988,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    490,
+                    151
+                  ],
+                  [
+                    81,
+                    541
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "umberto-commoncrawl-cased-v1_stereotype_seed_42 - test_tw - stereotype",
+                "macro_f1": 0.782067169681093,
+                "accuracy": 0.782264449722882,
+                "class_0": {
+                  "precision": 0.8451400329489291,
+                  "recall": 0.739193083573487,
+                  "f1": 0.7886241352805534,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.7240853658536586,
+                  "recall": 0.8347978910369068,
+                  "f1": 0.7755102040816326,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    513,
+                    181
+                  ],
+                  [
+                    94,
+                    475
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7990387689205983
+            },
+            "seed_123": {
+              "hs": {
+                "task": "umberto-commoncrawl-cased-v1_hs_seed_123 - test_tw - hs",
+                "macro_f1": 0.8058416602613374,
+                "accuracy": 0.8060174188440221,
+                "class_0": {
+                  "precision": 0.839041095890411,
+                  "recall": 0.7644305772230889,
+                  "f1": 0.8,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7776141384388807,
+                  "recall": 0.8488745980707395,
+                  "f1": 0.8116833205226749,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    490,
+                    151
+                  ],
+                  [
+                    94,
+                    528
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "umberto-commoncrawl-cased-v1_stereotype_seed_123 - test_tw - stereotype",
+                "macro_f1": 0.7312779489968576,
+                "accuracy": 0.7323832145684878,
+                "class_0": {
+                  "precision": 0.8647540983606558,
+                  "recall": 0.6080691642651297,
+                  "f1": 0.7140439932318104,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.6490322580645161,
+                  "recall": 0.8840070298769771,
+                  "f1": 0.7485119047619048,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    422,
+                    272
+                  ],
+                  [
+                    66,
+                    503
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7685598046290976
+            },
+            "seed_999": {
+              "hs": {
+                "task": "umberto-commoncrawl-cased-v1_hs_seed_999 - test_tw - hs",
+                "macro_f1": 0.8089526139616741,
+                "accuracy": 0.8091844813935075,
+                "class_0": {
+                  "precision": 0.8460207612456747,
+                  "recall": 0.7628705148205929,
+                  "f1": 0.8022969647251845,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7781021897810219,
+                  "recall": 0.8569131832797428,
+                  "f1": 0.8156082631981637,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    489,
+                    152
+                  ],
+                  [
+                    89,
+                    533
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "umberto-commoncrawl-cased-v1_stereotype_seed_999 - test_tw - stereotype",
+                "macro_f1": 0.7662392173027588,
+                "accuracy": 0.7664291369754552,
+                "class_0": {
+                  "precision": 0.874296435272045,
+                  "recall": 0.6714697406340058,
+                  "f1": 0.7595762021189894,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.6876712328767123,
+                  "recall": 0.8822495606326889,
+                  "f1": 0.7729022324865281,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    466,
+                    228
+                  ],
+                  [
+                    67,
+                    502
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7875959156322164
+            }
+          },
+          "task_a_hs": {
+            "mean": 0.810268214127705,
+            "std": 0.0052104469990830165,
+            "min": 0.8058416602613374,
+            "max": 0.8160103681601036,
+            "scores": [
+              0.8160103681601036,
+              0.8058416602613374,
+              0.8089526139616741
+            ]
+          },
+          "task_b_st": {
+            "mean": 0.7598614453269033,
+            "std": 0.025988328456443652,
+            "min": 0.7312779489968576,
+            "max": 0.782067169681093,
+            "scores": [
+              0.782067169681093,
+              0.7312779489968576,
+              0.7662392173027588
+            ]
+          },
+          "combined": {
+            "mean": 0.7850648297273041,
+            "std": 0.015396318162605598,
+            "min": 0.7685598046290976,
+            "max": 0.7990387689205983,
+            "scores": [
+              0.7990387689205983,
+              0.7685598046290976,
+              0.7875959156322164
+            ]
+          }
+        },
+        "bert-base-italian-xxl-cased_st": {
+          "model": "dbmdz/bert-base-italian-xxl-cased",
+          "mode": "st",
+          "preprocessing": false,
+          "runs": {
+            "seed_42": {
+              "hs": {
+                "task": "bert-base-italian-xxl-cased_hs_seed_42 - test_tw - hs",
+                "macro_f1": 0.7951129521481279,
+                "accuracy": 0.7957244655581948,
+                "class_0": {
+                  "precision": 0.7771345875542692,
+                  "recall": 0.8377535101404057,
+                  "f1": 0.8063063063063063,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.8181818181818182,
+                  "recall": 0.752411575562701,
+                  "f1": 0.7839195979899497,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    537,
+                    104
+                  ],
+                  [
+                    154,
+                    468
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "bert-base-italian-xxl-cased_stereotype_seed_42 - test_tw - stereotype",
+                "macro_f1": 0.7650149848140475,
+                "accuracy": 0.765637371338084,
+                "class_0": {
+                  "precision": 0.8138801261829653,
+                  "recall": 0.7435158501440923,
+                  "f1": 0.7771084337349398,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.7170111287758346,
+                  "recall": 0.7926186291739895,
+                  "f1": 0.7529215358931552,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    516,
+                    178
+                  ],
+                  [
+                    118,
+                    451
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7800639684810877
+            },
+            "seed_123": {
+              "hs": {
+                "task": "bert-base-italian-xxl-cased_hs_seed_123 - test_tw - hs",
+                "macro_f1": 0.7845261451846797,
+                "accuracy": 0.784639746634996,
+                "class_0": {
+                  "precision": 0.783410138248848,
+                  "recall": 0.7956318252730109,
+                  "f1": 0.7894736842105263,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7859477124183006,
+                  "recall": 0.7733118971061094,
+                  "f1": 0.779578606158833,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    510,
+                    131
+                  ],
+                  [
+                    141,
+                    481
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "bert-base-italian-xxl-cased_stereotype_seed_123 - test_tw - stereotype",
+                "macro_f1": 0.7405454813874814,
+                "accuracy": 0.7410926365795725,
+                "class_0": {
+                  "precision": 0.8590998043052838,
+                  "recall": 0.6325648414985591,
+                  "f1": 0.7286307053941908,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.660904255319149,
+                  "recall": 0.8734622144112478,
+                  "f1": 0.7524602573807722,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    439,
+                    255
+                  ],
+                  [
+                    72,
+                    497
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7625358132860806
+            },
+            "seed_999": {
+              "hs": {
+                "task": "bert-base-italian-xxl-cased_hs_seed_999 - test_tw - hs",
+                "macro_f1": 0.7924625573869195,
+                "accuracy": 0.7925574030087095,
+                "class_0": {
+                  "precision": 0.8184873949579832,
+                  "recall": 0.7597503900156006,
+                  "f1": 0.7880258899676376,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7694610778443114,
+                  "recall": 0.8263665594855305,
+                  "f1": 0.7968992248062016,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    487,
+                    154
+                  ],
+                  [
+                    108,
+                    514
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "bert-base-italian-xxl-cased_stereotype_seed_999 - test_tw - stereotype",
+                "macro_f1": 0.7711645604022286,
+                "accuracy": 0.7719714964370546,
+                "class_0": {
+                  "precision": 0.8152173913043478,
+                  "recall": 0.7564841498559077,
+                  "f1": 0.7847533632286996,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.7269789983844911,
+                  "recall": 0.7908611599297012,
+                  "f1": 0.7575757575757576,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    525,
+                    169
+                  ],
+                  [
+                    119,
+                    450
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.781813558894574
+            }
+          },
+          "task_a_hs": {
+            "mean": 0.7907005515732424,
+            "std": 0.005508958049023719,
+            "min": 0.7845261451846797,
+            "max": 0.7951129521481279,
+            "scores": [
+              0.7951129521481279,
+              0.7845261451846797,
+              0.7924625573869195
+            ]
+          },
+          "task_b_st": {
+            "mean": 0.7589083422012525,
+            "std": 0.016197231643961106,
+            "min": 0.7405454813874814,
+            "max": 0.7711645604022286,
+            "scores": [
+              0.7650149848140475,
+              0.7405454813874814,
+              0.7711645604022286
+            ]
+          },
+          "combined": {
+            "mean": 0.7748044468872474,
+            "std": 0.010660900266089242,
+            "min": 0.7625358132860806,
+            "max": 0.781813558894574,
+            "scores": [
+              0.7800639684810877,
+              0.7625358132860806,
+              0.781813558894574
+            ]
+          }
+        },
+        "bert-base-italian-xxl-uncased_st": {
+          "model": "dbmdz/bert-base-italian-xxl-uncased",
+          "mode": "st",
+          "preprocessing": false,
+          "runs": {
+            "seed_42": {
+              "hs": {
+                "task": "bert-base-italian-xxl-uncased_hs_seed_42 - test_tw - hs",
+                "macro_f1": 0.7940943361207117,
+                "accuracy": 0.7941409342834521,
+                "class_0": {
+                  "precision": 0.797191887675507,
+                  "recall": 0.797191887675507,
+                  "f1": 0.797191887675507,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7909967845659164,
+                  "recall": 0.7909967845659164,
+                  "f1": 0.7909967845659164,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    511,
+                    130
+                  ],
+                  [
+                    130,
+                    492
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "bert-base-italian-xxl-uncased_stereotype_seed_42 - test_tw - stereotype",
+                "macro_f1": 0.7982623002361842,
+                "accuracy": 0.7996832937450514,
+                "class_0": {
+                  "precision": 0.8266666666666667,
+                  "recall": 0.8040345821325648,
+                  "f1": 0.8151935719503287,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.7687074829931972,
+                  "recall": 0.7943760984182777,
+                  "f1": 0.7813310285220397,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    558,
+                    136
+                  ],
+                  [
+                    117,
+                    452
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7961783181784479
+            },
+            "seed_123": {
+              "hs": {
+                "task": "bert-base-italian-xxl-uncased_hs_seed_123 - test_tw - hs",
+                "macro_f1": 0.8035769828926905,
+                "accuracy": 0.8036421219319082,
+                "class_0": {
+                  "precision": 0.8046511627906977,
+                  "recall": 0.8096723868954758,
+                  "f1": 0.807153965785381,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.8025889967637541,
+                  "recall": 0.797427652733119,
+                  "f1": 0.8,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    519,
+                    122
+                  ],
+                  [
+                    126,
+                    496
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "bert-base-italian-xxl-uncased_stereotype_seed_123 - test_tw - stereotype",
+                "macro_f1": 0.7407099998488612,
+                "accuracy": 0.7418844022169437,
+                "class_0": {
+                  "precision": 0.8801652892561983,
+                  "recall": 0.6138328530259366,
+                  "f1": 0.7232597623089984,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.6559691912708601,
+                  "recall": 0.8980667838312829,
+                  "f1": 0.7581602373887241,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    426,
+                    268
+                  ],
+                  [
+                    58,
+                    511
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7721434913707759
+            },
+            "seed_999": {
+              "hs": {
+                "task": "bert-base-italian-xxl-uncased_hs_seed_999 - test_tw - hs",
+                "macro_f1": 0.7909705957581259,
+                "accuracy": 0.7909738717339667,
+                "class_0": {
+                  "precision": 0.8006379585326954,
+                  "recall": 0.7831513260530422,
+                  "f1": 0.7917981072555205,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7814465408805031,
+                  "recall": 0.7990353697749196,
+                  "f1": 0.7901430842607313,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    502,
+                    139
+                  ],
+                  [
+                    125,
+                    497
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "bert-base-italian-xxl-uncased_stereotype_seed_999 - test_tw - stereotype",
+                "macro_f1": 0.7796790759314478,
+                "accuracy": 0.779889152810768,
+                "class_0": {
+                  "precision": 0.8421052631578947,
+                  "recall": 0.7377521613832853,
+                  "f1": 0.7864823348694316,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.7221374045801526,
+                  "recall": 0.8312829525483304,
+                  "f1": 0.7728758169934641,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    512,
+                    182
+                  ],
+                  [
+                    96,
+                    473
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7853248358447869
+            }
+          },
+          "task_a_hs": {
+            "mean": 0.7962139715905093,
+            "std": 0.006565050650242352,
+            "min": 0.7909705957581259,
+            "max": 0.8035769828926905,
+            "scores": [
+              0.7940943361207117,
+              0.8035769828926905,
+              0.7909705957581259
+            ]
+          },
+          "task_b_st": {
+            "mean": 0.7728837920054978,
+            "std": 0.029371733566370746,
+            "min": 0.7407099998488612,
+            "max": 0.7982623002361842,
+            "scores": [
+              0.7982623002361842,
+              0.7407099998488612,
+              0.7796790759314478
+            ]
+          },
+          "combined": {
+            "mean": 0.7845488817980035,
+            "std": 0.0120361872464139,
+            "min": 0.7721434913707759,
+            "max": 0.7961783181784479,
+            "scores": [
+              0.7961783181784479,
+              0.7721434913707759,
+              0.7853248358447869
+            ]
+          }
+        },
+        "umberto-commoncrawl-cased-v1_mtl": {
+          "model": "Musixmatch/umberto-commoncrawl-cased-v1",
+          "mode": "mtl",
+          "preprocessing": false,
+          "runs": {
+            "seed_42": {
+              "hs": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_seed_42 - test_tw - hs",
+                "macro_f1": 0.8124462006997055,
+                "accuracy": 0.8131433095803642,
+                "class_0": {
+                  "precision": 0.8715596330275229,
+                  "recall": 0.7410296411856474,
+                  "f1": 0.8010118043844857,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7688022284122563,
+                  "recall": 0.887459807073955,
+                  "f1": 0.8238805970149253,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    475,
+                    166
+                  ],
+                  [
+                    70,
+                    552
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_seed_42 - test_tw - stereotype",
+                "macro_f1": 0.7790924016994194,
+                "accuracy": 0.7790973871733967,
+                "class_0": {
+                  "precision": 0.8608695652173913,
+                  "recall": 0.7132564841498559,
+                  "f1": 0.7801418439716312,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.7107558139534884,
+                  "recall": 0.859402460456942,
+                  "f1": 0.7780429594272077,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    495,
+                    199
+                  ],
+                  [
+                    80,
+                    489
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7957693011995625
+            },
+            "seed_123": {
+              "hs": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_seed_123 - test_tw - hs",
+                "macro_f1": 0.8174956398490156,
+                "accuracy": 0.8178939034045922,
+                "class_0": {
+                  "precision": 0.8650088809946714,
+                  "recall": 0.7597503900156006,
+                  "f1": 0.8089700996677741,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.78,
+                  "recall": 0.8778135048231511,
+                  "f1": 0.8260211800302572,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    487,
+                    154
+                  ],
+                  [
+                    76,
+                    546
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_seed_123 - test_tw - stereotype",
+                "macro_f1": 0.778255438899228,
+                "accuracy": 0.7783056215360253,
+                "class_0": {
+                  "precision": 0.8763636363636363,
+                  "recall": 0.6945244956772334,
+                  "f1": 0.77491961414791,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.7026647966339411,
+                  "recall": 0.8804920913884007,
+                  "f1": 0.781591263650546,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    482,
+                    212
+                  ],
+                  [
+                    68,
+                    501
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7978755393741218
+            },
+            "seed_999": {
+              "hs": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_seed_999 - test_tw - hs",
+                "macro_f1": 0.8094073973470959,
+                "accuracy": 0.8099762470308789,
+                "class_0": {
+                  "precision": 0.8625678119349005,
+                  "recall": 0.7441497659906396,
+                  "f1": 0.7989949748743719,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7690140845070422,
+                  "recall": 0.8778135048231511,
+                  "f1": 0.8198198198198198,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    477,
+                    164
+                  ],
+                  [
+                    76,
+                    546
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_seed_999 - test_tw - stereotype",
+                "macro_f1": 0.7662175092942635,
+                "accuracy": 0.7664291369754552,
+                "class_0": {
+                  "precision": 0.8757062146892656,
+                  "recall": 0.670028818443804,
+                  "f1": 0.7591836734693878,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.6871584699453552,
+                  "recall": 0.8840070298769771,
+                  "f1": 0.7732513451191392,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    465,
+                    229
+                  ],
+                  [
+                    66,
+                    503
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7878124533206796
+            }
+          },
+          "task_a_hs": {
+            "mean": 0.8131164126319389,
+            "std": 0.00408556051454955,
+            "min": 0.8094073973470959,
+            "max": 0.8174956398490156,
+            "scores": [
+              0.8124462006997055,
+              0.8174956398490156,
+              0.8094073973470959
+            ]
+          },
+          "task_b_st": {
+            "mean": 0.774521783297637,
+            "std": 0.007203877547859528,
+            "min": 0.7662175092942635,
+            "max": 0.7790924016994194,
+            "scores": [
+              0.7790924016994194,
+              0.778255438899228,
+              0.7662175092942635
+            ]
+          },
+          "combined": {
+            "mean": 0.793819097964788,
+            "std": 0.0053074376795624635,
+            "min": 0.7878124533206796,
+            "max": 0.7978755393741218,
+            "scores": [
+              0.7957693011995625,
+              0.7978755393741218,
+              0.7878124533206796
+            ]
+          }
+        },
+        "bert-base-italian-xxl-cased_mtl": {
+          "model": "dbmdz/bert-base-italian-xxl-cased",
+          "mode": "mtl",
+          "preprocessing": false,
+          "runs": {
+            "seed_42": {
+              "hs": {
+                "task": "multitask_bert-base-italian-xxl-cased_seed_42 - test_tw - hs",
+                "macro_f1": 0.8075932305396823,
+                "accuracy": 0.8076009501187649,
+                "class_0": {
+                  "precision": 0.8241042345276873,
+                  "recall": 0.7893915756630265,
+                  "f1": 0.8063745019920319,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7919876733436055,
+                  "recall": 0.8263665594855305,
+                  "f1": 0.8088119590873328,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    506,
+                    135
+                  ],
+                  [
+                    108,
+                    514
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_bert-base-italian-xxl-cased_seed_42 - test_tw - stereotype",
+                "macro_f1": 0.7624665860887795,
+                "accuracy": 0.7624703087885986,
+                "class_0": {
+                  "precision": 0.8432055749128919,
+                  "recall": 0.6974063400576369,
+                  "f1": 0.7634069400630915,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.6952104499274311,
+                  "recall": 0.8418277680140598,
+                  "f1": 0.7615262321144675,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    484,
+                    210
+                  ],
+                  [
+                    90,
+                    479
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7850299083142309
+            },
+            "seed_123": {
+              "hs": {
+                "task": "multitask_bert-base-italian-xxl-cased_seed_123 - test_tw - hs",
+                "macro_f1": 0.8067819309016493,
+                "accuracy": 0.8068091844813935,
+                "class_0": {
+                  "precision": 0.8116169544740973,
+                  "recall": 0.8065522620904836,
+                  "f1": 0.809076682316119,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.8019169329073482,
+                  "recall": 0.8070739549839229,
+                  "f1": 0.8044871794871795,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    517,
+                    124
+                  ],
+                  [
+                    120,
+                    502
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_bert-base-italian-xxl-cased_seed_123 - test_tw - stereotype",
+                "macro_f1": 0.7702495533832474,
+                "accuracy": 0.770387965162312,
+                "class_0": {
+                  "precision": 0.8366666666666667,
+                  "recall": 0.723342939481268,
+                  "f1": 0.7758887171561051,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.7104072398190046,
+                  "recall": 0.827768014059754,
+                  "f1": 0.7646103896103896,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    502,
+                    192
+                  ],
+                  [
+                    98,
+                    471
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7885157421424484
+            },
+            "seed_999": {
+              "hs": {
+                "task": "multitask_bert-base-italian-xxl-cased_seed_999 - test_tw - hs",
+                "macro_f1": 0.8043941574259568,
+                "accuracy": 0.8044338875692795,
+                "class_0": {
+                  "precision": 0.8261589403973509,
+                  "recall": 0.7784711388455539,
+                  "f1": 0.8016064257028113,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7845220030349014,
+                  "recall": 0.8311897106109325,
+                  "f1": 0.8071818891491023,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    499,
+                    142
+                  ],
+                  [
+                    105,
+                    517
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_bert-base-italian-xxl-cased_seed_999 - test_tw - stereotype",
+                "macro_f1": 0.765625470193494,
+                "accuracy": 0.765637371338084,
+                "class_0": {
+                  "precision": 0.8553571428571428,
+                  "recall": 0.6902017291066282,
+                  "f1": 0.7639553429027113,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.6941678520625889,
+                  "recall": 0.8576449912126538,
+                  "f1": 0.7672955974842768,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    479,
+                    215
+                  ],
+                  [
+                    81,
+                    488
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7850098138097255
+            }
+          },
+          "task_a_hs": {
+            "mean": 0.8062564396224294,
+            "std": 0.0016630162386887673,
+            "min": 0.8043941574259568,
+            "max": 0.8075932305396823,
+            "scores": [
+              0.8075932305396823,
+              0.8067819309016493,
+              0.8043941574259568
+            ]
+          },
+          "task_b_st": {
+            "mean": 0.7661138698885069,
+            "std": 0.003914402339215515,
+            "min": 0.7624665860887795,
+            "max": 0.7702495533832474,
+            "scores": [
+              0.7624665860887795,
+              0.7702495533832474,
+              0.765625470193494
+            ]
+          },
+          "combined": {
+            "mean": 0.7861851547554682,
+            "std": 0.002018372890112457,
+            "min": 0.7850098138097255,
+            "max": 0.7885157421424484,
+            "scores": [
+              0.7850299083142309,
+              0.7885157421424484,
+              0.7850098138097255
+            ]
+          }
+        },
+        "bert-base-italian-xxl-uncased_mtl": {
+          "model": "dbmdz/bert-base-italian-xxl-uncased",
+          "mode": "mtl",
+          "preprocessing": false,
+          "runs": {
+            "seed_42": {
+              "hs": {
+                "task": "multitask_bert-base-italian-xxl-uncased_seed_42 - test_tw - hs",
+                "macro_f1": 0.8012588512981904,
+                "accuracy": 0.8012668250197942,
+                "class_0": {
+                  "precision": 0.8095238095238095,
+                  "recall": 0.7956318252730109,
+                  "f1": 0.8025177025963808,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7930489731437599,
+                  "recall": 0.8070739549839229,
+                  "f1": 0.8,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    510,
+                    131
+                  ],
+                  [
+                    120,
+                    502
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_bert-base-italian-xxl-uncased_seed_42 - test_tw - stereotype",
+                "macro_f1": 0.7817384883666127,
+                "accuracy": 0.782264449722882,
+                "class_0": {
+                  "precision": 0.8320126782884311,
+                  "recall": 0.7564841498559077,
+                  "f1": 0.7924528301886793,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.7325949367088608,
+                  "recall": 0.8137082601054482,
+                  "f1": 0.7710241465445462,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    525,
+                    169
+                  ],
+                  [
+                    106,
+                    463
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7914986698324016
+            },
+            "seed_123": {
+              "hs": {
+                "task": "multitask_bert-base-italian-xxl-uncased_seed_123 - test_tw - hs",
+                "macro_f1": 0.8052245542766869,
+                "accuracy": 0.8052256532066508,
+                "class_0": {
+                  "precision": 0.816,
+                  "recall": 0.7956318252730109,
+                  "f1": 0.8056872037914692,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7946708463949843,
+                  "recall": 0.815112540192926,
+                  "f1": 0.8047619047619048,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    510,
+                    131
+                  ],
+                  [
+                    115,
+                    507
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_bert-base-italian-xxl-uncased_seed_123 - test_tw - stereotype",
+                "macro_f1": 0.7789177682287108,
+                "accuracy": 0.7790973871733967,
+                "class_0": {
+                  "precision": 0.8429752066115702,
+                  "recall": 0.7348703170028819,
+                  "f1": 0.7852193995381063,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.7203647416413373,
+                  "recall": 0.8330404217926186,
+                  "f1": 0.7726161369193154,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    510,
+                    184
+                  ],
+                  [
+                    95,
+                    474
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7920711612526989
+            },
+            "seed_999": {
+              "hs": {
+                "task": "multitask_bert-base-italian-xxl-uncased_seed_999 - test_tw - hs",
+                "macro_f1": 0.779892910362943,
+                "accuracy": 0.7814726840855107,
+                "class_0": {
+                  "precision": 0.8543689320388349,
+                  "recall": 0.6864274570982839,
+                  "f1": 0.7612456747404844,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7312834224598931,
+                  "recall": 0.8794212218649518,
+                  "f1": 0.7985401459854015,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    440,
+                    201
+                  ],
+                  [
+                    75,
+                    547
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_bert-base-italian-xxl-uncased_seed_999 - test_tw - stereotype",
+                "macro_f1": 0.7171296692838449,
+                "accuracy": 0.7205067300079177,
+                "class_0": {
+                  "precision": 0.8955916473317865,
+                  "recall": 0.5561959654178674,
+                  "f1": 0.6862222222222222,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.6298076923076923,
+                  "recall": 0.9209138840070299,
+                  "f1": 0.7480371163454675,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    386,
+                    308
+                  ],
+                  [
+                    45,
+                    524
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7485112898233939
+            }
+          },
+          "task_a_hs": {
+            "mean": 0.7954587719792734,
+            "std": 0.013625481126275029,
+            "min": 0.779892910362943,
+            "max": 0.8052245542766869,
+            "scores": [
+              0.8012588512981904,
+              0.8052245542766869,
+              0.779892910362943
+            ]
+          },
+          "task_b_st": {
+            "mean": 0.7592619752930562,
+            "std": 0.036514894533114226,
+            "min": 0.7171296692838449,
+            "max": 0.7817384883666127,
+            "scores": [
+              0.7817384883666127,
+              0.7789177682287108,
+              0.7171296692838449
+            ]
+          },
+          "combined": {
+            "mean": 0.7773603736361648,
+            "std": 0.024985679182959776,
+            "min": 0.7485112898233939,
+            "max": 0.7920711612526989,
+            "scores": [
+              0.7914986698324016,
+              0.7920711612526989,
+              0.7485112898233939
+            ]
+          }
+        },
+        "umberto-commoncrawl-cased-v1_mtl_preprocessed": {
+          "model": "Musixmatch/umberto-commoncrawl-cased-v1",
+          "mode": "mtl",
+          "preprocessing": true,
+          "runs": {
+            "seed_42": {
+              "hs": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_42 - test_tw - hs",
+                "macro_f1": 0.8234291786434123,
+                "accuracy": 0.8234362628661916,
+                "class_0": {
+                  "precision": 0.8317460317460318,
+                  "recall": 0.8174726989079563,
+                  "f1": 0.8245476003147129,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.8151658767772512,
+                  "recall": 0.8295819935691319,
+                  "f1": 0.8223107569721115,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    524,
+                    117
+                  ],
+                  [
+                    106,
+                    516
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_42 - test_tw - stereotype",
+                "macro_f1": 0.7808923507049903,
+                "accuracy": 0.7814726840855107,
+                "class_0": {
+                  "precision": 0.8296529968454258,
+                  "recall": 0.7579250720461095,
+                  "f1": 0.7921686746987951,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.7329093799682035,
+                  "recall": 0.8101933216168717,
+                  "f1": 0.7696160267111853,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    526,
+                    168
+                  ],
+                  [
+                    108,
+                    461
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.8021607646742013
+            },
+            "seed_123": {
+              "hs": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_123 - test_tw - hs",
+                "macro_f1": 0.8146151568678617,
+                "accuracy": 0.8147268408551069,
+                "class_0": {
+                  "precision": 0.8443316412859561,
+                  "recall": 0.7784711388455539,
+                  "f1": 0.810064935064935,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7886904761904762,
+                  "recall": 0.8520900321543409,
+                  "f1": 0.8191653786707882,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    499,
+                    142
+                  ],
+                  [
+                    92,
+                    530
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_123 - test_tw - stereotype",
+                "macro_f1": 0.7650894028582775,
+                "accuracy": 0.765637371338084,
+                "class_0": {
+                  "precision": 0.8158730158730159,
+                  "recall": 0.7406340057636888,
+                  "f1": 0.7764350453172205,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.7156398104265402,
+                  "recall": 0.7961335676625659,
+                  "f1": 0.7537437603993344,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    514,
+                    180
+                  ],
+                  [
+                    116,
+                    453
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7898522798630696
+            },
+            "seed_999": {
+              "hs": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_999 - test_tw - hs",
+                "macro_f1": 0.8097585877652116,
+                "accuracy": 0.8107680126682502,
+                "class_0": {
+                  "precision": 0.879245283018868,
+                  "recall": 0.7269890795631825,
+                  "f1": 0.7959009393680615,
+                  "support": 641
+                },
+                "class_1": {
+                  "precision": 0.7612551159618008,
+                  "recall": 0.8971061093247589,
+                  "f1": 0.8236162361623616,
+                  "support": 622
+                },
+                "confusion_matrix": [
+                  [
+                    466,
+                    175
+                  ],
+                  [
+                    64,
+                    558
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_999 - test_tw - stereotype",
+                "macro_f1": 0.7599947144547079,
+                "accuracy": 0.7608867775138559,
+                "class_0": {
+                  "precision": 0.8983739837398373,
+                  "recall": 0.6368876080691642,
+                  "f1": 0.7453625632377741,
+                  "support": 694
+                },
+                "class_1": {
+                  "precision": 0.6731517509727627,
+                  "recall": 0.9121265377855887,
+                  "f1": 0.7746268656716417,
+                  "support": 569
+                },
+                "confusion_matrix": [
+                  [
+                    442,
+                    252
+                  ],
+                  [
+                    50,
+                    519
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7848766511099597
+            }
+          },
+          "task_a_hs": {
+            "mean": 0.8159343077588286,
+            "std": 0.006930107000951696,
+            "min": 0.8097585877652116,
+            "max": 0.8234291786434123,
+            "scores": [
+              0.8234291786434123,
+              0.8146151568678617,
+              0.8097585877652116
+            ]
+          },
+          "task_b_st": {
+            "mean": 0.7686588226726586,
+            "std": 0.010896484229821621,
+            "min": 0.7599947144547079,
+            "max": 0.7808923507049903,
+            "scores": [
+              0.7808923507049903,
+              0.7650894028582775,
+              0.7599947144547079
+            ]
+          },
+          "combined": {
+            "mean": 0.7922965652157435,
+            "std": 0.008897530196035964,
+            "min": 0.7848766511099597,
+            "max": 0.8021607646742013,
+            "scores": [
+              0.8021607646742013,
+              0.7898522798630696,
+              0.7848766511099597
+            ]
+          }
+        }
+      }
+    },
+    "test_news": {
+      "num_samples": 500,
+      "svm": {
+        "protocol_version": "haspeede2-supervised-heldout-v1",
+        "configuration": "baseline_svm",
+        "split": "test_news",
+        "num_samples": 500,
+        "config": {
+          "dataset_sha256": {
+            "train": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+            "val": "a45586943d3e74918aad2a83bc6bcbf5d4668f2c9b1a16767597e31074ce61ee",
+            "test_tw": "6e1d0c7077c03ebf6fbdb20003dea74efccb73dbb2803ca9a0c8816505be6c5b",
+            "test_news": "73b551e7ea7a81a6aa611032e6f5b55694ca851eaa366adf3344b6e28251c26d"
+          },
+          "versions": {
+            "torch": "2.15.0",
+            "transformers": "4.57.6",
+            "scikit-learn": "1.9.1",
+            "joblib": "1.6.0",
+            "pandas": "3.1.1"
+          },
+          "script_sha256": "b526bc2bae91dfee250f804366e371e2a42cff9ac07a44aaee014f4142d9a3e4",
+          "model": "TF-IDF + LinearSVC",
+          "mode": "svm",
+          "seed": 42,
+          "checkpoint_sha256": {
+            "hs": "586bddb0cf755feecc81f6bc682ccf03f9f843c965fe6f5f9fdbf27dc53e2f3a",
+            "stereotype": "e1f0175ba77720a77e4651aa03e7aef20d14486c6ae39ae2e685405dc1949c75"
+          }
+        },
+        "hs": {
+          "task": "baseline_svm - test_news - hs",
+          "macro_f1": 0.7152993736586221,
+          "accuracy": 0.766,
+          "class_0": {
+            "precision": 0.7576530612244898,
+            "recall": 0.9310344827586207,
+            "f1": 0.8354430379746836,
+            "support": 319
+          },
+          "class_1": {
+            "precision": 0.7962962962962963,
+            "recall": 0.47513812154696133,
+            "f1": 0.5951557093425606,
+            "support": 181
+          },
+          "confusion_matrix": [
+            [
+              297,
+              22
+            ],
+            [
+              95,
+              86
+            ]
+          ]
+        },
+        "stereotype": {
+          "task": "baseline_svm - test_news - stereotype",
+          "macro_f1": 0.7295963870282168,
+          "accuracy": 0.772,
+          "class_0": {
+            "precision": 0.7828418230563002,
+            "recall": 0.8984615384615384,
+            "f1": 0.836676217765043,
+            "support": 325
+          },
+          "class_1": {
+            "precision": 0.7401574803149606,
+            "recall": 0.5371428571428571,
+            "f1": 0.6225165562913907,
+            "support": 175
+          },
+          "confusion_matrix": [
+            [
+              292,
+              33
+            ],
+            [
+              81,
+              94
+            ]
+          ]
+        },
+        "combined_macro_f1": 0.7224478803434194
+      },
+      "configurations": {
+        "umberto-commoncrawl-cased-v1_st": {
+          "model": "Musixmatch/umberto-commoncrawl-cased-v1",
+          "mode": "st",
+          "preprocessing": false,
+          "runs": {
+            "seed_42": {
+              "hs": {
+                "task": "umberto-commoncrawl-cased-v1_hs_seed_42 - test_news - hs",
+                "macro_f1": 0.603923155393199,
+                "accuracy": 0.722,
+                "class_0": {
+                  "precision": 0.698237885462555,
+                  "recall": 0.9937304075235109,
+                  "f1": 0.8201811125485123,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9565217391304348,
+                  "recall": 0.2430939226519337,
+                  "f1": 0.3876651982378855,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    317,
+                    2
+                  ],
+                  [
+                    137,
+                    44
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "umberto-commoncrawl-cased-v1_stereotype_seed_42 - test_news - stereotype",
+                "macro_f1": 0.7261522205904449,
+                "accuracy": 0.774,
+                "class_0": {
+                  "precision": 0.7760416666666666,
+                  "recall": 0.916923076923077,
+                  "f1": 0.840620592383639,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.7672413793103449,
+                  "recall": 0.5085714285714286,
+                  "f1": 0.6116838487972509,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    298,
+                    27
+                  ],
+                  [
+                    86,
+                    89
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.665037687991822
+            },
+            "seed_123": {
+              "hs": {
+                "task": "umberto-commoncrawl-cased-v1_hs_seed_123 - test_news - hs",
+                "macro_f1": 0.6339515484958737,
+                "accuracy": 0.736,
+                "class_0": {
+                  "precision": 0.7101123595505618,
+                  "recall": 0.9905956112852664,
+                  "f1": 0.8272251308900523,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9454545454545454,
+                  "recall": 0.287292817679558,
+                  "f1": 0.4406779661016949,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    316,
+                    3
+                  ],
+                  [
+                    129,
+                    52
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "umberto-commoncrawl-cased-v1_stereotype_seed_123 - test_news - stereotype",
+                "macro_f1": 0.6747137480983265,
+                "accuracy": 0.74,
+                "class_0": {
+                  "precision": 0.7443609022556391,
+                  "recall": 0.9138461538461539,
+                  "f1": 0.8204419889502762,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.7227722772277227,
+                  "recall": 0.41714285714285715,
+                  "f1": 0.5289855072463768,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    297,
+                    28
+                  ],
+                  [
+                    102,
+                    73
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.6543326482971001
+            },
+            "seed_999": {
+              "hs": {
+                "task": "umberto-commoncrawl-cased-v1_hs_seed_999 - test_news - hs",
+                "macro_f1": 0.7226240285360251,
+                "accuracy": 0.786,
+                "class_0": {
+                  "precision": 0.7523809523809524,
+                  "recall": 0.9905956112852664,
+                  "f1": 0.8552097428958051,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9625,
+                  "recall": 0.425414364640884,
+                  "f1": 0.5900383141762452,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    316,
+                    3
+                  ],
+                  [
+                    104,
+                    77
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "umberto-commoncrawl-cased-v1_stereotype_seed_999 - test_news - stereotype",
+                "macro_f1": 0.6983772697110454,
+                "accuracy": 0.76,
+                "class_0": {
+                  "precision": 0.7556109725685786,
+                  "recall": 0.9323076923076923,
+                  "f1": 0.8347107438016529,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.7777777777777778,
+                  "recall": 0.44,
+                  "f1": 0.5620437956204379,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    303,
+                    22
+                  ],
+                  [
+                    98,
+                    77
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7105006491235353
+            }
+          },
+          "task_a_hs": {
+            "mean": 0.6534995774750326,
+            "std": 0.06171765062723027,
+            "min": 0.603923155393199,
+            "max": 0.7226240285360251,
+            "scores": [
+              0.603923155393199,
+              0.6339515484958737,
+              0.7226240285360251
+            ]
+          },
+          "task_b_st": {
+            "mean": 0.6997477461332723,
+            "std": 0.02574660690845525,
+            "min": 0.6747137480983265,
+            "max": 0.7261522205904449,
+            "scores": [
+              0.7261522205904449,
+              0.6747137480983265,
+              0.6983772697110454
+            ]
+          },
+          "combined": {
+            "mean": 0.6766236618041525,
+            "std": 0.029822594975867055,
+            "min": 0.6543326482971001,
+            "max": 0.7105006491235353,
+            "scores": [
+              0.665037687991822,
+              0.6543326482971001,
+              0.7105006491235353
+            ]
+          }
+        },
+        "bert-base-italian-xxl-cased_st": {
+          "model": "dbmdz/bert-base-italian-xxl-cased",
+          "mode": "st",
+          "preprocessing": false,
+          "runs": {
+            "seed_42": {
+              "hs": {
+                "task": "bert-base-italian-xxl-cased_hs_seed_42 - test_news - hs",
+                "macro_f1": 0.5312093588758703,
+                "accuracy": 0.69,
+                "class_0": {
+                  "precision": 0.673728813559322,
+                  "recall": 0.9968652037617555,
+                  "f1": 0.8040455120101138,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9642857142857143,
+                  "recall": 0.14917127071823205,
+                  "f1": 0.2583732057416268,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    318,
+                    1
+                  ],
+                  [
+                    154,
+                    27
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "bert-base-italian-xxl-cased_stereotype_seed_42 - test_news - stereotype",
+                "macro_f1": 0.587351605288825,
+                "accuracy": 0.714,
+                "class_0": {
+                  "precision": 0.7013274336283186,
+                  "recall": 0.9753846153846154,
+                  "f1": 0.8159588159588159,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.8333333333333334,
+                  "recall": 0.22857142857142856,
+                  "f1": 0.35874439461883406,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    317,
+                    8
+                  ],
+                  [
+                    135,
+                    40
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.5592804820823476
+            },
+            "seed_123": {
+              "hs": {
+                "task": "bert-base-italian-xxl-cased_hs_seed_123 - test_news - hs",
+                "macro_f1": 0.5717872310471855,
+                "accuracy": 0.708,
+                "class_0": {
+                  "precision": 0.6868250539956804,
+                  "recall": 0.9968652037617555,
+                  "f1": 0.8132992327365729,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.972972972972973,
+                  "recall": 0.19889502762430938,
+                  "f1": 0.3302752293577982,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    318,
+                    1
+                  ],
+                  [
+                    145,
+                    36
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "bert-base-italian-xxl-cased_stereotype_seed_123 - test_news - stereotype",
+                "macro_f1": 0.5795836742114353,
+                "accuracy": 0.704,
+                "class_0": {
+                  "precision": 0.697986577181208,
+                  "recall": 0.96,
+                  "f1": 0.8082901554404145,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.7547169811320755,
+                  "recall": 0.22857142857142856,
+                  "f1": 0.3508771929824561,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    312,
+                    13
+                  ],
+                  [
+                    135,
+                    40
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.5756854526293105
+            },
+            "seed_999": {
+              "hs": {
+                "task": "bert-base-italian-xxl-cased_hs_seed_999 - test_news - hs",
+                "macro_f1": 0.6134056459463217,
+                "accuracy": 0.722,
+                "class_0": {
+                  "precision": 0.7017937219730942,
+                  "recall": 0.9811912225705329,
+                  "f1": 0.8183006535947712,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.8888888888888888,
+                  "recall": 0.26519337016574585,
+                  "f1": 0.4085106382978723,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    313,
+                    6
+                  ],
+                  [
+                    133,
+                    48
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "bert-base-italian-xxl-cased_stereotype_seed_999 - test_news - stereotype",
+                "macro_f1": 0.5745920745920746,
+                "accuracy": 0.708,
+                "class_0": {
+                  "precision": 0.6967032967032967,
+                  "recall": 0.9753846153846154,
+                  "f1": 0.8128205128205128,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.8222222222222222,
+                  "recall": 0.21142857142857144,
+                  "f1": 0.33636363636363636,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    317,
+                    8
+                  ],
+                  [
+                    138,
+                    37
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.5939988602691981
+            }
+          },
+          "task_a_hs": {
+            "mean": 0.5721340786231258,
+            "std": 0.04109924122745721,
+            "min": 0.5312093588758703,
+            "max": 0.6134056459463217,
+            "scores": [
+              0.5312093588758703,
+              0.5717872310471855,
+              0.6134056459463217
+            ]
+          },
+          "task_b_st": {
+            "mean": 0.5805091180307783,
+            "std": 0.006429909843644704,
+            "min": 0.5745920745920746,
+            "max": 0.587351605288825,
+            "scores": [
+              0.587351605288825,
+              0.5795836742114353,
+              0.5745920745920746
+            ]
+          },
+          "combined": {
+            "mean": 0.5763215983269521,
+            "std": 0.01736792897822782,
+            "min": 0.5592804820823476,
+            "max": 0.5939988602691981,
+            "scores": [
+              0.5592804820823476,
+              0.5756854526293105,
+              0.5939988602691981
+            ]
+          }
+        },
+        "bert-base-italian-xxl-uncased_st": {
+          "model": "dbmdz/bert-base-italian-xxl-uncased",
+          "mode": "st",
+          "preprocessing": false,
+          "runs": {
+            "seed_42": {
+              "hs": {
+                "task": "bert-base-italian-xxl-uncased_hs_seed_42 - test_news - hs",
+                "macro_f1": 0.7136680923072161,
+                "accuracy": 0.778,
+                "class_0": {
+                  "precision": 0.7488038277511961,
+                  "recall": 0.9811912225705329,
+                  "f1": 0.8493894165535957,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.926829268292683,
+                  "recall": 0.4198895027624309,
+                  "f1": 0.5779467680608364,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    313,
+                    6
+                  ],
+                  [
+                    105,
+                    76
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "bert-base-italian-xxl-uncased_stereotype_seed_42 - test_news - stereotype",
+                "macro_f1": 0.6765219641586336,
+                "accuracy": 0.76,
+                "class_0": {
+                  "precision": 0.7389277389277389,
+                  "recall": 0.9753846153846154,
+                  "f1": 0.8408488063660478,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.8873239436619719,
+                  "recall": 0.36,
+                  "f1": 0.5121951219512195,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    317,
+                    8
+                  ],
+                  [
+                    112,
+                    63
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.6950950282329249
+            },
+            "seed_123": {
+              "hs": {
+                "task": "bert-base-italian-xxl-uncased_hs_seed_123 - test_news - hs",
+                "macro_f1": 0.6284053598367202,
+                "accuracy": 0.732,
+                "class_0": {
+                  "precision": 0.7078651685393258,
+                  "recall": 0.987460815047022,
+                  "f1": 0.824607329842932,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9272727272727272,
+                  "recall": 0.281767955801105,
+                  "f1": 0.4322033898305085,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    315,
+                    4
+                  ],
+                  [
+                    130,
+                    51
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "bert-base-italian-xxl-uncased_stereotype_seed_123 - test_news - stereotype",
+                "macro_f1": 0.6988241487353145,
+                "accuracy": 0.762,
+                "class_0": {
+                  "precision": 0.754950495049505,
+                  "recall": 0.9384615384615385,
+                  "f1": 0.8367626886145405,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.7916666666666666,
+                  "recall": 0.4342857142857143,
+                  "f1": 0.5608856088560885,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    305,
+                    20
+                  ],
+                  [
+                    99,
+                    76
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.6636147542860173
+            },
+            "seed_999": {
+              "hs": {
+                "task": "bert-base-italian-xxl-uncased_hs_seed_999 - test_news - hs",
+                "macro_f1": 0.660235606221222,
+                "accuracy": 0.75,
+                "class_0": {
+                  "precision": 0.7214611872146118,
+                  "recall": 0.9905956112852664,
+                  "f1": 0.8348745046235139,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9516129032258065,
+                  "recall": 0.3259668508287293,
+                  "f1": 0.48559670781893005,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    316,
+                    3
+                  ],
+                  [
+                    122,
+                    59
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "bert-base-italian-xxl-uncased_stereotype_seed_999 - test_news - stereotype",
+                "macro_f1": 0.6377833446698851,
+                "accuracy": 0.738,
+                "class_0": {
+                  "precision": 0.7214611872146118,
+                  "recall": 0.9723076923076923,
+                  "f1": 0.8283093053735255,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.8548387096774194,
+                  "recall": 0.3028571428571429,
+                  "f1": 0.4472573839662447,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    316,
+                    9
+                  ],
+                  [
+                    122,
+                    53
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.6490094754455535
+            }
+          },
+          "task_a_hs": {
+            "mean": 0.6674363527883861,
+            "std": 0.04308504903591537,
+            "min": 0.6284053598367202,
+            "max": 0.7136680923072161,
+            "scores": [
+              0.7136680923072161,
+              0.6284053598367202,
+              0.660235606221222
+            ]
+          },
+          "task_b_st": {
+            "mean": 0.6710431525212778,
+            "std": 0.03088701948969432,
+            "min": 0.6377833446698851,
+            "max": 0.6988241487353145,
+            "scores": [
+              0.6765219641586336,
+              0.6988241487353145,
+              0.6377833446698851
+            ]
+          },
+          "combined": {
+            "mean": 0.6692397526548319,
+            "std": 0.023552069949715104,
+            "min": 0.6490094754455535,
+            "max": 0.6950950282329249,
+            "scores": [
+              0.6950950282329249,
+              0.6636147542860173,
+              0.6490094754455535
+            ]
+          }
+        },
+        "umberto-commoncrawl-cased-v1_mtl": {
+          "model": "Musixmatch/umberto-commoncrawl-cased-v1",
+          "mode": "mtl",
+          "preprocessing": false,
+          "runs": {
+            "seed_42": {
+              "hs": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_seed_42 - test_news - hs",
+                "macro_f1": 0.7336665915469873,
+                "accuracy": 0.792,
+                "class_0": {
+                  "precision": 0.7590361445783133,
+                  "recall": 0.987460815047022,
+                  "f1": 0.8583106267029973,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9529411764705882,
+                  "recall": 0.44751381215469616,
+                  "f1": 0.6090225563909775,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    315,
+                    4
+                  ],
+                  [
+                    100,
+                    81
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_seed_42 - test_news - stereotype",
+                "macro_f1": 0.6868939883645766,
+                "accuracy": 0.752,
+                "class_0": {
+                  "precision": 0.749379652605459,
+                  "recall": 0.9292307692307692,
+                  "f1": 0.8296703296703297,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.7628865979381443,
+                  "recall": 0.4228571428571429,
+                  "f1": 0.5441176470588235,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    302,
+                    23
+                  ],
+                  [
+                    101,
+                    74
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.710280289955782
+            },
+            "seed_123": {
+              "hs": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_seed_123 - test_news - hs",
+                "macro_f1": 0.7291454927230423,
+                "accuracy": 0.79,
+                "class_0": {
+                  "precision": 0.7559808612440191,
+                  "recall": 0.9905956112852664,
+                  "f1": 0.8575305291723202,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9634146341463414,
+                  "recall": 0.43646408839779005,
+                  "f1": 0.6007604562737643,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    316,
+                    3
+                  ],
+                  [
+                    102,
+                    79
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_seed_123 - test_news - stereotype",
+                "macro_f1": 0.7073970037453183,
+                "accuracy": 0.76,
+                "class_0": {
+                  "precision": 0.7648578811369509,
+                  "recall": 0.9107692307692308,
+                  "f1": 0.8314606741573034,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.7433628318584071,
+                  "recall": 0.48,
+                  "f1": 0.5833333333333334,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    296,
+                    29
+                  ],
+                  [
+                    91,
+                    84
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7182712482341803
+            },
+            "seed_999": {
+              "hs": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_seed_999 - test_news - hs",
+                "macro_f1": 0.7443801598509813,
+                "accuracy": 0.798,
+                "class_0": {
+                  "precision": 0.7658536585365854,
+                  "recall": 0.9843260188087775,
+                  "f1": 0.8614540466392319,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9444444444444444,
+                  "recall": 0.4696132596685083,
+                  "f1": 0.6273062730627307,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    314,
+                    5
+                  ],
+                  [
+                    96,
+                    85
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_seed_999 - test_news - stereotype",
+                "macro_f1": 0.7256666300888841,
+                "accuracy": 0.77,
+                "class_0": {
+                  "precision": 0.7792553191489362,
+                  "recall": 0.9015384615384615,
+                  "f1": 0.8359486447931527,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.7419354838709677,
+                  "recall": 0.5257142857142857,
+                  "f1": 0.6153846153846154,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    293,
+                    32
+                  ],
+                  [
+                    83,
+                    92
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.7350233949699327
+            }
+          },
+          "task_a_hs": {
+            "mean": 0.735730748040337,
+            "std": 0.00782427805912815,
+            "min": 0.7291454927230423,
+            "max": 0.7443801598509813,
+            "scores": [
+              0.7336665915469873,
+              0.7291454927230423,
+              0.7443801598509813
+            ]
+          },
+          "task_b_st": {
+            "mean": 0.7066525407329264,
+            "std": 0.019397038574302843,
+            "min": 0.6868939883645766,
+            "max": 0.7256666300888841,
+            "scores": [
+              0.6868939883645766,
+              0.7073970037453183,
+              0.7256666300888841
+            ]
+          },
+          "combined": {
+            "mean": 0.7211916443866316,
+            "std": 0.01262742438903369,
+            "min": 0.710280289955782,
+            "max": 0.7350233949699327,
+            "scores": [
+              0.710280289955782,
+              0.7182712482341803,
+              0.7350233949699327
+            ]
+          }
+        },
+        "bert-base-italian-xxl-cased_mtl": {
+          "model": "dbmdz/bert-base-italian-xxl-cased",
+          "mode": "mtl",
+          "preprocessing": false,
+          "runs": {
+            "seed_42": {
+              "hs": {
+                "task": "multitask_bert-base-italian-xxl-cased_seed_42 - test_news - hs",
+                "macro_f1": 0.6087570860002589,
+                "accuracy": 0.722,
+                "class_0": {
+                  "precision": 0.7,
+                  "recall": 0.987460815047022,
+                  "f1": 0.8192457737321196,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.92,
+                  "recall": 0.2541436464088398,
+                  "f1": 0.39826839826839827,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    315,
+                    4
+                  ],
+                  [
+                    135,
+                    46
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_bert-base-italian-xxl-cased_seed_42 - test_news - stereotype",
+                "macro_f1": 0.6497307472232472,
+                "accuracy": 0.738,
+                "class_0": {
+                  "precision": 0.7276995305164319,
+                  "recall": 0.9538461538461539,
+                  "f1": 0.8255659121171771,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.7972972972972973,
+                  "recall": 0.33714285714285713,
+                  "f1": 0.4738955823293173,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    310,
+                    15
+                  ],
+                  [
+                    116,
+                    59
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.629243916611753
+            },
+            "seed_123": {
+              "hs": {
+                "task": "multitask_bert-base-italian-xxl-cased_seed_123 - test_news - hs",
+                "macro_f1": 0.5312093588758703,
+                "accuracy": 0.69,
+                "class_0": {
+                  "precision": 0.673728813559322,
+                  "recall": 0.9968652037617555,
+                  "f1": 0.8040455120101138,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9642857142857143,
+                  "recall": 0.14917127071823205,
+                  "f1": 0.2583732057416268,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    318,
+                    1
+                  ],
+                  [
+                    154,
+                    27
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_bert-base-italian-xxl-cased_seed_123 - test_news - stereotype",
+                "macro_f1": 0.6222952140606902,
+                "accuracy": 0.73,
+                "class_0": {
+                  "precision": 0.7149321266968326,
+                  "recall": 0.9723076923076923,
+                  "f1": 0.8239895697522817,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.8448275862068966,
+                  "recall": 0.28,
+                  "f1": 0.4206008583690987,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    316,
+                    9
+                  ],
+                  [
+                    126,
+                    49
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.5767522864682803
+            },
+            "seed_999": {
+              "hs": {
+                "task": "multitask_bert-base-italian-xxl-cased_seed_999 - test_news - hs",
+                "macro_f1": 0.6055429786650203,
+                "accuracy": 0.724,
+                "class_0": {
+                  "precision": 0.6989010989010989,
+                  "recall": 0.9968652037617555,
+                  "f1": 0.8217054263565892,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9777777777777777,
+                  "recall": 0.2430939226519337,
+                  "f1": 0.3893805309734513,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    318,
+                    1
+                  ],
+                  [
+                    137,
+                    44
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_bert-base-italian-xxl-cased_seed_999 - test_news - stereotype",
+                "macro_f1": 0.6347499945485073,
+                "accuracy": 0.732,
+                "class_0": {
+                  "precision": 0.7205542725173211,
+                  "recall": 0.96,
+                  "f1": 0.8232189973614775,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.8059701492537313,
+                  "recall": 0.30857142857142855,
+                  "f1": 0.4462809917355372,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    312,
+                    13
+                  ],
+                  [
+                    121,
+                    54
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.6201464866067639
+            }
+          },
+          "task_a_hs": {
+            "mean": 0.5818364745137165,
+            "std": 0.04387381052343752,
+            "min": 0.5312093588758703,
+            "max": 0.6087570860002589,
+            "scores": [
+              0.6087570860002589,
+              0.5312093588758703,
+              0.6055429786650203
+            ]
+          },
+          "task_b_st": {
+            "mean": 0.6355919852774816,
+            "std": 0.013737133298807283,
+            "min": 0.6222952140606902,
+            "max": 0.6497307472232472,
+            "scores": [
+              0.6497307472232472,
+              0.6222952140606902,
+              0.6347499945485073
+            ]
+          },
+          "combined": {
+            "mean": 0.6087142298955991,
+            "std": 0.028051117248913012,
+            "min": 0.5767522864682803,
+            "max": 0.629243916611753,
+            "scores": [
+              0.629243916611753,
+              0.5767522864682803,
+              0.6201464866067639
+            ]
+          }
+        },
+        "bert-base-italian-xxl-uncased_mtl": {
+          "model": "dbmdz/bert-base-italian-xxl-uncased",
+          "mode": "mtl",
+          "preprocessing": false,
+          "runs": {
+            "seed_42": {
+              "hs": {
+                "task": "multitask_bert-base-italian-xxl-uncased_seed_42 - test_news - hs",
+                "macro_f1": 0.6415889190321798,
+                "accuracy": 0.74,
+                "class_0": {
+                  "precision": 0.7133182844243793,
+                  "recall": 0.9905956112852664,
+                  "f1": 0.8293963254593176,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9473684210526315,
+                  "recall": 0.2983425414364641,
+                  "f1": 0.453781512605042,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    316,
+                    3
+                  ],
+                  [
+                    127,
+                    54
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_bert-base-italian-xxl-uncased_seed_42 - test_news - stereotype",
+                "macro_f1": 0.6473849080740656,
+                "accuracy": 0.742,
+                "class_0": {
+                  "precision": 0.7258064516129032,
+                  "recall": 0.9692307692307692,
+                  "f1": 0.8300395256916996,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.8484848484848485,
+                  "recall": 0.32,
+                  "f1": 0.46473029045643155,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    315,
+                    10
+                  ],
+                  [
+                    119,
+                    56
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.6444869135531227
+            },
+            "seed_123": {
+              "hs": {
+                "task": "multitask_bert-base-italian-xxl-uncased_seed_123 - test_news - hs",
+                "macro_f1": 0.6262078507509317,
+                "accuracy": 0.732,
+                "class_0": {
+                  "precision": 0.7069351230425056,
+                  "recall": 0.9905956112852664,
+                  "f1": 0.825065274151436,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9433962264150944,
+                  "recall": 0.27624309392265195,
+                  "f1": 0.42735042735042733,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    316,
+                    3
+                  ],
+                  [
+                    131,
+                    50
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_bert-base-italian-xxl-uncased_seed_123 - test_news - stereotype",
+                "macro_f1": 0.6747154432203709,
+                "accuracy": 0.758,
+                "class_0": {
+                  "precision": 0.7383177570093458,
+                  "recall": 0.9723076923076923,
+                  "f1": 0.8393094289508632,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.875,
+                  "recall": 0.36,
+                  "f1": 0.5101214574898786,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    316,
+                    9
+                  ],
+                  [
+                    112,
+                    63
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.6504616469856512
+            },
+            "seed_999": {
+              "hs": {
+                "task": "multitask_bert-base-italian-xxl-uncased_seed_999 - test_news - hs",
+                "macro_f1": 0.6711212359424381,
+                "accuracy": 0.754,
+                "class_0": {
+                  "precision": 0.7268518518518519,
+                  "recall": 0.9843260188087775,
+                  "f1": 0.8362183754993342,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9264705882352942,
+                  "recall": 0.34806629834254144,
+                  "f1": 0.5060240963855421,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    314,
+                    5
+                  ],
+                  [
+                    118,
+                    63
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_bert-base-italian-xxl-uncased_seed_999 - test_news - stereotype",
+                "macro_f1": 0.7442757101266819,
+                "accuracy": 0.792,
+                "class_0": {
+                  "precision": 0.782608695652174,
+                  "recall": 0.9415384615384615,
+                  "f1": 0.8547486033519553,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.8256880733944955,
+                  "recall": 0.5142857142857142,
+                  "f1": 0.6338028169014085,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    306,
+                    19
+                  ],
+                  [
+                    85,
+                    90
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.70769847303456
+            }
+          },
+          "task_a_hs": {
+            "mean": 0.6463060019085166,
+            "std": 0.022825231553849117,
+            "min": 0.6262078507509317,
+            "max": 0.6711212359424381,
+            "scores": [
+              0.6415889190321798,
+              0.6262078507509317,
+              0.6711212359424381
+            ]
+          },
+          "task_b_st": {
+            "mean": 0.6887920204737061,
+            "std": 0.04995567436214486,
+            "min": 0.6473849080740656,
+            "max": 0.7442757101266819,
+            "scores": [
+              0.6473849080740656,
+              0.6747154432203709,
+              0.7442757101266819
+            ]
+          },
+          "combined": {
+            "mean": 0.6675490111911113,
+            "std": 0.03489855046612038,
+            "min": 0.6444869135531227,
+            "max": 0.70769847303456,
+            "scores": [
+              0.6444869135531227,
+              0.6504616469856512,
+              0.70769847303456
+            ]
+          }
+        },
+        "umberto-commoncrawl-cased-v1_mtl_preprocessed": {
+          "model": "Musixmatch/umberto-commoncrawl-cased-v1",
+          "mode": "mtl",
+          "preprocessing": true,
+          "runs": {
+            "seed_42": {
+              "hs": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_42 - test_news - hs",
+                "macro_f1": 0.6453686241952067,
+                "accuracy": 0.742,
+                "class_0": {
+                  "precision": 0.7149321266968326,
+                  "recall": 0.9905956112852664,
+                  "f1": 0.8304862023653088,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9482758620689655,
+                  "recall": 0.30386740331491713,
+                  "f1": 0.4602510460251046,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    316,
+                    3
+                  ],
+                  [
+                    126,
+                    55
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_42 - test_news - stereotype",
+                "macro_f1": 0.6604702487055428,
+                "accuracy": 0.744,
+                "class_0": {
+                  "precision": 0.7328605200945626,
+                  "recall": 0.9538461538461539,
+                  "f1": 0.8288770053475936,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.8051948051948052,
+                  "recall": 0.35428571428571426,
+                  "f1": 0.49206349206349204,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    310,
+                    15
+                  ],
+                  [
+                    113,
+                    62
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.6529194364503748
+            },
+            "seed_123": {
+              "hs": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_123 - test_news - hs",
+                "macro_f1": 0.6941473092941983,
+                "accuracy": 0.77,
+                "class_0": {
+                  "precision": 0.7372093023255814,
+                  "recall": 0.9937304075235109,
+                  "f1": 0.8464619492656876,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.9714285714285714,
+                  "recall": 0.3756906077348066,
+                  "f1": 0.5418326693227091,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    317,
+                    2
+                  ],
+                  [
+                    113,
+                    68
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_123 - test_news - stereotype",
+                "macro_f1": 0.662116502230031,
+                "accuracy": 0.75,
+                "class_0": {
+                  "precision": 0.7325581395348837,
+                  "recall": 0.9692307692307692,
+                  "f1": 0.8344370860927153,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.8571428571428571,
+                  "recall": 0.34285714285714286,
+                  "f1": 0.4897959183673469,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    315,
+                    10
+                  ],
+                  [
+                    115,
+                    60
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.6781319057621147
+            },
+            "seed_999": {
+              "hs": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_999 - test_news - hs",
+                "macro_f1": 0.7070702357436527,
+                "accuracy": 0.774,
+                "class_0": {
+                  "precision": 0.7452380952380953,
+                  "recall": 0.9811912225705329,
+                  "f1": 0.8470906630581867,
+                  "support": 319
+                },
+                "class_1": {
+                  "precision": 0.925,
+                  "recall": 0.4088397790055249,
+                  "f1": 0.5670498084291188,
+                  "support": 181
+                },
+                "confusion_matrix": [
+                  [
+                    313,
+                    6
+                  ],
+                  [
+                    107,
+                    74
+                  ]
+                ]
+              },
+              "stereotype": {
+                "task": "multitask_umberto-commoncrawl-cased-v1_preprocessed_seed_999 - test_news - stereotype",
+                "macro_f1": 0.7287415968864253,
+                "accuracy": 0.77,
+                "class_0": {
+                  "precision": 0.7837837837837838,
+                  "recall": 0.8923076923076924,
+                  "f1": 0.8345323741007195,
+                  "support": 325
+                },
+                "class_1": {
+                  "precision": 0.7307692307692307,
+                  "recall": 0.5428571428571428,
+                  "f1": 0.6229508196721312,
+                  "support": 175
+                },
+                "confusion_matrix": [
+                  [
+                    290,
+                    35
+                  ],
+                  [
+                    80,
+                    95
+                  ]
+                ]
+              },
+              "combined_macro_f1": 0.717905916315039
+            }
+          },
+          "task_a_hs": {
+            "mean": 0.6821953897443525,
+            "std": 0.03254087433695229,
+            "min": 0.6453686241952067,
+            "max": 0.7070702357436527,
+            "scores": [
+              0.6453686241952067,
+              0.6941473092941983,
+              0.7070702357436527
+            ]
+          },
+          "task_b_st": {
+            "mean": 0.6837761159406665,
+            "std": 0.03894994730650192,
+            "min": 0.6604702487055428,
+            "max": 0.7287415968864253,
+            "scores": [
+              0.6604702487055428,
+              0.662116502230031,
+              0.7287415968864253
+            ]
+          },
+          "combined": {
+            "mean": 0.6829857528425095,
+            "std": 0.03276401249709801,
+            "min": 0.6529194364503748,
+            "max": 0.717905916315039,
+            "scores": [
+              0.6529194364503748,
+              0.6781319057621147,
+              0.717905916315039
+            ]
+          }
+        }
+      }
+    }
+  }
+}

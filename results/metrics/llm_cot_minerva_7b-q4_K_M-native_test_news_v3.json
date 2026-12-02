@@ -1,0 +1,323 @@
+{
+  "model": "minerva:7b-q4_K_M-native",
+  "mode": "cot",
+  "split": "test_news",
+  "is_smoke_test": false,
+  "config": {
+    "protocol_version": "haspeede2-icl-v3",
+    "model": {
+      "name": "minerva:7b-q4_K_M-native",
+      "digest": "c2079cb13515acb16b7857e8d7cda9f1e2e80ca3427ebfa6b7d7c82800058215",
+      "details": {
+        "parent_model": "minerva:7b-q4_K_M",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "7.4B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 4096,
+        "embedding_length": 4096,
+        "runner": "llamacpp"
+      },
+      "ollama_version": "0.40.14",
+      "template": "{{ range .Messages }}<|start_header_id|>{{ .Role }}<|end_header_id|>\n\n{{ .Content }}<|eot_id|>{{ end }}<|start_header_id|>assistant<|end_header_id|>\n\n",
+      "default_parameters": "stop                           \"<|eot_id|>\"\nstop                           \"<|start_header_id|>\"\nstop                           \"</s>\"",
+      "model_system": null,
+      "capabilities": [
+        "completion"
+      ]
+    },
+    "mode": "cot",
+    "split": "test_news",
+    "limit": null,
+    "run_tag": "",
+    "train_sha256": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+    "split_sha256": "73b551e7ea7a81a6aa611032e6f5b55694ca851eaa366adf3344b6e28251c26d",
+    "sample_ids_sha256": "03f6fd6dec569f4c318f8c6820716e3f147057d43432b5e8bf24dc2e48db679e",
+    "demo_ids": [
+      "2528",
+      "1114",
+      "9149",
+      "8029"
+    ],
+    "demo_sha256": "6e45c7beaf92518415ec77d76666cbe02fe9808f807b6ef8460b813e3ad82c82",
+    "prompt_sha256": "525818d3e69cdbdb999c3f6cff808fa6a68b3afdeb8c40ffccf629ce8dd2e746",
+    "script_sha256": "5672d0df6cc86e373d33beb21a17d1c86af3abd539e46fa69c5fb94742799fd9",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "reasoning": {
+          "type": "string"
+        },
+        "hs": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "stereotype": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        }
+      },
+      "required": [
+        "reasoning",
+        "hs",
+        "stereotype"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 256,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "repeat_last_n": 0,
+      "presence_penalty": 0.0,
+      "frequency_penalty": 0.0
+    },
+    "context_policy": {
+      "truncate": false,
+      "shift": false
+    },
+    "keep_alive": "10m",
+    "timeout_sec": 180,
+    "max_attempts": 3,
+    "fallback": {
+      "hs": 0,
+      "stereotype": 0
+    }
+  },
+  "num_samples": 500,
+  "evaluated_count": 500,
+  "valid_count": 499,
+  "failed_count": 1,
+  "failed_sample_ids": [
+    "12015"
+  ],
+  "evaluation_status": "complete_with_fallback",
+  "fallback_rate": 0.002,
+  "valid_rate": 0.998,
+  "retry_count": 3,
+  "retried_samples": 2,
+  "total_inference_time_sec": 565.0771768460327,
+  "avg_latency_per_sample_sec": 1.1301543536920653,
+  "latency_note": "Sum of completed per-sample latencies including retries; excludes aborted attempts and downtime.",
+  "telemetry": {
+    "all_recorded_attempts": {
+      "attempt_count": 503,
+      "prompt_eval_count": {
+        "available_count": 503,
+        "sum": 381412,
+        "mean": 758.2743538767396,
+        "max": 783
+      },
+      "eval_count": {
+        "available_count": 503,
+        "sum": 28427,
+        "mean": 56.514910536779325,
+        "max": 256
+      },
+      "total_duration": {
+        "available_count": 503,
+        "sum": 563746173601,
+        "mean": 1120767740.7574553,
+        "max": 4980976963
+      },
+      "load_duration": {
+        "available_count": 503,
+        "sum": 693913630,
+        "mean": 1379549.9602385685,
+        "max": 3002195
+      },
+      "prompt_eval_duration": {
+        "available_count": 503,
+        "sum": 16860613947,
+        "mean": 33520107.250497017,
+        "max": 39468000
+      },
+      "eval_duration": {
+        "available_count": 503,
+        "sum": 542877599987,
+        "mean": 1079279522.8369782,
+        "max": 4944248000
+      },
+      "decode_tokens_per_sec": 52.36355303788686,
+      "decode_rate_available_count": 503,
+      "length_terminated_attempts": 4,
+      "context_budget_warnings": 0,
+      "context_budget_unknown": 0
+    },
+    "valid_attempts": {
+      "attempt_count": 499,
+      "prompt_eval_count": {
+        "available_count": 499,
+        "sum": 378393,
+        "mean": 758.3026052104209,
+        "max": 783
+      },
+      "eval_count": {
+        "available_count": 499,
+        "sum": 27403,
+        "mean": 54.91583166332666,
+        "max": 131
+      },
+      "total_duration": {
+        "available_count": 499,
+        "sum": 543838801313,
+        "mean": 1089857317.260521,
+        "max": 2564230168
+      },
+      "load_duration": {
+        "available_count": 499,
+        "sum": 688508449,
+        "mean": 1379776.4509018036,
+        "max": 3002195
+      },
+      "prompt_eval_duration": {
+        "available_count": 499,
+        "sum": 16737649948,
+        "mean": 33542384.66533066,
+        "max": 39468000
+      },
+      "eval_duration": {
+        "available_count": 499,
+        "sum": 523123479987,
+        "mean": 1048343647.268537,
+        "max": 2520991000
+      },
+      "decode_tokens_per_sec": 52.383425803561686,
+      "decode_rate_available_count": 499,
+      "length_terminated_attempts": 0,
+      "context_budget_warnings": 0,
+      "context_budget_unknown": 0
+    },
+    "duration_unit": "nanoseconds",
+    "context_policy": {
+      "truncate": false,
+      "shift": false
+    },
+    "note": "API counters may reflect prompt caching. Budget warnings are diagnostic, not proof of truncation. Aborted samples and downtime are excluded."
+  },
+  "hs": {
+    "task": "LLM cot full split - HS",
+    "macro_f1": 0.5963541666666666,
+    "accuracy": 0.628,
+    "class_0": {
+      "precision": 0.7071651090342679,
+      "recall": 0.7115987460815048,
+      "f1": 0.709375,
+      "support": 319
+    },
+    "class_1": {
+      "precision": 0.4860335195530726,
+      "recall": 0.48066298342541436,
+      "f1": 0.48333333333333334,
+      "support": 181
+    },
+    "confusion_matrix": [
+      [
+        227,
+        92
+      ],
+      [
+        94,
+        87
+      ]
+    ]
+  },
+  "stereotype": {
+    "task": "LLM cot full split - ST",
+    "macro_f1": 0.6058854440357331,
+    "accuracy": 0.664,
+    "class_0": {
+      "precision": 0.7138964577656676,
+      "recall": 0.8061538461538461,
+      "f1": 0.7572254335260116,
+      "support": 325
+    },
+    "class_1": {
+      "precision": 0.5263157894736842,
+      "recall": 0.4,
+      "f1": 0.45454545454545453,
+      "support": 175
+    },
+    "confusion_matrix": [
+      [
+        262,
+        63
+      ],
+      [
+        105,
+        70
+      ]
+    ]
+  },
+  "combined_macro_f1": 0.6011198053511999,
+  "valid_only_metrics": {
+    "hs": {
+      "task": "LLM cot valid only - HS",
+      "macro_f1": 0.5958986415882968,
+      "accuracy": 0.627254509018036,
+      "class_0": {
+        "precision": 0.70625,
+        "recall": 0.710691823899371,
+        "f1": 0.7084639498432602,
+        "support": 318
+      },
+      "class_1": {
+        "precision": 0.4860335195530726,
+        "recall": 0.48066298342541436,
+        "f1": 0.48333333333333334,
+        "support": 181
+      },
+      "confusion_matrix": [
+        [
+          226,
+          92
+        ],
+        [
+          94,
+          87
+        ]
+      ]
+    },
+    "stereotype": {
+      "task": "LLM cot valid only - ST",
+      "macro_f1": 0.6055335968379446,
+      "accuracy": 0.6633266533066132,
+      "class_0": {
+        "precision": 0.7131147540983607,
+        "recall": 0.8055555555555556,
+        "f1": 0.7565217391304347,
+        "support": 324
+      },
+      "class_1": {
+        "precision": 0.5263157894736842,
+        "recall": 0.4,
+        "f1": 0.45454545454545453,
+        "support": 175
+      },
+      "confusion_matrix": [
+        [
+          261,
+          63
+        ],
+        [
+          105,
+          70
+        ]
+      ]
+    },
+    "combined_macro_f1": 0.6007161192131207
+  }
+}

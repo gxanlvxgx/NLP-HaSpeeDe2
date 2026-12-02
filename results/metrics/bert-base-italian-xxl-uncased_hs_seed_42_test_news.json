@@ -1,0 +1,86 @@
+{
+  "protocol_version": "haspeede2-supervised-heldout-v1",
+  "configuration": "bert-base-italian-xxl-uncased_hs_seed_42",
+  "split": "test_news",
+  "num_samples": 500,
+  "config": {
+    "dataset_sha256": {
+      "train": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+      "val": "a45586943d3e74918aad2a83bc6bcbf5d4668f2c9b1a16767597e31074ce61ee",
+      "test_tw": "6e1d0c7077c03ebf6fbdb20003dea74efccb73dbb2803ca9a0c8816505be6c5b",
+      "test_news": "73b551e7ea7a81a6aa611032e6f5b55694ca851eaa366adf3344b6e28251c26d"
+    },
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "4.57.6",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "pandas": "3.1.1"
+    },
+    "script_sha256": "b526bc2bae91dfee250f804366e371e2a42cff9ac07a44aaee014f4142d9a3e4",
+    "model": "dbmdz/bert-base-italian-xxl-uncased",
+    "mode": "st",
+    "preprocessing": false,
+    "seed": 42,
+    "task": "hs",
+    "checkpoint": "checkpoints/bert-base-italian-xxl-uncased_hs_seed_42/model.safetensors",
+    "checkpoint_sha256": "2e974e4b580931091ccab6683caf385aa0903ee0703c2fc3e2c884c26dfb7fab",
+    "training_config": {
+      "model_name": "dbmdz/bert-base-italian-xxl-uncased",
+      "target_col": "hs",
+      "seed": 42,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_epochs": 4,
+      "max_length": 128,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "early_stopping_patience": 2,
+      "fp16": true,
+      "device": "cuda:0",
+      "optimizer": "adamw_torch_fused",
+      "gradient_accumulation_steps": 1,
+      "train_samples": 5426,
+      "validation_samples": 1357,
+      "best_checkpoint": "checkpoints/bert-base-italian-xxl-uncased_hs_seed_42/checkpoint-680",
+      "best_validation_macro_f1": 0.7985186056740092,
+      "saved_model_dir": "checkpoints/bert-base-italian-xxl-uncased_hs_seed_42",
+      "model_revision": "1839b4c570285c98c9257d5b2d28dd119c54650d",
+      "versions": {
+        "torch": "2.15.0",
+        "transformers": "4.57.6",
+        "datasets": "4.8.5",
+        "accelerate": "1.15.0",
+        "scikit-learn": "1.9.1"
+      }
+    },
+    "device": "cuda"
+  },
+  "hs": {
+    "task": "bert-base-italian-xxl-uncased_hs_seed_42 - test_news - hs",
+    "macro_f1": 0.7136680923072161,
+    "accuracy": 0.778,
+    "class_0": {
+      "precision": 0.7488038277511961,
+      "recall": 0.9811912225705329,
+      "f1": 0.8493894165535957,
+      "support": 319
+    },
+    "class_1": {
+      "precision": 0.926829268292683,
+      "recall": 0.4198895027624309,
+      "f1": 0.5779467680608364,
+      "support": 181
+    },
+    "confusion_matrix": [
+      [
+        313,
+        6
+      ],
+      [
+        105,
+        76
+      ]
+    ]
+  }
+}
