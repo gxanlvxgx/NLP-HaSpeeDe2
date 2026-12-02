@@ -1,0 +1,325 @@
+{
+  "model": "Almawave/Velvet:14b-q4_K_M",
+  "mode": "cot",
+  "split": "val",
+  "is_smoke_test": false,
+  "config": {
+    "protocol_version": "haspeede2-icl-v3",
+    "model": {
+      "name": "Almawave/Velvet:14b-q4_K_M",
+      "digest": "925eee96383d7550dea30ec1f5dde286c5a95a34584cf73a0c9c74b2fc6a446b",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "14.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 131072,
+        "embedding_length": 5120,
+        "runner": "ggml"
+      },
+      "ollama_version": "0.40.14",
+      "template": "<s>{{- if .Messages }}\n{{- range $index, $_ := .Messages }}\n{{- if eq .Role \"user\" }}<instruction>{{ if and $.System (eq (len (slice $.Messages $index)) 1) }}{{ $.System }}\n\n{{ end }}{{- if and (eq (len (slice $.Messages $index)) 1) $.Tools }}<list_tools>{{ $.Tools }}</list_tools>\n\n{{ end }}{{ .Content }}</instruction>\n{{- else if eq .Role \"assistant\" }}\n{{- if .Content }}{{ .Content }}\n{{- else if .ToolCalls }}<tool_call>{{ .ToolCalls }}</tool_call>\n{{- end }}</s>\n{{- else if eq .Role \"tool\" }}<tool_result>{\"content\": {{ .Content }}}</tool_result>\n{{- end }}{{- end }}{{- else }}<instruction>{{ if .System }}{{ .System }}\n\n{{ end }}{{ .Prompt }}</instruction>\n{{- end }}{{ .Response }}\n{{- if .Response }}</s>\n{{- end }}",
+      "default_parameters": "top_p                          1\nnum_ctx                        16384\nrepeat_last_n                  0\nrepeat_penalty                 0.5\nstop                           \"<instruction>\"\nstop                           \"</instruction>\"\ntemperature                    0\ntop_k                          -1",
+      "model_system": null,
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    },
+    "mode": "cot",
+    "split": "val",
+    "limit": null,
+    "run_tag": "",
+    "train_sha256": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+    "split_sha256": "a45586943d3e74918aad2a83bc6bcbf5d4668f2c9b1a16767597e31074ce61ee",
+    "sample_ids_sha256": "99dcac49b8324b4fe5b27f9060eabde55ee925fad294717f7ab35433d654328e",
+    "demo_ids": [
+      "2528",
+      "1114",
+      "9149",
+      "8029"
+    ],
+    "demo_sha256": "6e45c7beaf92518415ec77d76666cbe02fe9808f807b6ef8460b813e3ad82c82",
+    "prompt_sha256": "525818d3e69cdbdb999c3f6cff808fa6a68b3afdeb8c40ffccf629ce8dd2e746",
+    "script_sha256": "5672d0df6cc86e373d33beb21a17d1c86af3abd539e46fa69c5fb94742799fd9",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "reasoning": {
+          "type": "string"
+        },
+        "hs": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "stereotype": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        }
+      },
+      "required": [
+        "reasoning",
+        "hs",
+        "stereotype"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 256,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "repeat_last_n": 0,
+      "presence_penalty": 0.0,
+      "frequency_penalty": 0.0
+    },
+    "context_policy": {
+      "truncate": false,
+      "shift": false
+    },
+    "keep_alive": "10m",
+    "timeout_sec": 180,
+    "max_attempts": 3,
+    "fallback": {
+      "hs": 0,
+      "stereotype": 0
+    }
+  },
+  "num_samples": 1357,
+  "evaluated_count": 1357,
+  "valid_count": 1355,
+  "failed_count": 2,
+  "failed_sample_ids": [
+    "932",
+    "8340"
+  ],
+  "evaluation_status": "complete_with_fallback",
+  "fallback_rate": 0.0014738393515106854,
+  "valid_rate": 0.9985261606484893,
+  "retry_count": 8,
+  "retried_samples": 6,
+  "total_inference_time_sec": 6499.792507321108,
+  "avg_latency_per_sample_sec": 4.789824986972077,
+  "latency_note": "Sum of completed per-sample latencies including retries; excludes aborted attempts and downtime.",
+  "telemetry": {
+    "all_recorded_attempts": {
+      "attempt_count": 1365,
+      "prompt_eval_count": {
+        "available_count": 1365,
+        "sum": 1010638,
+        "mean": 740.3941391941391,
+        "max": 912
+      },
+      "eval_count": {
+        "available_count": 1365,
+        "sum": 85356,
+        "mean": 62.53186813186813,
+        "max": 256
+      },
+      "total_duration": {
+        "available_count": 1365,
+        "sum": 6496046879225,
+        "mean": 4759008702.728938,
+        "max": 18893597580
+      },
+      "load_duration": {
+        "available_count": 1365,
+        "sum": 2180755418,
+        "mean": 1597623.0168498168,
+        "max": 3126899
+      },
+      "prompt_eval_duration": {
+        "available_count": 1365,
+        "sum": 511738550853,
+        "mean": 374900037.25494504,
+        "max": 696195000
+      },
+      "eval_duration": {
+        "available_count": 1365,
+        "sum": 5971324151983,
+        "mean": 4374596448.339194,
+        "max": 18326529000
+      },
+      "decode_tokens_per_sec": 14.294316943362448,
+      "decode_rate_available_count": 1365,
+      "length_terminated_attempts": 10,
+      "context_budget_warnings": 0,
+      "context_budget_unknown": 0
+    },
+    "valid_attempts": {
+      "attempt_count": 1355,
+      "prompt_eval_count": {
+        "available_count": 1355,
+        "sum": 1003137,
+        "mean": 740.3225092250923,
+        "max": 912
+      },
+      "eval_count": {
+        "available_count": 1355,
+        "sum": 82796,
+        "mean": 61.10405904059041,
+        "max": 227
+      },
+      "total_duration": {
+        "available_count": 1355,
+        "sum": 6311368766982,
+        "mean": 4657836728.4,
+        "max": 16572097427
+      },
+      "load_duration": {
+        "available_count": 1355,
+        "sum": 2164903778,
+        "mean": 1597714.9653136532,
+        "max": 3126899
+      },
+      "prompt_eval_duration": {
+        "available_count": 1355,
+        "sum": 509563664853,
+        "mean": 376061745.2789668,
+        "max": 696195000
+      },
+      "eval_duration": {
+        "available_count": 1355,
+        "sum": 5788913024983,
+        "mean": 4272260535.0428042,
+        "max": 16043759000
+      },
+      "decode_tokens_per_sec": 14.302512344317549,
+      "decode_rate_available_count": 1355,
+      "length_terminated_attempts": 0,
+      "context_budget_warnings": 0,
+      "context_budget_unknown": 0
+    },
+    "duration_unit": "nanoseconds",
+    "context_policy": {
+      "truncate": false,
+      "shift": false
+    },
+    "note": "API counters may reflect prompt caching. Budget warnings are diagnostic, not proof of truncation. Aborted samples and downtime are excluded."
+  },
+  "hs": {
+    "task": "LLM cot full split - HS",
+    "macro_f1": 0.6610463075579355,
+    "accuracy": 0.6617538688282977,
+    "class_0": {
+      "precision": 0.8583162217659137,
+      "recall": 0.5173267326732673,
+      "f1": 0.6455598455598456,
+      "support": 808
+    },
+    "class_1": {
+      "precision": 0.5517241379310345,
+      "recall": 0.8743169398907104,
+      "f1": 0.6765327695560254,
+      "support": 549
+    },
+    "confusion_matrix": [
+      [
+        418,
+        390
+      ],
+      [
+        69,
+        480
+      ]
+    ]
+  },
+  "stereotype": {
+    "task": "LLM cot full split - ST",
+    "macro_f1": 0.6450244298942869,
+    "accuracy": 0.6565954310980103,
+    "class_0": {
+      "precision": 0.6690223792697291,
+      "recall": 0.7543160690571049,
+      "f1": 0.7091136079900124,
+      "support": 753
+    },
+    "class_1": {
+      "precision": 0.6358267716535433,
+      "recall": 0.5347682119205298,
+      "f1": 0.5809352517985612,
+      "support": 604
+    },
+    "confusion_matrix": [
+      [
+        568,
+        185
+      ],
+      [
+        281,
+        323
+      ]
+    ]
+  },
+  "combined_macro_f1": 0.6530353687261112,
+  "valid_only_metrics": {
+    "hs": {
+      "task": "LLM cot valid only - HS",
+      "macro_f1": 0.6612603544869807,
+      "accuracy": 0.6619926199261993,
+      "class_0": {
+        "precision": 0.8597938144329897,
+        "recall": 0.516728624535316,
+        "f1": 0.6455108359133127,
+        "support": 807
+      },
+      "class_1": {
+        "precision": 0.5517241379310345,
+        "recall": 0.8759124087591241,
+        "f1": 0.6770098730606487,
+        "support": 548
+      },
+      "confusion_matrix": [
+        [
+          417,
+          390
+        ],
+        [
+          68,
+          480
+        ]
+      ]
+    },
+    "stereotype": {
+      "task": "LLM cot valid only - ST",
+      "macro_f1": 0.645990990990991,
+      "accuracy": 0.6575645756457564,
+      "class_0": {
+        "precision": 0.6706021251475797,
+        "recall": 0.7543160690571049,
+        "f1": 0.71,
+        "support": 753
+      },
+      "class_1": {
+        "precision": 0.6358267716535433,
+        "recall": 0.5365448504983389,
+        "f1": 0.581981981981982,
+        "support": 602
+      },
+      "confusion_matrix": [
+        [
+          568,
+          185
+        ],
+        [
+          279,
+          323
+        ]
+      ]
+    },
+    "combined_macro_f1": 0.6536256727389859
+  }
+}

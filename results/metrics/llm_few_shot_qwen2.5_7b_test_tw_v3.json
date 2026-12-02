@@ -1,0 +1,318 @@
+{
+  "model": "qwen2.5:7b",
+  "mode": "few_shot",
+  "split": "test_tw",
+  "is_smoke_test": false,
+  "config": {
+    "protocol_version": "haspeede2-icl-v3",
+    "model": {
+      "name": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 3584,
+        "runner": "ggml"
+      },
+      "ollama_version": "0.40.14",
+      "template": "{{- if .Messages }}\n{{- if or .System .Tools }}<|im_start|>system\n{{- if .System }}\n{{ .System }}\n{{- end }}\n{{- if .Tools }}\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{{- range .Tools }}\n{\"type\": \"function\", \"function\": {{ .Function }}}\n{{- end }}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n{{- end }}<|im_end|>\n{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 -}}\n{{- if eq .Role \"user\" }}<|im_start|>user\n{{ .Content }}<|im_end|>\n{{ else if eq .Role \"assistant\" }}<|im_start|>assistant\n{{ if .Content }}{{ .Content }}\n{{- else if .ToolCalls }}<tool_call>\n{{ range .ToolCalls }}{\"name\": \"{{ .Function.Name }}\", \"arguments\": {{ .Function.Arguments }}}\n{{ end }}</tool_call>\n{{- end }}{{ if not $last }}<|im_end|>\n{{ end }}\n{{- else if eq .Role \"tool\" }}<|im_start|>user\n<tool_response>\n{{ .Content }}\n</tool_response><|im_end|>\n{{ end }}\n{{- if and (ne .Role \"assistant\") $last }}<|im_start|>assistant\n{{ end }}\n{{- end }}\n{{- else }}\n{{- if .System }}<|im_start|>system\n{{ .System }}<|im_end|>\n{{ end }}{{ if .Prompt }}<|im_start|>user\n{{ .Prompt }}<|im_end|>\n{{ end }}<|im_start|>assistant\n{{ end }}{{ .Response }}{{ if .Response }}<|im_end|>{{ end }}",
+      "default_parameters": null,
+      "model_system": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    },
+    "mode": "few_shot",
+    "split": "test_tw",
+    "limit": null,
+    "run_tag": "",
+    "train_sha256": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+    "split_sha256": "6e1d0c7077c03ebf6fbdb20003dea74efccb73dbb2803ca9a0c8816505be6c5b",
+    "sample_ids_sha256": "c11a03d425faa506f9c6b79de462821ad8aca72247709c78352e2e89b6cf2b7d",
+    "demo_ids": [
+      "2528",
+      "1114",
+      "9149",
+      "8029"
+    ],
+    "demo_sha256": "6e45c7beaf92518415ec77d76666cbe02fe9808f807b6ef8460b813e3ad82c82",
+    "prompt_sha256": "46833d07fefe24383cce892d1a15f8baebf861a1d3579a77abe9f5d27ca58b92",
+    "script_sha256": "5672d0df6cc86e373d33beb21a17d1c86af3abd539e46fa69c5fb94742799fd9",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "hs": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "stereotype": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        }
+      },
+      "required": [
+        "hs",
+        "stereotype"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 256,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "repeat_last_n": 0,
+      "presence_penalty": 0.0,
+      "frequency_penalty": 0.0
+    },
+    "context_policy": {
+      "truncate": false,
+      "shift": false
+    },
+    "keep_alive": "10m",
+    "timeout_sec": 180,
+    "max_attempts": 3,
+    "fallback": {
+      "hs": 0,
+      "stereotype": 0
+    }
+  },
+  "num_samples": 1263,
+  "evaluated_count": 1263,
+  "valid_count": 1263,
+  "failed_count": 0,
+  "failed_sample_ids": [],
+  "evaluation_status": "complete",
+  "fallback_rate": 0.0,
+  "valid_rate": 1.0,
+  "retry_count": 0,
+  "retried_samples": 0,
+  "total_inference_time_sec": 372.9416760968961,
+  "avg_latency_per_sample_sec": 0.29528240387719407,
+  "latency_note": "Sum of completed per-sample latencies including retries; excludes aborted attempts and downtime.",
+  "telemetry": {
+    "all_recorded_attempts": {
+      "attempt_count": 1263,
+      "prompt_eval_count": {
+        "available_count": 1263,
+        "sum": 926411,
+        "mean": 733.5003958828187,
+        "max": 797
+      },
+      "eval_count": {
+        "available_count": 1263,
+        "sum": 17682,
+        "mean": 14.0,
+        "max": 14
+      },
+      "total_duration": {
+        "available_count": 1263,
+        "sum": 370004476429,
+        "mean": 292956830.11005545,
+        "max": 435534354
+      },
+      "load_duration": {
+        "available_count": 1263,
+        "sum": 1828730674,
+        "mean": 1447926.1076801268,
+        "max": 4017909
+      },
+      "prompt_eval_duration": {
+        "available_count": 1263,
+        "sum": 40802078997,
+        "mean": 32305684.083135393,
+        "max": 141648000
+      },
+      "eval_duration": {
+        "available_count": 1263,
+        "sum": 320089366988,
+        "mean": 253435761.66904196,
+        "max": 286669000
+      },
+      "decode_tokens_per_sec": 55.24082279391333,
+      "decode_rate_available_count": 1263,
+      "length_terminated_attempts": 0,
+      "context_budget_warnings": 0,
+      "context_budget_unknown": 0
+    },
+    "valid_attempts": {
+      "attempt_count": 1263,
+      "prompt_eval_count": {
+        "available_count": 1263,
+        "sum": 926411,
+        "mean": 733.5003958828187,
+        "max": 797
+      },
+      "eval_count": {
+        "available_count": 1263,
+        "sum": 17682,
+        "mean": 14.0,
+        "max": 14
+      },
+      "total_duration": {
+        "available_count": 1263,
+        "sum": 370004476429,
+        "mean": 292956830.11005545,
+        "max": 435534354
+      },
+      "load_duration": {
+        "available_count": 1263,
+        "sum": 1828730674,
+        "mean": 1447926.1076801268,
+        "max": 4017909
+      },
+      "prompt_eval_duration": {
+        "available_count": 1263,
+        "sum": 40802078997,
+        "mean": 32305684.083135393,
+        "max": 141648000
+      },
+      "eval_duration": {
+        "available_count": 1263,
+        "sum": 320089366988,
+        "mean": 253435761.66904196,
+        "max": 286669000
+      },
+      "decode_tokens_per_sec": 55.24082279391333,
+      "decode_rate_available_count": 1263,
+      "length_terminated_attempts": 0,
+      "context_budget_warnings": 0,
+      "context_budget_unknown": 0
+    },
+    "duration_unit": "nanoseconds",
+    "context_policy": {
+      "truncate": false,
+      "shift": false
+    },
+    "note": "API counters may reflect prompt caching. Budget warnings are diagnostic, not proof of truncation. Aborted samples and downtime are excluded."
+  },
+  "hs": {
+    "task": "LLM few_shot full split - HS",
+    "macro_f1": 0.7314232709581547,
+    "accuracy": 0.733174980205859,
+    "class_0": {
+      "precision": 0.7099447513812155,
+      "recall": 0.8018720748829953,
+      "f1": 0.7531135531135531,
+      "support": 641
+    },
+    "class_1": {
+      "precision": 0.764378478664193,
+      "recall": 0.662379421221865,
+      "f1": 0.7097329888027563,
+      "support": 622
+    },
+    "confusion_matrix": [
+      [
+        514,
+        127
+      ],
+      [
+        210,
+        412
+      ]
+    ]
+  },
+  "stereotype": {
+    "task": "LLM few_shot full split - ST",
+    "macro_f1": 0.6431075767640189,
+    "accuracy": 0.6658749010292954,
+    "class_0": {
+      "precision": 0.6531531531531531,
+      "recall": 0.8357348703170029,
+      "f1": 0.7332490518331226,
+      "support": 694
+    },
+    "class_1": {
+      "precision": 0.696,
+      "recall": 0.45869947275922673,
+      "f1": 0.5529661016949152,
+      "support": 569
+    },
+    "confusion_matrix": [
+      [
+        580,
+        114
+      ],
+      [
+        308,
+        261
+      ]
+    ]
+  },
+  "combined_macro_f1": 0.6872654238610868,
+  "valid_only_metrics": {
+    "hs": {
+      "task": "LLM few_shot valid only - HS",
+      "macro_f1": 0.7314232709581547,
+      "accuracy": 0.733174980205859,
+      "class_0": {
+        "precision": 0.7099447513812155,
+        "recall": 0.8018720748829953,
+        "f1": 0.7531135531135531,
+        "support": 641
+      },
+      "class_1": {
+        "precision": 0.764378478664193,
+        "recall": 0.662379421221865,
+        "f1": 0.7097329888027563,
+        "support": 622
+      },
+      "confusion_matrix": [
+        [
+          514,
+          127
+        ],
+        [
+          210,
+          412
+        ]
+      ]
+    },
+    "stereotype": {
+      "task": "LLM few_shot valid only - ST",
+      "macro_f1": 0.6431075767640189,
+      "accuracy": 0.6658749010292954,
+      "class_0": {
+        "precision": 0.6531531531531531,
+        "recall": 0.8357348703170029,
+        "f1": 0.7332490518331226,
+        "support": 694
+      },
+      "class_1": {
+        "precision": 0.696,
+        "recall": 0.45869947275922673,
+        "f1": 0.5529661016949152,
+        "support": 569
+      },
+      "confusion_matrix": [
+        [
+          580,
+          114
+        ],
+        [
+          308,
+          261
+        ]
+      ]
+    },
+    "combined_macro_f1": 0.6872654238610868
+  }
+}

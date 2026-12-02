@@ -1,0 +1,86 @@
+{
+  "protocol_version": "haspeede2-supervised-heldout-v1",
+  "configuration": "bert-base-italian-xxl-uncased_stereotype_seed_999",
+  "split": "test_tw",
+  "num_samples": 1263,
+  "config": {
+    "dataset_sha256": {
+      "train": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+      "val": "a45586943d3e74918aad2a83bc6bcbf5d4668f2c9b1a16767597e31074ce61ee",
+      "test_tw": "6e1d0c7077c03ebf6fbdb20003dea74efccb73dbb2803ca9a0c8816505be6c5b",
+      "test_news": "73b551e7ea7a81a6aa611032e6f5b55694ca851eaa366adf3344b6e28251c26d"
+    },
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "4.57.6",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "pandas": "3.1.1"
+    },
+    "script_sha256": "b526bc2bae91dfee250f804366e371e2a42cff9ac07a44aaee014f4142d9a3e4",
+    "model": "dbmdz/bert-base-italian-xxl-uncased",
+    "mode": "st",
+    "preprocessing": false,
+    "seed": 999,
+    "task": "stereotype",
+    "checkpoint": "checkpoints/bert-base-italian-xxl-uncased_stereotype_seed_999/model.safetensors",
+    "checkpoint_sha256": "818a63fc78399ce9e9964ef1aba77854558f379b2511b6cf499d513204c5f28f",
+    "training_config": {
+      "model_name": "dbmdz/bert-base-italian-xxl-uncased",
+      "target_col": "stereotype",
+      "seed": 999,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_epochs": 4,
+      "max_length": 128,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "early_stopping_patience": 2,
+      "fp16": true,
+      "device": "cuda:0",
+      "optimizer": "adamw_torch_fused",
+      "gradient_accumulation_steps": 1,
+      "train_samples": 5426,
+      "validation_samples": 1357,
+      "best_checkpoint": "checkpoints/bert-base-italian-xxl-uncased_stereotype_seed_999/checkpoint-340",
+      "best_validation_macro_f1": 0.7429822948005482,
+      "saved_model_dir": "checkpoints/bert-base-italian-xxl-uncased_stereotype_seed_999",
+      "model_revision": "1839b4c570285c98c9257d5b2d28dd119c54650d",
+      "versions": {
+        "torch": "2.15.0",
+        "transformers": "4.57.6",
+        "datasets": "4.8.5",
+        "accelerate": "1.15.0",
+        "scikit-learn": "1.9.1"
+      }
+    },
+    "device": "cuda"
+  },
+  "stereotype": {
+    "task": "bert-base-italian-xxl-uncased_stereotype_seed_999 - test_tw - stereotype",
+    "macro_f1": 0.7796790759314478,
+    "accuracy": 0.779889152810768,
+    "class_0": {
+      "precision": 0.8421052631578947,
+      "recall": 0.7377521613832853,
+      "f1": 0.7864823348694316,
+      "support": 694
+    },
+    "class_1": {
+      "precision": 0.7221374045801526,
+      "recall": 0.8312829525483304,
+      "f1": 0.7728758169934641,
+      "support": 569
+    },
+    "confusion_matrix": [
+      [
+        512,
+        182
+      ],
+      [
+        96,
+        473
+      ]
+    ]
+  }
+}

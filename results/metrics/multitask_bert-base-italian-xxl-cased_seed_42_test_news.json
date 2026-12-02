@@ -1,0 +1,123 @@
+{
+  "protocol_version": "haspeede2-supervised-heldout-v1",
+  "configuration": "multitask_bert-base-italian-xxl-cased_seed_42",
+  "split": "test_news",
+  "num_samples": 500,
+  "config": {
+    "dataset_sha256": {
+      "train": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+      "val": "a45586943d3e74918aad2a83bc6bcbf5d4668f2c9b1a16767597e31074ce61ee",
+      "test_tw": "6e1d0c7077c03ebf6fbdb20003dea74efccb73dbb2803ca9a0c8816505be6c5b",
+      "test_news": "73b551e7ea7a81a6aa611032e6f5b55694ca851eaa366adf3344b6e28251c26d"
+    },
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "4.57.6",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "pandas": "3.1.1"
+    },
+    "script_sha256": "b526bc2bae91dfee250f804366e371e2a42cff9ac07a44aaee014f4142d9a3e4",
+    "model": "dbmdz/bert-base-italian-xxl-cased",
+    "mode": "mtl",
+    "preprocessing": false,
+    "seed": 42,
+    "task": null,
+    "checkpoint": "checkpoints/multitask_bert-base-italian-xxl-cased_seed_42_best.pt",
+    "checkpoint_sha256": "55e2489fd76a51d22b2a75d89442d49d7081869475f1772943f74939973c6e47",
+    "training_config": {
+      "model_name": "dbmdz/bert-base-italian-xxl-cased",
+      "seed": 42,
+      "run_id": null,
+      "learning_rate": 2e-05,
+      "batch_size": 32,
+      "max_epochs": 4,
+      "epochs_completed": 4,
+      "max_length": 128,
+      "dropout": 0.1,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "warmup_steps": 68,
+      "optimizer": "AdamW",
+      "loss_weights": {
+        "hs": 0.5,
+        "stereotype": 0.5
+      },
+      "early_stopping_patience": 2,
+      "selection_metric": "mean_of_task_macro_f1",
+      "gradient_clip_norm": 1.0,
+      "fp16": true,
+      "device": "cuda",
+      "train_samples": 5426,
+      "validation_samples": 1357,
+      "best_checkpoint": "checkpoints/multitask_bert-base-italian-xxl-cased_seed_42_best.pt",
+      "tokenizer_dir": "checkpoints/multitask_bert-base-italian-xxl-cased_seed_42_tokenizer",
+      "model_revision": "9bdf84aedf00aa4e99b01a6f2c76f6070ac7240b",
+      "train_sha256": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+      "validation_sha256": "a45586943d3e74918aad2a83bc6bcbf5d4668f2c9b1a16767597e31074ce61ee",
+      "versions": {
+        "torch": "2.15.0",
+        "transformers": "4.57.6",
+        "datasets": "4.8.5",
+        "scikit-learn": "1.9.1"
+      },
+      "elapsed_seconds": 103.75169982599618
+    },
+    "device": "cuda"
+  },
+  "hs": {
+    "task": "multitask_bert-base-italian-xxl-cased_seed_42 - test_news - hs",
+    "macro_f1": 0.6087570860002589,
+    "accuracy": 0.722,
+    "class_0": {
+      "precision": 0.7,
+      "recall": 0.987460815047022,
+      "f1": 0.8192457737321196,
+      "support": 319
+    },
+    "class_1": {
+      "precision": 0.92,
+      "recall": 0.2541436464088398,
+      "f1": 0.39826839826839827,
+      "support": 181
+    },
+    "confusion_matrix": [
+      [
+        315,
+        4
+      ],
+      [
+        135,
+        46
+      ]
+    ]
+  },
+  "stereotype": {
+    "task": "multitask_bert-base-italian-xxl-cased_seed_42 - test_news - stereotype",
+    "macro_f1": 0.6497307472232472,
+    "accuracy": 0.738,
+    "class_0": {
+      "precision": 0.7276995305164319,
+      "recall": 0.9538461538461539,
+      "f1": 0.8255659121171771,
+      "support": 325
+    },
+    "class_1": {
+      "precision": 0.7972972972972973,
+      "recall": 0.33714285714285713,
+      "f1": 0.4738955823293173,
+      "support": 175
+    },
+    "confusion_matrix": [
+      [
+        310,
+        15
+      ],
+      [
+        116,
+        59
+      ]
+    ]
+  },
+  "combined_macro_f1": 0.629243916611753
+}

@@ -1,0 +1,340 @@
+{
+  "model": "minerva:7b-q4_K_M-native",
+  "mode": "cot",
+  "split": "val",
+  "is_smoke_test": false,
+  "config": {
+    "protocol_version": "haspeede2-icl-v3",
+    "model": {
+      "name": "minerva:7b-q4_K_M-native",
+      "digest": "c2079cb13515acb16b7857e8d7cda9f1e2e80ca3427ebfa6b7d7c82800058215",
+      "details": {
+        "parent_model": "minerva:7b-q4_K_M",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "7.4B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 4096,
+        "embedding_length": 4096,
+        "runner": "llamacpp"
+      },
+      "ollama_version": "0.40.14",
+      "template": "{{ range .Messages }}<|start_header_id|>{{ .Role }}<|end_header_id|>\n\n{{ .Content }}<|eot_id|>{{ end }}<|start_header_id|>assistant<|end_header_id|>\n\n",
+      "default_parameters": "stop                           \"<|eot_id|>\"\nstop                           \"<|start_header_id|>\"\nstop                           \"</s>\"",
+      "model_system": null,
+      "capabilities": [
+        "completion"
+      ]
+    },
+    "mode": "cot",
+    "split": "val",
+    "limit": null,
+    "run_tag": "",
+    "train_sha256": "cd61425338a307ae767f8d94e8f16ced89f05c683cd6a766ab2eceeca405a1bf",
+    "split_sha256": "a45586943d3e74918aad2a83bc6bcbf5d4668f2c9b1a16767597e31074ce61ee",
+    "sample_ids_sha256": "99dcac49b8324b4fe5b27f9060eabde55ee925fad294717f7ab35433d654328e",
+    "demo_ids": [
+      "2528",
+      "1114",
+      "9149",
+      "8029"
+    ],
+    "demo_sha256": "6e45c7beaf92518415ec77d76666cbe02fe9808f807b6ef8460b813e3ad82c82",
+    "prompt_sha256": "525818d3e69cdbdb999c3f6cff808fa6a68b3afdeb8c40ffccf629ce8dd2e746",
+    "script_sha256": "5672d0df6cc86e373d33beb21a17d1c86af3abd539e46fa69c5fb94742799fd9",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "reasoning": {
+          "type": "string"
+        },
+        "hs": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "stereotype": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        }
+      },
+      "required": [
+        "reasoning",
+        "hs",
+        "stereotype"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "temperature": 0.0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 256,
+      "top_k": 1,
+      "top_p": 1.0,
+      "repeat_penalty": 1.0,
+      "repeat_last_n": 0,
+      "presence_penalty": 0.0,
+      "frequency_penalty": 0.0
+    },
+    "context_policy": {
+      "truncate": false,
+      "shift": false
+    },
+    "keep_alive": "10m",
+    "timeout_sec": 180,
+    "max_attempts": 3,
+    "fallback": {
+      "hs": 0,
+      "stereotype": 0
+    }
+  },
+  "num_samples": 1357,
+  "evaluated_count": 1357,
+  "valid_count": 1339,
+  "failed_count": 18,
+  "failed_sample_ids": [
+    "560",
+    "625",
+    "9779",
+    "2574",
+    "8506",
+    "9136",
+    "7214",
+    "1799",
+    "2850",
+    "7121",
+    "7405",
+    "8797",
+    "960",
+    "8897",
+    "9397",
+    "9583",
+    "2609",
+    "2797"
+  ],
+  "evaluation_status": "complete_with_fallback",
+  "fallback_rate": 0.013264554163596167,
+  "valid_rate": 0.9867354458364038,
+  "retry_count": 38,
+  "retried_samples": 20,
+  "total_inference_time_sec": 1991.9277830719584,
+  "avg_latency_per_sample_sec": 1.4678907760294462,
+  "latency_note": "Sum of completed per-sample latencies including retries; excludes aborted attempts and downtime.",
+  "telemetry": {
+    "all_recorded_attempts": {
+      "attempt_count": 1395,
+      "prompt_eval_count": {
+        "available_count": 1395,
+        "sum": 1081777,
+        "mean": 775.4673835125448,
+        "max": 898
+      },
+      "eval_count": {
+        "available_count": 1395,
+        "sum": 99905,
+        "mean": 71.61648745519713,
+        "max": 256
+      },
+      "total_duration": {
+        "available_count": 1395,
+        "sum": 1988633481846,
+        "mean": 1425543714.5849462,
+        "max": 5048057471
+      },
+      "load_duration": {
+        "available_count": 1395,
+        "sum": 1763670384,
+        "mean": 1264279.8451612904,
+        "max": 3406712
+      },
+      "prompt_eval_duration": {
+        "available_count": 1395,
+        "sum": 49506265980,
+        "mean": 35488362.70967742,
+        "max": 69181000
+      },
+      "eval_duration": {
+        "available_count": 1395,
+        "sum": 1928731310971,
+        "mean": 1382603090.3017921,
+        "max": 5011994000
+      },
+      "decode_tokens_per_sec": 51.79829841083663,
+      "decode_rate_available_count": 1395,
+      "length_terminated_attempts": 56,
+      "context_budget_warnings": 0,
+      "context_budget_unknown": 0
+    },
+    "valid_attempts": {
+      "attempt_count": 1339,
+      "prompt_eval_count": {
+        "available_count": 1339,
+        "sum": 1038024,
+        "mean": 775.2233009708738,
+        "max": 898
+      },
+      "eval_count": {
+        "available_count": 1339,
+        "sum": 85569,
+        "mean": 63.905153099327855,
+        "max": 172
+      },
+      "total_duration": {
+        "available_count": 1339,
+        "sum": 1707612548285,
+        "mean": 1275289431.1314414,
+        "max": 3378790339
+      },
+      "load_duration": {
+        "available_count": 1339,
+        "sum": 1695216807,
+        "mean": 1266031.9693801345,
+        "max": 3406712
+      },
+      "prompt_eval_duration": {
+        "available_count": 1339,
+        "sum": 47770863980,
+        "mean": 35676522.76325616,
+        "max": 69181000
+      },
+      "eval_duration": {
+        "available_count": 1339,
+        "sum": 1649856145971,
+        "mean": 1232155448.8207617,
+        "max": 3330522000
+      },
+      "decode_tokens_per_sec": 51.86452176995077,
+      "decode_rate_available_count": 1339,
+      "length_terminated_attempts": 0,
+      "context_budget_warnings": 0,
+      "context_budget_unknown": 0
+    },
+    "duration_unit": "nanoseconds",
+    "context_policy": {
+      "truncate": false,
+      "shift": false
+    },
+    "note": "API counters may reflect prompt caching. Budget warnings are diagnostic, not proof of truncation. Aborted samples and downtime are excluded."
+  },
+  "hs": {
+    "task": "LLM cot full split - HS",
+    "macro_f1": 0.634692592627397,
+    "accuracy": 0.6411201179071481,
+    "class_0": {
+      "precision": 0.720164609053498,
+      "recall": 0.6497524752475248,
+      "f1": 0.6831489915419648,
+      "support": 808
+    },
+    "class_1": {
+      "precision": 0.5493630573248408,
+      "recall": 0.6284153005464481,
+      "f1": 0.5862361937128292,
+      "support": 549
+    },
+    "confusion_matrix": [
+      [
+        525,
+        283
+      ],
+      [
+        204,
+        345
+      ]
+    ]
+  },
+  "stereotype": {
+    "task": "LLM cot full split - ST",
+    "macro_f1": 0.5896931122093833,
+    "accuracy": 0.5902726602800294,
+    "class_0": {
+      "precision": 0.650381679389313,
+      "recall": 0.5657370517928287,
+      "f1": 0.6051136363636364,
+      "support": 753
+    },
+    "class_1": {
+      "precision": 0.5341880341880342,
+      "recall": 0.6208609271523179,
+      "f1": 0.5742725880551302,
+      "support": 604
+    },
+    "confusion_matrix": [
+      [
+        426,
+        327
+      ],
+      [
+        229,
+        375
+      ]
+    ]
+  },
+  "combined_macro_f1": 0.6121928524183902,
+  "valid_only_metrics": {
+    "hs": {
+      "task": "LLM cot valid only - HS",
+      "macro_f1": 0.634342040257627,
+      "accuracy": 0.6400298730395818,
+      "class_0": {
+        "precision": 0.720112517580872,
+        "recall": 0.6440251572327044,
+        "f1": 0.6799468791500664,
+        "support": 795
+      },
+      "class_1": {
+        "precision": 0.5493630573248408,
+        "recall": 0.6341911764705882,
+        "f1": 0.5887372013651877,
+        "support": 544
+      },
+      "confusion_matrix": [
+        [
+          512,
+          283
+        ],
+        [
+          199,
+          345
+        ]
+      ]
+    },
+    "stereotype": {
+      "task": "LLM cot valid only - ST",
+      "macro_f1": 0.5918120544567722,
+      "accuracy": 0.5922330097087378,
+      "class_0": {
+        "precision": 0.6562009419152276,
+        "recall": 0.5610738255033557,
+        "f1": 0.6049204052098408,
+        "support": 745
+      },
+      "class_1": {
+        "precision": 0.5341880341880342,
+        "recall": 0.6313131313131313,
+        "f1": 0.5787037037037037,
+        "support": 594
+      },
+      "confusion_matrix": [
+        [
+          418,
+          327
+        ],
+        [
+          219,
+          375
+        ]
+      ]
+    },
+    "combined_macro_f1": 0.6130770473571996
+  }
+}
