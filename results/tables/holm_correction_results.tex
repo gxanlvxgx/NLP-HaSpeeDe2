@@ -1,0 +1,61 @@
+% Holm-Bonferroni corrected McNemar results - HaSpeeDe-2
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lp{4.9cm}rrrc}
+\toprule
+\textbf{Split} & \textbf{Comparison} & \textbf{$b$} & \textbf{$c$} & \textbf{Exact $p$} & \textbf{Holm $p$} & \textbf{Reject $H_0$?} \\
+\midrule
+\multicolumn{7}{l}{\textit{Test Twitter (in-domain)}} \\
+\midrule
+ & UmBERTo Single-Task vs UmBERTo Multi-Task & 43 & 39 & 7.407e-01 & 1.000e+00 & No \\
+ & UmBERTo Single-Task vs UmBERTo Multi-Task preprocessed & 44 & 53 & 4.168e-01 & 1.000e+00 & No \\
+ & Qwen 7B Zero-shot vs Qwen 14B Zero-shot & 85 & 119 & 2.064e-02 & 3.921e-01 & No \\
+ & Minerva 7B Zero-shot vs Minerva 7B CoT & 357 & 443 & 2.632e-03 & 5.527e-02 & No \\
+ & UmBERTo Single-Task vs Qwen 14B Zero-shot & 196 & 113 & 2.710e-06 & 5.963e-05 & Yes \\
+ & SVM vs Qwen 14B Zero-shot & 158 & 173 & 4.416e-01 & 1.000e+00 & No \\
+\midrule
+\multicolumn{7}{l}{\textit{Test News (cross-domain)}} \\
+\midrule
+ & UmBERTo Single-Task vs UmBERTo Multi-Task & 4 & 39 & 3.108e-08 & 7.149e-07 & Yes \\
+ & UmBERTo Single-Task vs UmBERTo Multi-Task preprocessed & 6 & 16 & 5.248e-02 & 7.872e-01 & No \\
+ & Qwen 7B Zero-shot vs Qwen 14B Zero-shot & 31 & 47 & 8.878e-02 & 1.000e+00 & No \\
+ & Minerva 7B Zero-shot vs Minerva 7B CoT & 92 & 87 & 7.651e-01 & 1.000e+00 & No \\
+ & UmBERTo Single-Task vs Qwen 14B Zero-shot & 36 & 57 & 3.751e-02 & 6.377e-01 & No \\
+ & SVM vs Qwen 14B Zero-shot & 52 & 51 & 1.000e+00 & 1.000e+00 & No \\
+\bottomrule
+\end{tabular}
+\caption{Holm-Bonferroni correction for Task A: Hate Speech. Adjusted p-values use all 24 exact two-sided McNemar tests as one family ($\alpha=0.05$); $b$ and $c$ are discordant correctness counts.}
+\label{tab:holm_mcnemar_hs}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lp{4.9cm}rrrc}
+\toprule
+\textbf{Split} & \textbf{Comparison} & \textbf{$b$} & \textbf{$c$} & \textbf{Exact $p$} & \textbf{Holm $p$} & \textbf{Reject $H_0$?} \\
+\midrule
+\multicolumn{7}{l}{\textit{Test Twitter (in-domain)}} \\
+\midrule
+ & UmBERTo Single-Task vs UmBERTo Multi-Task & 48 & 44 & 7.547e-01 & 1.000e+00 & No \\
+ & UmBERTo Single-Task vs UmBERTo Multi-Task preprocessed & 55 & 54 & 1.000e+00 & 1.000e+00 & No \\
+ & Qwen 7B Zero-shot vs Qwen 14B Zero-shot & 162 & 197 & 7.259e-02 & 1.000e+00 & No \\
+ & Minerva 7B Zero-shot vs Minerva 7B CoT & 367 & 404 & 1.948e-01 & 1.000e+00 & No \\
+ & UmBERTo Single-Task vs Qwen 14B Zero-shot & 201 & 149 & 6.328e-03 & 1.266e-01 & No \\
+ & SVM vs Qwen 14B Zero-shot & 172 & 215 & 3.263e-02 & 5.873e-01 & No \\
+\midrule
+\multicolumn{7}{l}{\textit{Test News (cross-domain)}} \\
+\midrule
+ & UmBERTo Single-Task vs UmBERTo Multi-Task & 28 & 17 & 1.352e-01 & 1.000e+00 & No \\
+ & UmBERTo Single-Task vs UmBERTo Multi-Task preprocessed & 33 & 18 & 4.887e-02 & 7.820e-01 & No \\
+ & Qwen 7B Zero-shot vs Qwen 14B Zero-shot & 20 & 75 & 1.164e-08 & 2.794e-07 & Yes \\
+ & Minerva 7B Zero-shot vs Minerva 7B CoT & 63 & 70 & 6.030e-01 & 1.000e+00 & No \\
+ & UmBERTo Single-Task vs Qwen 14B Zero-shot & 51 & 58 & 5.657e-01 & 1.000e+00 & No \\
+ & SVM vs Qwen 14B Zero-shot & 59 & 67 & 5.331e-01 & 1.000e+00 & No \\
+\bottomrule
+\end{tabular}
+\caption{Holm-Bonferroni correction for Task B: Stereotype. Adjusted p-values use all 24 exact two-sided McNemar tests as one family ($\alpha=0.05$); $b$ and $c$ are discordant correctness counts.}
+\label{tab:holm_mcnemar_stereotype}
+\end{table*}
