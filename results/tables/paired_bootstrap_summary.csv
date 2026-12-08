@@ -1,0 +1,25 @@
+split,task,comparison,model_a,model_b,n_samples,iterations,seed,model_a_macro_f1,model_b_macro_f1,observed_delta_macro_f1,bootstrap_mean_delta_macro_f1
+test_tw,hs,UmBERTo Single-Task vs UmBERTo Multi-Task,umberto_st,umberto_mtl,1263,2000,42,0.810268214127705,0.8131164126319389,-0.002848198504233901,-0.002715125211659174
+test_tw,hs,UmBERTo Single-Task vs UmBERTo Multi-Task preprocessed,umberto_st,umberto_mtl_preprocessed,1263,2000,42,0.810268214127705,0.8159343077588286,-0.005666093631123581,-0.005630853825829176
+test_tw,hs,Qwen 7B Zero-shot vs Qwen 14B Zero-shot,qwen_7b_zero_shot,qwen_14b_zero_shot,1263,2000,42,0.7197204243232365,0.7436408800796441,-0.023920455756407666,-0.02399667220637165
+test_tw,hs,Minerva 7B Zero-shot vs Minerva 7B CoT,minerva_zero_shot,minerva_cot,1263,2000,42,0.33665966386554624,0.5687794288509753,-0.23211976498542908,-0.23205740783580375
+test_tw,hs,UmBERTo Single-Task vs Qwen 14B Zero-shot,umberto_st,qwen_14b_zero_shot,1263,2000,42,0.810268214127705,0.7436408800796441,0.06662733404806087,0.06661628453137483
+test_tw,hs,SVM vs Qwen 14B Zero-shot,svm,qwen_14b_zero_shot,1263,2000,42,0.7364557250170727,0.7436408800796441,-0.007185155062571447,-0.007245920031549319
+test_tw,stereotype,UmBERTo Single-Task vs UmBERTo Multi-Task,umberto_st,umberto_mtl,1263,2000,42,0.7598614453269033,0.774521783297637,-0.014660337970733739,-0.014519931553910615
+test_tw,stereotype,UmBERTo Single-Task vs UmBERTo Multi-Task preprocessed,umberto_st,umberto_mtl_preprocessed,1263,2000,42,0.7598614453269033,0.7686588226726586,-0.008797377345755364,-0.008782479098723008
+test_tw,stereotype,Qwen 7B Zero-shot vs Qwen 14B Zero-shot,qwen_7b_zero_shot,qwen_14b_zero_shot,1263,2000,42,0.7046625497390315,0.7410140560674991,-0.03635150632846762,-0.03665541244469591
+test_tw,stereotype,Minerva 7B Zero-shot vs Minerva 7B CoT,minerva_zero_shot,minerva_cot,1263,2000,42,0.3546244251405212,0.5772092320857769,-0.22258480694525568,-0.22323794498093133
+test_tw,stereotype,UmBERTo Single-Task vs Qwen 14B Zero-shot,umberto_st,qwen_14b_zero_shot,1263,2000,42,0.7598614453269033,0.7410140560674991,0.0188473892594041,0.01905263804996738
+test_tw,stereotype,SVM vs Qwen 14B Zero-shot,svm,qwen_14b_zero_shot,1263,2000,42,0.7062199813916061,0.7410140560674991,-0.034794074675893016,-0.034481137182309295
+test_news,hs,UmBERTo Single-Task vs UmBERTo Multi-Task,umberto_st,umberto_mtl,500,2000,42,0.6534995774750326,0.735730748040337,-0.08223117056530438,-0.08217579735254804
+test_news,hs,UmBERTo Single-Task vs UmBERTo Multi-Task preprocessed,umberto_st,umberto_mtl_preprocessed,500,2000,42,0.6534995774750326,0.6821953897443525,-0.02869581226931983,-0.028692571723757845
+test_news,hs,Qwen 7B Zero-shot vs Qwen 14B Zero-shot,qwen_7b_zero_shot,qwen_14b_zero_shot,500,2000,42,0.688956565337691,0.7157503227920063,-0.026793757454315337,-0.027204932323462737
+test_news,hs,Minerva 7B Zero-shot vs Minerva 7B CoT,minerva_zero_shot,minerva_cot,500,2000,42,0.3894993894993895,0.5963541666666666,-0.20685477716727713,-0.205808132483465
+test_news,hs,UmBERTo Single-Task vs Qwen 14B Zero-shot,umberto_st,qwen_14b_zero_shot,500,2000,42,0.6534995774750326,0.7157503227920063,-0.06225074531697372,-0.061980244537614186
+test_news,hs,SVM vs Qwen 14B Zero-shot,svm,qwen_14b_zero_shot,500,2000,42,0.7152993736586221,0.7157503227920063,-0.0004509491333842819,-0.0018878486556998743
+test_news,stereotype,UmBERTo Single-Task vs UmBERTo Multi-Task,umberto_st,umberto_mtl,500,2000,42,0.6997477461332723,0.7066525407329264,-0.006904794599654096,-0.006985647365944795
+test_news,stereotype,UmBERTo Single-Task vs UmBERTo Multi-Task preprocessed,umberto_st,umberto_mtl_preprocessed,500,2000,42,0.6997477461332723,0.6837761159406665,0.015971630192605835,0.015972059830389383
+test_news,stereotype,Qwen 7B Zero-shot vs Qwen 14B Zero-shot,qwen_7b_zero_shot,qwen_14b_zero_shot,500,2000,42,0.5293471079695273,0.7425934919864012,-0.2132463840168739,-0.21396551931238553
+test_news,stereotype,Minerva 7B Zero-shot vs Minerva 7B CoT,minerva_zero_shot,minerva_cot,500,2000,42,0.3939393939393939,0.6058854440357331,-0.21194605009633916,-0.21178458580435652
+test_news,stereotype,UmBERTo Single-Task vs Qwen 14B Zero-shot,umberto_st,qwen_14b_zero_shot,500,2000,42,0.6997477461332723,0.7425934919864012,-0.04284574585312895,-0.042469006066591056
+test_news,stereotype,SVM vs Qwen 14B Zero-shot,svm,qwen_14b_zero_shot,500,2000,42,0.7295963870282168,0.7425934919864012,-0.012997104958184402,-0.012733842066175784

@@ -9,6 +9,7 @@ protobuf>=3.20.0
 # Statistical ML & Baseline (SVM + Metrics)
 scikit-learn>=1.4.0
 scipy>=1.11.0
+statsmodels>=0.14.0
 
 # Data Manipulation & Parsing
 pandas>=2.1.0

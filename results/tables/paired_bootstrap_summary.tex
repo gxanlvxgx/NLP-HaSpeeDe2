@@ -1,0 +1,61 @@
+% Paired bootstrap results - HaSpeeDe-2
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+\textbf{Split} & \textbf{Comparison} & \textbf{$F_{1,A}$} & \textbf{$F_{1,B}$} & \textbf{$\Delta_{\mathrm{obs}}$} & \textbf{$\overline{\Delta}_{\mathrm{boot}}$} \\
+\midrule
+\multicolumn{6}{l}{\textit{Test Twitter (in-domain)}} \\
+\midrule
+ & UmBERTo ST vs MTL & 0.8103 & 0.8131 & -0.0028 & -0.0027 \\
+ & UmBERTo ST vs MTL prep. & 0.8103 & 0.8159 & -0.0057 & -0.0056 \\
+ & Qwen 7B vs 14B (zero-shot) & 0.7197 & 0.7436 & -0.0239 & -0.0240 \\
+ & Minerva zero-shot vs CoT & 0.3367 & 0.5688 & -0.2321 & -0.2321 \\
+ & UmBERTo ST vs Qwen 14B & 0.8103 & 0.7436 & +0.0666 & +0.0666 \\
+ & SVM vs Qwen 14B & 0.7365 & 0.7436 & -0.0072 & -0.0072 \\
+\midrule
+\multicolumn{6}{l}{\textit{Test News (cross-domain)}} \\
+\midrule
+ & UmBERTo ST vs MTL & 0.6535 & 0.7357 & -0.0822 & -0.0822 \\
+ & UmBERTo ST vs MTL prep. & 0.6535 & 0.6822 & -0.0287 & -0.0287 \\
+ & Qwen 7B vs 14B (zero-shot) & 0.6890 & 0.7158 & -0.0268 & -0.0272 \\
+ & Minerva zero-shot vs CoT & 0.3895 & 0.5964 & -0.2069 & -0.2058 \\
+ & UmBERTo ST vs Qwen 14B & 0.6535 & 0.7158 & -0.0623 & -0.0620 \\
+ & SVM vs Qwen 14B & 0.7153 & 0.7158 & -0.0005 & -0.0019 \\
+\bottomrule
+\end{tabular}
+\caption{Paired bootstrap Macro-F1 results for Task A: Hate Speech. Positive differences favor model A.}
+\label{tab:paired_bootstrap_hs}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+\textbf{Split} & \textbf{Comparison} & \textbf{$F_{1,A}$} & \textbf{$F_{1,B}$} & \textbf{$\Delta_{\mathrm{obs}}$} & \textbf{$\overline{\Delta}_{\mathrm{boot}}$} \\
+\midrule
+\multicolumn{6}{l}{\textit{Test Twitter (in-domain)}} \\
+\midrule
+ & UmBERTo ST vs MTL & 0.7599 & 0.7745 & -0.0147 & -0.0145 \\
+ & UmBERTo ST vs MTL prep. & 0.7599 & 0.7687 & -0.0088 & -0.0088 \\
+ & Qwen 7B vs 14B (zero-shot) & 0.7047 & 0.7410 & -0.0364 & -0.0367 \\
+ & Minerva zero-shot vs CoT & 0.3546 & 0.5772 & -0.2226 & -0.2232 \\
+ & UmBERTo ST vs Qwen 14B & 0.7599 & 0.7410 & +0.0188 & +0.0191 \\
+ & SVM vs Qwen 14B & 0.7062 & 0.7410 & -0.0348 & -0.0345 \\
+\midrule
+\multicolumn{6}{l}{\textit{Test News (cross-domain)}} \\
+\midrule
+ & UmBERTo ST vs MTL & 0.6997 & 0.7067 & -0.0069 & -0.0070 \\
+ & UmBERTo ST vs MTL prep. & 0.6997 & 0.6838 & +0.0160 & +0.0160 \\
+ & Qwen 7B vs 14B (zero-shot) & 0.5293 & 0.7426 & -0.2132 & -0.2140 \\
+ & Minerva zero-shot vs CoT & 0.3939 & 0.6059 & -0.2119 & -0.2118 \\
+ & UmBERTo ST vs Qwen 14B & 0.6997 & 0.7426 & -0.0428 & -0.0425 \\
+ & SVM vs Qwen 14B & 0.7296 & 0.7426 & -0.0130 & -0.0127 \\
+\bottomrule
+\end{tabular}
+\caption{Paired bootstrap Macro-F1 results for Task B: Stereotype. Positive differences favor model A.}
+\label{tab:paired_bootstrap_stereotype}
+\end{table*}
