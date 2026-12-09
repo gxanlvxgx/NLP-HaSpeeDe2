@@ -1,0 +1,6 @@
+source,type,task,protocol,reference,comparability
+EVALITA 2020 HaSpeeDe-2,Official benchmark,Hate Speech,Twitter / News,TheNorth_2 0.8088 / CHILab_1 0.7744,"Direct for task/split, supervised SOTA"
+EVALITA 2020 HaSpeeDe-2,Official benchmark,Stereotype,Twitter / News,TheNorth_1 0.7719 / CHILab_1 0.7203,"Direct for task/split, supervised SOTA"
+Magnini et al. 2025,Post-2020 LLM,Hate Speech,"Adapted combined dataset, ZS/FS",LLM 0.7777 vs supervised 0.8088,Qualitative only; protocol/dataset differ
+Ghorbanpour et al. 2025,Post-2020 LLM,Hate Speech,Real-world subset and functional tests,Prompting 0.7900; encoder 0.7971,Qualitative only; custom test extraction
+Grotti 2024,Post-2020 context,Toxicity,HaSpeeDe 2018 Facebook,BERT-ita 0.849,Indirect; different edition/platform

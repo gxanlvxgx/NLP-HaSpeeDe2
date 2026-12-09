@@ -1,0 +1,4 @@
+split,task,comparison,exact_p,holm_adjusted_p,holm_reject
+Test Twitter,Hate Speech,UmBERTo Single-Task vs Qwen 14B Zero-shot,2.7104501435812482e-06,5.962990315878746e-05,True
+Test News,Hate Speech,UmBERTo Single-Task vs UmBERTo Multi-Task,3.1081526685738936e-08,7.148751137719955e-07,True
+Test News,Stereotype,Qwen 7B Zero-shot vs Qwen 14B Zero-shot,1.1639663841105042e-08,2.7935193218652104e-07,True

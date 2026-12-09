@@ -1,0 +1,5 @@
+split,task,n_samples,both_correct,transformer_only_correct,llm_only_correct,both_wrong,both_correct_pct,transformer_only_correct_pct,llm_only_correct_pct,both_wrong_pct
+Test Twitter,Hate Speech,1263,835,196,113,119,66.1124%,15.5186%,8.9470%,9.4220%
+Test Twitter,Stereotype,1263,787,201,149,126,62.3120%,15.9145%,11.7973%,9.9762%
+Test News,Hate Speech,500,325,36,57,82,65.0000%,7.2000%,11.4000%,16.4000%
+Test News,Stereotype,500,336,51,58,55,67.2000%,10.2000%,11.6000%,11.0000%

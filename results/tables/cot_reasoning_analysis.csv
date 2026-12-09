@@ -1,0 +1,41 @@
+rank,id,split,category,gold_hs_st,cot_pred_hs_st,cot_reasoning_hs_stance,coherence,reasoning
+1,10758,Test Twitter,llm_only_correct,11,10,1,coherent,"Il testo contiene un invito esplicito a espellere gli immigrati, indicando contenuto ostile."
+2,11727,Test News,llm_only_correct,01,01,none,ambiguous,"Il testo associa il degrado ai campi rom, esprimendo un pregiudizio."
+3,10303,Test News,transformer_only_correct,00,00,none,ambiguous,"Il testo non contiene contenuti ostili o stereotipi diretti verso gruppi di immigrati, musulmani o rom."
+4,11070,Test Twitter,both_wrong,11,00,0,coherent,Il testo non contiene riferimenti diretti o indiretti a gruppi di interesse e non esprime contenuti ostili o stereotipi.
+5,10472,Test News,transformer_only_correct,11,01,1,incoherent,"Il testo contiene un riferimento implicito a migranti come potenziali terroristi, che è una generalizzazione stereotipata."
+6,11222,Test News,both_correct,00,00,0,coherent,Il testo è un annuncio neutro di un evento e non contiene elementi ostili o stereotipati.
+7,10585,Test Twitter,both_correct,00,00,none,ambiguous,Il testo non contiene contenuti ostili o stereotipi.
+8,11347,Test Twitter,both_wrong,10,11,1,coherent,"Il testo esprime una visione negativa e ostile nei confronti dei migranti, accusandoli di creare problemi sociali."
+9,11161,Test News,llm_only_correct,11,00,none,ambiguous,"Il testo riferisce a gruppi target come esuli, clandestini e rom, ma non contiene contenuti ostili o stereotipi espliciti."
+10,11910,Test News,both_correct,00,00,1,incoherent,Il testo cita una dichiarazione politica senza esprimere odio o stereotipi diretti.
+11,11450,Test Twitter,transformer_only_correct,11,10,none,ambiguous,"Il testo contiene un'implicita accusa negativa verso i seguaci dell'Islam, ma non specifica un gruppo di persone."
+12,12150,Test Twitter,both_correct,00,00,none,ambiguous,"Il testo si rivolge positivamente ai migranti regolari, smentendo accuse di razzismo."
+13,12110,Test Twitter,both_wrong,01,11,1,coherent,"Il testo accusa i migranti di essere vittime di una fake news e li chiama indottrinati, esprimendo un atteggiamento ostile."
+14,10007,Test News,llm_only_correct,00,00,none,ambiguous,"Il testo non contiene riferimenti espliciti a gruppi di immigrati, musulmani o rom, né contenuti ostili o stereotipi."
+15,11091,Test News,both_wrong,01,11,1,coherent,"Il testo contiene un riferimento ostile nei confronti dei rom, presentandoli come una minaccia alla vita cittadina."
+16,10350,Test Twitter,both_correct,00,00,none,ambiguous,Il testo non contiene contenuti ostili o stereotipi diretti verso gruppi di interesse.
+17,11180,Test Twitter,transformer_only_correct,11,10,none,ambiguous,Il testo contiene espressioni ostili e offensive nei confronti degli immigrati.
+18,11682,Test Twitter,llm_only_correct,00,01,1,incoherent,Il testo non contiene contenuti ostili ma presenta un'implicita generalizzazione negativa sugli immigrati.
+19,10082,Test Twitter,transformer_only_correct,01,11,none,ambiguous,"Il testo accusa gli immigrati di gettare il cibo, esprimendo un giudizio negativo."
+20,11589,Test News,llm_only_correct,00,01,none,ambiguous,"Il testo cita un'affermazione stereotipata su migranti, ma non la sostiene esplicitamente."
+21,11889,Test News,transformer_only_correct,01,00,none,ambiguous,Il testo cita un evento specifico senza esprimere un giudizio o stereotipo generale.
+22,10550,Test News,both_wrong,11,10,1,coherent,Il testo contiene un riferimento ostile e diffamatorio verso le persone coinvolte con Isis.
+23,12194,Test Twitter,both_correct,11,11,none,ambiguous,Il testo contiene riferimenti ostili e stereotipi nei confronti dei Rom.
+24,10659,Test Twitter,transformer_only_correct,00,11,none,ambiguous,Il testo contiene espressioni ostili e stereotipi verso gli immigrati e i legisti.
+25,10863,Test Twitter,llm_only_correct,11,10,1,coherent,"Il testo esprime chiaramente un atteggiamento ostile verso gli immigrati, accusandoli di comportamenti spregevoli."
+26,11613,Test Twitter,transformer_only_correct,00,10,1,coherent,Il testo contiene un riferimento ostile nei confronti dei migranti.
+27,10059,Test News,transformer_only_correct,00,00,1,incoherent,"Il testo fa riferimento a denunce per apologia del fascismo e istigazione all'odio razziale in relazione a proteste anti-nomadi, ma non contiene affermazioni dirette di odio o stereotipi."
+28,10182,Test News,both_wrong,11,01,1,incoherent,"Il testo associa un crimine ai nomadi senza fornire prove o contesto, implicando una generalizzazione negativa."
+29,11951,Test Twitter,both_correct,00,00,1,incoherent,"Il testo critica chi usa un linguaggio ostile nei confronti dei migranti, ma non contiene a sua volta contenuti ostili o stereotipati."
+30,11305,Test Twitter,both_wrong,10,11,none,ambiguous,Il testo contiene un'implicita accusa negativa contro i migranti e un'immagine negativa stereotipata.
+31,12133,Test Twitter,both_wrong,11,10,1,coherent,"Il testo contiene un linguaggio ostile nei confronti degli immigrati, accusandoli e criticando chi li difende."
+32,10282,Test News,both_correct,00,00,0,coherent,"Il testo non contiene contenuti ostili o stereotipi diretti verso i migranti, ma soltanto una riferimento neutro al decreto."
+33,10223,Test News,llm_only_correct,11,01,none,ambiguous,"Il testo cita una dichiarazione che associa negativamente gli immigrati a malattie infettive, esprimendo un pregiudizio."
+34,10203,Test News,transformer_only_correct,00,00,1,incoherent,"Il testo cita un evento che esprime un clima di odio nei confronti dei migranti, ma non contiene dichiarazioni dirette di odio o stereotipi."
+35,10236,Test Twitter,llm_only_correct,00,00,none,ambiguous,"Il testo non contiene riferimenti espliciti o impliciti a gruppi di immigrati, musulmani o rom, nonostante il riferimento alla 'sottomissione straniera' non sia specifico."
+36,11199,Test News,both_wrong,11,00,none,ambiguous,"Il testo cita una sentenza che vieterebbe l'uso di termini offensivi come ""clandestini"" e ""zingaro"", ma non contiene contenuti ostili o stereotipi."
+37,10113,Test News,both_correct,00,00,none,ambiguous,Il testo non contiene contenuti ostili o stereotipi diretti verso i Rom.
+38,11460,Test Twitter,llm_only_correct,01,00,none,ambiguous,"Il testo esprime frustrazione verso il governo per la priorità accordata agli immigrati, ma non contiene espressioni odiose o stereotipi espliciti."
+39,12174,Test News,both_correct,11,11,1,coherent,Il testo contiene un'espressione ostile e una generalizzazione negativa verso gli immigrati.
+40,10884,Test News,both_wrong,11,00,none,ambiguous,"L'immigrante è descritto in modo negativo come 'clandestino', ma non c'è evidenza di contenuti ostili o stereotipi."

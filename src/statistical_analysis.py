@@ -14,17 +14,17 @@ from paired_bootstrap import COMPARISONS, MODELS, SPLITS, TASKS
 PAIR_KEYS = ["split", "task", "model_a", "model_b"]
 SPLIT_LABELS = {
     "validation": "Validation",
-    "test_tw": "Test Twitter (in-domain)",
-    "test_news": "Test News (cross-domain)",
+    "test_tw": "Test Twitter",
+    "test_news": "Test News",
 }
 SPLIT_REVERSE = {
     "Validation": "validation",
-    "Test Twitter (In-Domain)": "test_tw",
-    "Test News (Cross-Domain)": "test_news",
+    "Test Twitter": "test_tw",
+    "Test News": "test_news",
 }
 TASK_LABELS = {
-    "hs": ("Task A: Hate Speech", "tab:statistical_hs"),
-    "stereotype": ("Task B: Stereotype", "tab:statistical_stereotype"),
+    "hs": ("Hate Speech", "tab:statistical_hs"),
+    "stereotype": ("Stereotype", "tab:statistical_stereotype"),
 }
 RESULT_COLUMNS = [
     "analysis",

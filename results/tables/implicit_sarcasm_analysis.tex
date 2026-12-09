@@ -1,0 +1,22 @@
+% D2 - Sarcasmo/ironia e odio implicito
+\begin{table*}[t]
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrrrrrrr}
+\toprule
+\textbf{Split} & \textbf{Task} & \textbf{Euristica} & \textbf{N} & \textbf{Gold+} & \textbf{Gold-} & \textbf{T corr.} & \textbf{LLM corr.} & \textbf{Entr. err.} & \textbf{Solo T} & \textbf{Solo LLM} \\
+\midrule
+Test Twitter & Hate Speech & heuristic\_sarcasm\_or\_irony & 304 & 128 & 176 & 244 & 219 & 31 & 54 & 29 \\
+Test Twitter & Hate Speech & implicit\_without\_offensive\_term & 513 & 513 & 0 & 437 & 470 & 20 & 23 & 56 \\
+Test Twitter & Stereotype & heuristic\_sarcasm\_or\_irony & 304 & 133 & 171 & 251 & 226 & 25 & 53 & 28 \\
+Test Twitter & Stereotype & implicit\_without\_offensive\_term & 483 & 483 & 0 & 397 & 388 & 25 & 70 & 61 \\
+Test News & Hate Speech & heuristic\_sarcasm\_or\_irony & 186 & 77 & 109 & 130 & 138 & 32 & 16 & 24 \\
+Test News & Hate Speech & implicit\_without\_offensive\_term & 149 & 149 & 0 & 33 & 70 & 69 & 10 & 47 \\
+Test News & Stereotype & heuristic\_sarcasm\_or\_irony & 186 & 69 & 117 & 142 & 141 & 26 & 19 & 18 \\
+Test News & Stereotype & implicit\_without\_offensive\_term & 149 & 149 & 0 & 75 & 82 & 42 & 25 & 32 \\
+\bottomrule
+\end{tabular}}
+\caption{Euristiche esplorative su Hate Speech e Stereotype per sarcasmo, ironia e odio implicito.}
+\label{tab:implicit_sarcasm}
+\end{table*}

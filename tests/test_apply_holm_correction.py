@@ -57,6 +57,10 @@ class HolmCorrectionTests(unittest.TestCase):
         latex = format_latex_results(pd.DataFrame(rows))
 
         self.assertEqual(latex.count(r"\begin{table*}"), 2)
+        self.assertEqual(
+            latex.count(r"\begin{tabular}{lp{4.9cm}rrrrc}"),
+            2,
+        )
         self.assertIn("1.000e-02", latex)
         self.assertIn("4.000e-02", latex)
         self.assertEqual(latex.count("& Yes \\\\"), 4)

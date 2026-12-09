@@ -1,0 +1,18 @@
+% Confronto con lo stato dell'arte ufficiale HaSpeeDe-2
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllcclc}
+\toprule
+\textbf{Task} & \textbf{Split} & \textbf{Config. locale} & \textbf{Media loc. $\pm$ Std} & \textbf{Macro-F1 SOTA} & \textbf{Modello SOTA} & \textbf{$\Delta$ loc.-SOTA} \\
+\midrule
+Hate Speech & Test Twitter & UmBERTo (MTL prep) & 0.8159 $\pm$ 0.0069 & 0.8088 & TheNorth\_2 & +0.0071 \\
+Hate Speech & Test News & UmBERTo (MTL) & 0.7357 $\pm$ 0.0078 & 0.7744 & CHILab\_1 & -0.0387 \\
+Stereotype & Test Twitter & UmBERTo (MTL) & 0.7745 $\pm$ 0.0072 & 0.7719 & TheNorth\_1 & +0.0026 \\
+Stereotype & Test News & UmBERTo (MTL) & 0.7067 $\pm$ 0.0194 & 0.7203 & CHILab\_1 & -0.0136 \\
+\bottomrule
+\end{tabular}}
+\caption{Confronto per Hate Speech e Stereotype tra i migliori risultati locali e i massimi ufficiali EVALITA 2020 (Macro-F1).}
+\label{tab:sota_comparison}
+\end{table*}

@@ -1,0 +1,37 @@
+model_key,model,mode,split,samples,valid_count,failed_count,valid_rate,fallback_rate,retry_count,retried_samples,latency_sec_per_sample,tokens_per_sec,length_terminated_attempts,context_warnings,context_unknown
+qwen7,Qwen 7B,Zero-shot,Validation,1357,1357,0,1.0000,0.0000,0,0,0.2907,55.1733,0,0,0
+qwen7,Qwen 7B,Zero-shot,Test Twitter,1263,1263,0,1.0000,0.0000,0,0,0.2991,55.2264,0,0,0
+qwen7,Qwen 7B,Zero-shot,Test News,500,500,0,1.0000,0.0000,0,0,0.2866,55.3985,0,0,0
+qwen7,Qwen 7B,Few-shot,Validation,1357,1357,0,1.0000,0.0000,0,0,0.2921,55.1844,0,0,0
+qwen7,Qwen 7B,Few-shot,Test Twitter,1263,1263,0,1.0000,0.0000,0,0,0.2953,55.2408,0,0,0
+qwen7,Qwen 7B,Few-shot,Test News,500,500,0,1.0000,0.0000,0,0,0.2883,55.3519,0,0,0
+qwen7,Qwen 7B,CoT,Validation,1357,1357,0,1.0000,0.0000,0,0,0.9853,51.9389,0,0,0
+qwen7,Qwen 7B,CoT,Test Twitter,1263,1263,0,1.0000,0.0000,0,0,1.0678,52.3169,0,0,0
+qwen7,Qwen 7B,CoT,Test News,500,500,0,1.0000,0.0000,0,0,0.8863,52.7438,0,0,0
+qwen14,Qwen 14B,Zero-shot,Validation,1357,1357,0,1.0000,0.0000,0,0,1.3645,13.8313,0,0,0
+qwen14,Qwen 14B,Zero-shot,Test Twitter,1263,1263,0,1.0000,0.0000,0,0,1.3075,14.2542,0,0,0
+qwen14,Qwen 14B,Zero-shot,Test News,500,500,0,1.0000,0.0000,0,0,1.3947,14.2422,0,0,0
+qwen14,Qwen 14B,Few-shot,Validation,1357,1357,0,1.0000,0.0000,0,0,1.3520,13.8826,0,0,0
+qwen14,Qwen 14B,Few-shot,Test Twitter,1263,1263,0,1.0000,0.0000,0,0,1.3260,13.9914,0,0,0
+qwen14,Qwen 14B,Few-shot,Test News,500,500,0,1.0000,0.0000,0,0,1.4435,14.0134,0,0,0
+qwen14,Qwen 14B,CoT,Validation,1357,1357,0,1.0000,0.0000,0,0,4.0447,13.2338,0,0,0
+qwen14,Qwen 14B,CoT,Test Twitter,1263,1263,0,1.0000,0.0000,0,0,4.1302,13.1723,0,0,0
+qwen14,Qwen 14B,CoT,Test News,500,500,0,1.0000,0.0000,0,0,3.9577,13.3274,0,0,0
+minerva7,Minerva 7B,Zero-shot,Validation,1357,1357,0,1.0000,0.0000,0,0,0.2807,55.8431,0,0,0
+minerva7,Minerva 7B,Zero-shot,Test Twitter,1263,1263,0,1.0000,0.0000,0,0,0.2827,56.1399,0,0,0
+minerva7,Minerva 7B,Zero-shot,Test News,500,500,0,1.0000,0.0000,0,0,0.2731,56.2320,0,0,0
+minerva7,Minerva 7B,Few-shot,Validation,1357,1357,0,1.0000,0.0000,0,0,0.2740,55.4710,0,0,0
+minerva7,Minerva 7B,Few-shot,Test Twitter,1263,1263,0,1.0000,0.0000,0,0,0.2769,55.6452,0,0,0
+minerva7,Minerva 7B,Few-shot,Test News,500,500,0,1.0000,0.0000,0,0,0.2699,55.9719,0,0,0
+minerva7,Minerva 7B,CoT,Validation,1357,1339,18,0.9867,0.0133,38,20,1.4679,51.7983,56,0,0
+minerva7,Minerva 7B,CoT,Test Twitter,1263,1245,18,0.9857,0.0143,44,26,1.5753,52.0798,62,0,0
+minerva7,Minerva 7B,CoT,Test News,500,499,1,0.9980,0.0020,3,2,1.1302,52.3636,4,0,0
+velvet14,Velvet 14B,Zero-shot,Validation,1357,1357,0,1.0000,0.0000,0,0,1.3958,15.4871,0,0,0
+velvet14,Velvet 14B,Zero-shot,Test Twitter,1263,1263,0,1.0000,0.0000,0,0,1.3318,15.4815,0,0,0
+velvet14,Velvet 14B,Zero-shot,Test News,500,500,0,1.0000,0.0000,0,0,1.4584,15.4886,0,0,0
+velvet14,Velvet 14B,Few-shot,Validation,1357,1357,0,1.0000,0.0000,0,0,1.4849,15.0449,0,0,0
+velvet14,Velvet 14B,Few-shot,Test Twitter,1263,1263,0,1.0000,0.0000,0,0,1.4293,14.9458,0,0,0
+velvet14,Velvet 14B,Few-shot,Test News,500,500,0,1.0000,0.0000,0,0,1.5340,15.1762,0,0,0
+velvet14,Velvet 14B,CoT,Validation,1357,1355,2,0.9985,0.0015,8,6,4.7898,14.2943,10,0,0
+velvet14,Velvet 14B,CoT,Test Twitter,1263,1258,5,0.9960,0.0040,24,19,5.2086,14.1519,29,0,0
+velvet14,Velvet 14B,CoT,Test News,500,500,0,1.0000,0.0000,0,0,4.7359,14.3304,0,0,0

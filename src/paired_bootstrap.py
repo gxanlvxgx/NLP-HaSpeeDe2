@@ -144,12 +144,12 @@ def bootstrap_macro_f1(y_true, predictions_by_seed, sample_indices):
 def format_latex_summary(summary):
     task_tables = []
     split_labels = {
-        "test_tw": "Test Twitter (in-domain)",
-        "test_news": "Test News (cross-domain)",
+        "test_tw": "Test Twitter",
+        "test_news": "Test News",
     }
     task_labels = {
-        "hs": ("Task A: Hate Speech", "tab:paired_bootstrap_hs"),
-        "stereotype": ("Task B: Stereotype", "tab:paired_bootstrap_stereotype"),
+        "hs": ("Hate Speech", "tab:paired_bootstrap_hs"),
+        "stereotype": ("Stereotype", "tab:paired_bootstrap_stereotype"),
     }
 
     for task, (task_label, table_label) in task_labels.items():

@@ -1,0 +1,9 @@
+split,gold_hs_st,n_samples,transformer_exact,transformer_exact_pct,llm_exact,llm_exact_pct,both_correct,transformer_only,llm_only,both_wrong
+Test Twitter,00,551,401,72.7768%,295,53.5390%,246,155,49,101
+Test Twitter,01,90,25,27.7778%,15,16.6667%,5,20,10,55
+Test Twitter,10,143,40,27.9720%,56,39.1608%,21,19,35,68
+Test Twitter,11,479,389,81.2109%,374,78.0793%,317,72,57,33
+Test News,00,291,271,93.1271%,264,90.7216%,249,22,15,5
+Test News,01,28,10,35.7143%,4,14.2857%,2,8,2,16
+Test News,10,34,2,5.8824%,11,32.3529%,2,0,9,23
+Test News,11,147,33,22.4490%,49,33.3333%,20,13,29,85

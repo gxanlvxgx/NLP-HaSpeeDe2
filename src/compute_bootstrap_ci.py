@@ -10,12 +10,12 @@ import pandas as pd
 ITERATIONS = 2_000
 GROUP_COLUMNS = ["split", "task", "comparison"]
 SPLIT_LABELS = {
-    "test_tw": "Test Twitter (in-domain)",
-    "test_news": "Test News (cross-domain)",
+    "test_tw": "Test Twitter",
+    "test_news": "Test News",
 }
 TASK_LABELS = {
-    "hs": ("Task A: Hate Speech", "tab:paired_bootstrap_ci_hs"),
-    "stereotype": ("Task B: Stereotype", "tab:paired_bootstrap_ci_stereotype"),
+    "hs": ("Hate Speech", "tab:paired_bootstrap_ci_hs"),
+    "stereotype": ("Stereotype", "tab:paired_bootstrap_ci_stereotype"),
 }
 
 

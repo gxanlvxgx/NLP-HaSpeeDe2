@@ -13,12 +13,12 @@ from paired_bootstrap import COMPARISONS, MODELS, align_prediction_frame
 TASKS = ("hs", "stereotype")
 SPLITS = ("test_tw", "test_news")
 SPLIT_LABELS = {
-    "test_tw": "Test Twitter (in-domain)",
-    "test_news": "Test News (cross-domain)",
+    "test_tw": "Test Twitter",
+    "test_news": "Test News",
 }
 TASK_LABELS = {
-    "hs": ("Task A: Hate Speech", "tab:mcnemar_hs"),
-    "stereotype": ("Task B: Stereotype", "tab:mcnemar_stereotype"),
+    "hs": ("Hate Speech", "tab:mcnemar_hs"),
+    "stereotype": ("Stereotype", "tab:mcnemar_stereotype"),
 }
 
 
