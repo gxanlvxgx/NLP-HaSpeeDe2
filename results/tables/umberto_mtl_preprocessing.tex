@@ -1,0 +1,19 @@
+% C7 - UmBERTo MTL: raw vs preprocessing
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llrrr}
+\toprule
+\textbf{Split} & \textbf{Task} & \textbf{Raw (media $\pm$ std)} & \textbf{Preprocessed (media $\pm$ std)} & \textbf{Delta prep-raw} \\
+\midrule
+Validation & Hate Speech & 0.8019 $\pm$ 0.0027 & 0.8033 $\pm$ 0.0011 & +0.0014 \\
+Validation & Stereotype & 0.7454 $\pm$ 0.0091 & 0.7415 $\pm$ 0.0061 & -0.0039 \\
+Test Twitter & Hate Speech & 0.8131 $\pm$ 0.0041 & 0.8159 $\pm$ 0.0069 & +0.0028 \\
+Test Twitter & Stereotype & 0.7745 $\pm$ 0.0072 & 0.7687 $\pm$ 0.0109 & -0.0059 \\
+Test News & Hate Speech & 0.7357 $\pm$ 0.0078 & 0.6822 $\pm$ 0.0325 & -0.0535 \\
+Test News & Stereotype & 0.7067 $\pm$ 0.0194 & 0.6838 $\pm$ 0.0389 & -0.0229 \\
+\bottomrule
+\end{tabular}
+\caption{Ablation del preprocessing per UmBERTo Multi-Task su Hate Speech e Stereotype (Macro-F1 media su tre seed).}
+\label{tab:umberto_mtl_preprocessing}
+\end{table*}

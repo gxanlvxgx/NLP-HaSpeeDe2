@@ -53,9 +53,11 @@ class ConsolidatedStatisticalAnalysisTests(unittest.TestCase):
         latex = format_latex_report(pd.DataFrame(rows))
 
         self.assertEqual(latex.count(r"\begin{table*}"), 6)
-        self.assertIn("Multi-seed Macro-F1 results for Task A: Hate Speech", latex)
+        self.assertIn("Multi-seed Macro-F1 results for Hate Speech", latex)
         self.assertIn("individual unadjusted 95\\%", latex)
-        self.assertIn("Holm correction for Task B: Stereotype", latex)
+        self.assertIn("Holm correction for Stereotype", latex)
+        self.assertNotIn("Task A:", latex)
+        self.assertNotIn("Task B:", latex)
         self.assertIn("+0.0500", latex)
 
 

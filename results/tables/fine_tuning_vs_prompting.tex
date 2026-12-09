@@ -1,0 +1,26 @@
+% C10 - Fine-Tuning vs Prompting
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllrrr}
+\toprule
+\textbf{Famiglia} & \textbf{Task} & \textbf{Split} & \textbf{Sistema in Val.} & \textbf{Macro-F1 Val.} & \textbf{Macro-F1 Test} & \textbf{Std test} \\
+\midrule
+SVM & Hate Speech & Test Twitter & TF-IDF + LinearSVC & 0.7625 & 0.7365 & \text{n/a} \\
+Transformer & Hate Speech & Test Twitter & UmBERTo MTL prep & 0.8033 & 0.8159 & 0.0069 \\
+LLM & Hate Speech & Test Twitter & Qwen 14B (Zero-shot) & 0.7635 & 0.7436 & \text{n/a} \\
+SVM & Hate Speech & Test News & TF-IDF + LinearSVC & 0.7625 & 0.7153 & \text{n/a} \\
+Transformer & Hate Speech & Test News & UmBERTo MTL prep & 0.8033 & 0.6822 & 0.0325 \\
+LLM & Hate Speech & Test News & Qwen 14B (Zero-shot) & 0.7635 & 0.7158 & \text{n/a} \\
+SVM & Stereotype & Test Twitter & TF-IDF + LinearSVC & 0.7221 & 0.7062 & \text{n/a} \\
+Transformer & Stereotype & Test Twitter & UmBERTo ST & 0.7575 & 0.7599 & 0.0260 \\
+LLM & Stereotype & Test Twitter & Qwen 14B (Zero-shot) & 0.7156 & 0.7410 & \text{n/a} \\
+SVM & Stereotype & Test News & TF-IDF + LinearSVC & 0.7221 & 0.7296 & \text{n/a} \\
+Transformer & Stereotype & Test News & UmBERTo ST & 0.7575 & 0.6997 & 0.0257 \\
+LLM & Stereotype & Test News & Qwen 14B (Zero-shot) & 0.7156 & 0.7426 & \text{n/a} \\
+\bottomrule
+\end{tabular}}
+\caption{Confronto fine-tuning vs prompting per Hate Speech e Stereotype. Std è la deviazione standard campionaria sui seed; n/a indica una run singola.}
+\label{tab:fine_tuning_vs_prompting}
+\end{table*}

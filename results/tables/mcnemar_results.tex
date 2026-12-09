@@ -7,7 +7,7 @@
 \toprule
 \textbf{Split} & \textbf{Comparison} & \textbf{$b$} & \textbf{$c$} & \textbf{Exact $p$} & \textbf{Edwards $p$} \\
 \midrule
-\multicolumn{6}{l}{\textit{Test Twitter (in-domain)}} \\
+\multicolumn{6}{l}{\textit{Test Twitter}} \\
 \midrule
  & UmBERTo Single-Task vs UmBERTo Multi-Task & 43 & 39 & 7.407e-01 & 7.404e-01 \\
  & UmBERTo Single-Task vs UmBERTo Multi-Task preprocessed & 44 & 53 & 4.168e-01 & 4.166e-01 \\
@@ -16,7 +16,7 @@
  & UmBERTo Single-Task vs Qwen 14B Zero-shot & 196 & 113 & 2.710e-06 & 3.089e-06 \\
  & SVM vs Qwen 14B Zero-shot & 158 & 173 & 4.416e-01 & 4.416e-01 \\
 \midrule
-\multicolumn{6}{l}{\textit{Test News (cross-domain)}} \\
+\multicolumn{6}{l}{\textit{Test News}} \\
 \midrule
  & UmBERTo Single-Task vs UmBERTo Multi-Task & 4 & 39 & 3.108e-08 & 2.161e-07 \\
  & UmBERTo Single-Task vs UmBERTo Multi-Task preprocessed & 6 & 16 & 5.248e-02 & 5.501e-02 \\
@@ -26,7 +26,7 @@
  & SVM vs Qwen 14B Zero-shot & 52 & 51 & 1.000e+00 & 1.000e+00 \\
 \bottomrule
 \end{tabular}
-\caption{Exact two-sided McNemar test for Task A: Hate Speech; $b$ counts cases only A classifies correctly and $c$ cases only B. Edwards continuity-corrected p-values are shown for comparison. Values are unadjusted; Holm correction is a separate step.}
+\caption{Exact two-sided McNemar test for Hate Speech; $b$ counts cases only A classifies correctly and $c$ cases only B. Edwards continuity-corrected p-values are shown for comparison. Values are unadjusted; Holm correction is a separate step.}
 \label{tab:mcnemar_hs}
 \end{table*}
 
@@ -37,7 +37,7 @@
 \toprule
 \textbf{Split} & \textbf{Comparison} & \textbf{$b$} & \textbf{$c$} & \textbf{Exact $p$} & \textbf{Edwards $p$} \\
 \midrule
-\multicolumn{6}{l}{\textit{Test Twitter (in-domain)}} \\
+\multicolumn{6}{l}{\textit{Test Twitter}} \\
 \midrule
  & UmBERTo Single-Task vs UmBERTo Multi-Task & 48 & 44 & 7.547e-01 & 7.545e-01 \\
  & UmBERTo Single-Task vs UmBERTo Multi-Task preprocessed & 55 & 54 & 1.000e+00 & 1.000e+00 \\
@@ -46,7 +46,7 @@
  & UmBERTo Single-Task vs Qwen 14B Zero-shot & 201 & 149 & 6.328e-03 & 6.409e-03 \\
  & SVM vs Qwen 14B Zero-shot & 172 & 215 & 3.263e-02 & 3.276e-02 \\
 \midrule
-\multicolumn{6}{l}{\textit{Test News (cross-domain)}} \\
+\multicolumn{6}{l}{\textit{Test News}} \\
 \midrule
  & UmBERTo Single-Task vs UmBERTo Multi-Task & 28 & 17 & 1.352e-01 & 1.360e-01 \\
  & UmBERTo Single-Task vs UmBERTo Multi-Task preprocessed & 33 & 18 & 4.887e-02 & 4.995e-02 \\
@@ -56,6 +56,6 @@
  & SVM vs Qwen 14B Zero-shot & 59 & 67 & 5.331e-01 & 5.329e-01 \\
 \bottomrule
 \end{tabular}
-\caption{Exact two-sided McNemar test for Task B: Stereotype; $b$ counts cases only A classifies correctly and $c$ cases only B. Edwards continuity-corrected p-values are shown for comparison. Values are unadjusted; Holm correction is a separate step.}
+\caption{Exact two-sided McNemar test for Stereotype; $b$ counts cases only A classifies correctly and $c$ cases only B. Edwards continuity-corrected p-values are shown for comparison. Values are unadjusted; Holm correction is a separate step.}
 \label{tab:mcnemar_stereotype}
 \end{table*}

@@ -1,0 +1,5 @@
+split,model,00,01,10,11,n_samples
+Test Twitter,UmBERTo ST seed 42,474,97,133,559,1263
+Test Twitter,Qwen 14B Zero-shot,323,91,268,581,1263
+Test News,UmBERTo ST seed 42,375,79,9,37,500
+Test News,Qwen 14B Zero-shot,333,54,52,61,500

@@ -13,12 +13,12 @@ from paired_bootstrap import COMPARISONS, MODELS
 ALPHA = 0.05
 GROUP_COLUMNS = ["split", "task", "comparison"]
 SPLITS = {
-    "test_tw": "Test Twitter (in-domain)",
-    "test_news": "Test News (cross-domain)",
+    "test_tw": "Test Twitter",
+    "test_news": "Test News",
 }
 TASKS = {
-    "hs": ("Task A: Hate Speech", "tab:holm_mcnemar_hs"),
-    "stereotype": ("Task B: Stereotype", "tab:holm_mcnemar_stereotype"),
+    "hs": ("Hate Speech", "tab:holm_mcnemar_hs"),
+    "stereotype": ("Stereotype", "tab:holm_mcnemar_stereotype"),
 }
 EXPECTED_GROUPS = {
     (split, task, f"{MODELS[model_a].label} vs {MODELS[model_b].label}")
@@ -61,7 +61,7 @@ def format_latex_results(results):
             r"\begin{table*}[t]",
             r"\centering",
             r"\small",
-            r"\begin{tabular}{lp{4.9cm}rrrc}",
+            r"\begin{tabular}{lp{4.9cm}rrrrc}",
             r"\toprule",
             r"\textbf{Split} & \textbf{Comparison} & "
             r"\textbf{$b$} & \textbf{$c$} & "

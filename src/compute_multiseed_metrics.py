@@ -34,8 +34,8 @@ def load_summaries():
 def extract_task_records(val_data, heldout_data, task_key):
     splits = {
         "Validation": val_data["configurations"],
-        "Test Twitter (In-Domain)": heldout_data["splits"]["test_tw"]["configurations"],
-        "Test News (Cross-Domain)": heldout_data["splits"]["test_news"]["configurations"],
+        "Test Twitter": heldout_data["splits"]["test_tw"]["configurations"],
+        "Test News": heldout_data["splits"]["test_news"]["configurations"],
     }
     records = []
     for split_label, configs in splits.items():
@@ -109,18 +109,18 @@ def main():
     df_task_b = extract_task_records(val_data, heldout_data, "stereotype")
 
     md_content = "# Analisi Multi-Seed Transformer - HaSpeeDe-2\n\n"
-    md_content += format_markdown_table(df_task_a, "Task A: Hate Speech (Macro-F1)")
+    md_content += format_markdown_table(df_task_a, "Hate Speech (Macro-F1)")
     md_content += "\n\n---\n\n"
-    md_content += format_markdown_table(df_task_b, "Task B: Stereotipo (Macro-F1)") + "\n"
+    md_content += format_markdown_table(df_task_b, "Stereotype (Macro-F1)") + "\n"
 
     md_path = TABLES_DIR / "multiseed_analysis.md"
     with open(md_path, "w", encoding="utf-8") as f:
         f.write(md_content)
 
     tex_content = "% Analisi Multi-Seed Transformer - HaSpeeDe-2\n\n"
-    tex_content += format_latex_table(df_task_a, "Task A: Hate Speech", "tab:multiseed_task_a")
+    tex_content += format_latex_table(df_task_a, "Hate Speech", "tab:multiseed_task_a")
     tex_content += "\n\n"
-    tex_content += format_latex_table(df_task_b, "Task B: Stereotipo", "tab:multiseed_task_b") + "\n"
+    tex_content += format_latex_table(df_task_b, "Stereotype", "tab:multiseed_task_b") + "\n"
 
     tex_path = TABLES_DIR / "multiseed_analysis.tex"
     with open(tex_path, "w", encoding="utf-8") as f:

@@ -1,0 +1,13 @@
+family,task,split,system,validation_macro_f1,heldout_macro_f1,heldout_std
+SVM,Hate Speech,Test Twitter,TF-IDF + LinearSVC,0.7625,0.7365,
+Transformer,Hate Speech,Test Twitter,UmBERTo MTL prep,0.8033,0.8159,0.0069
+LLM,Hate Speech,Test Twitter,Qwen 14B (Zero-shot),0.7635,0.7436,
+SVM,Hate Speech,Test News,TF-IDF + LinearSVC,0.7625,0.7153,
+Transformer,Hate Speech,Test News,UmBERTo MTL prep,0.8033,0.6822,0.0325
+LLM,Hate Speech,Test News,Qwen 14B (Zero-shot),0.7635,0.7158,
+SVM,Stereotype,Test Twitter,TF-IDF + LinearSVC,0.7221,0.7062,
+Transformer,Stereotype,Test Twitter,UmBERTo ST,0.7575,0.7599,0.0260
+LLM,Stereotype,Test Twitter,Qwen 14B (Zero-shot),0.7156,0.7410,
+SVM,Stereotype,Test News,TF-IDF + LinearSVC,0.7221,0.7296,
+Transformer,Stereotype,Test News,UmBERTo ST,0.7575,0.6997,0.0257
+LLM,Stereotype,Test News,Qwen 14B (Zero-shot),0.7156,0.7426,

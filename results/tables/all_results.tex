@@ -1,0 +1,193 @@
+% Aggregazione complessiva dei risultati
+\begin{table*}[t]
+\centering
+\scriptsize
+\begin{tabular}{lllrrrr}
+\toprule
+\textbf{Famiglia} & \textbf{Modello} & \textbf{Split} & \textbf{Task} & \textbf{Macro-F1} & \textbf{Std} & \textbf{Seed} \\
+\midrule
+SVM & TF-IDF + LinearSVC & Validation & Hate Speech & 0.7625 & -- & - \\
+SVM & TF-IDF + LinearSVC & Validation & Stereotype & 0.7221 & -- & - \\
+SVM & TF-IDF + LinearSVC & Validation & Combined & 0.7423 & -- & - \\
+SVM & TF-IDF + LinearSVC & Test Twitter & Hate Speech & 0.7365 & -- & - \\
+SVM & TF-IDF + LinearSVC & Test Twitter & Stereotype & 0.7062 & -- & - \\
+SVM & TF-IDF + LinearSVC & Test Twitter & Combined & 0.7213 & -- & - \\
+SVM & TF-IDF + LinearSVC & Test News & Hate Speech & 0.7153 & -- & - \\
+SVM & TF-IDF + LinearSVC & Test News & Stereotype & 0.7296 & -- & - \\
+SVM & TF-IDF + LinearSVC & Test News & Combined & 0.7224 & -- & - \\
+Transformer & UmBERTo (ST) & Validation & Hate Speech & 0.8010 & 0.0042 & 42,123,999 \\
+Transformer & UmBERTo (ST) & Validation & Stereotype & 0.7575 & 0.0064 & 42,123,999 \\
+Transformer & UmBERTo (ST) & Validation & Combined & 0.7793 & 0.0029 & 42,123,999 \\
+Transformer & BERT cased (ST) & Validation & Hate Speech & 0.7892 & 0.0040 & 42,123,999 \\
+Transformer & BERT cased (ST) & Validation & Stereotype & 0.7357 & 0.0067 & 42,123,999 \\
+Transformer & BERT cased (ST) & Validation & Combined & 0.7624 & 0.0042 & 42,123,999 \\
+Transformer & BERT uncased (ST) & Validation & Hate Speech & 0.7956 & 0.0071 & 42,123,999 \\
+Transformer & BERT uncased (ST) & Validation & Stereotype & 0.7453 & 0.0036 & 42,123,999 \\
+Transformer & BERT uncased (ST) & Validation & Combined & 0.7704 & 0.0018 & 42,123,999 \\
+Transformer & UmBERTo (MTL) & Validation & Hate Speech & 0.8019 & 0.0027 & 42,123,999 \\
+Transformer & UmBERTo (MTL) & Validation & Stereotype & 0.7454 & 0.0091 & 42,123,999 \\
+Transformer & UmBERTo (MTL) & Validation & Combined & 0.7736 & 0.0033 & 42,123,999 \\
+Transformer & BERT cased (MTL) & Validation & Hate Speech & 0.7850 & 0.0031 & 42,123,999 \\
+Transformer & BERT cased (MTL) & Validation & Stereotype & 0.7402 & 0.0066 & 42,123,999 \\
+Transformer & BERT cased (MTL) & Validation & Combined & 0.7626 & 0.0019 & 42,123,999 \\
+Transformer & BERT uncased (MTL) & Validation & Hate Speech & 0.7869 & 0.0059 & 42,123,999 \\
+Transformer & BERT uncased (MTL) & Validation & Stereotype & 0.7343 & 0.0027 & 42,123,999 \\
+Transformer & BERT uncased (MTL) & Validation & Combined & 0.7606 & 0.0043 & 42,123,999 \\
+Transformer & UmBERTo (MTL prep) & Validation & Hate Speech & 0.8033 & 0.0011 & 42,123,999 \\
+Transformer & UmBERTo (MTL prep) & Validation & Stereotype & 0.7415 & 0.0061 & 42,123,999 \\
+Transformer & UmBERTo (MTL prep) & Validation & Combined & 0.7724 & 0.0026 & 42,123,999 \\
+Transformer & UmBERTo (ST) & Test Twitter & Hate Speech & 0.8103 & 0.0052 & 42,123,999 \\
+Transformer & UmBERTo (ST) & Test Twitter & Stereotype & 0.7599 & 0.0260 & 42,123,999 \\
+Transformer & UmBERTo (ST) & Test Twitter & Combined & 0.7851 & 0.0154 & 42,123,999 \\
+Transformer & BERT cased (ST) & Test Twitter & Hate Speech & 0.7907 & 0.0055 & 42,123,999 \\
+Transformer & BERT cased (ST) & Test Twitter & Stereotype & 0.7589 & 0.0162 & 42,123,999 \\
+Transformer & BERT cased (ST) & Test Twitter & Combined & 0.7748 & 0.0107 & 42,123,999 \\
+Transformer & BERT uncased (ST) & Test Twitter & Hate Speech & 0.7962 & 0.0066 & 42,123,999 \\
+Transformer & BERT uncased (ST) & Test Twitter & Stereotype & 0.7729 & 0.0294 & 42,123,999 \\
+Transformer & BERT uncased (ST) & Test Twitter & Combined & 0.7845 & 0.0120 & 42,123,999 \\
+Transformer & UmBERTo (MTL) & Test Twitter & Hate Speech & 0.8131 & 0.0041 & 42,123,999 \\
+Transformer & UmBERTo (MTL) & Test Twitter & Stereotype & 0.7745 & 0.0072 & 42,123,999 \\
+Transformer & UmBERTo (MTL) & Test Twitter & Combined & 0.7938 & 0.0053 & 42,123,999 \\
+Transformer & BERT cased (MTL) & Test Twitter & Hate Speech & 0.8063 & 0.0017 & 42,123,999 \\
+Transformer & BERT cased (MTL) & Test Twitter & Stereotype & 0.7661 & 0.0039 & 42,123,999 \\
+Transformer & BERT cased (MTL) & Test Twitter & Combined & 0.7862 & 0.0020 & 42,123,999 \\
+Transformer & BERT uncased (MTL) & Test Twitter & Hate Speech & 0.7955 & 0.0136 & 42,123,999 \\
+Transformer & BERT uncased (MTL) & Test Twitter & Stereotype & 0.7593 & 0.0365 & 42,123,999 \\
+Transformer & BERT uncased (MTL) & Test Twitter & Combined & 0.7774 & 0.0250 & 42,123,999 \\
+Transformer & UmBERTo (MTL prep) & Test Twitter & Hate Speech & 0.8159 & 0.0069 & 42,123,999 \\
+Transformer & UmBERTo (MTL prep) & Test Twitter & Stereotype & 0.7687 & 0.0109 & 42,123,999 \\
+Transformer & UmBERTo (MTL prep) & Test Twitter & Combined & 0.7923 & 0.0089 & 42,123,999 \\
+Transformer & UmBERTo (ST) & Test News & Hate Speech & 0.6535 & 0.0617 & 42,123,999 \\
+Transformer & UmBERTo (ST) & Test News & Stereotype & 0.6997 & 0.0257 & 42,123,999 \\
+Transformer & UmBERTo (ST) & Test News & Combined & 0.6766 & 0.0298 & 42,123,999 \\
+Transformer & BERT cased (ST) & Test News & Hate Speech & 0.5721 & 0.0411 & 42,123,999 \\
+Transformer & BERT cased (ST) & Test News & Stereotype & 0.5805 & 0.0064 & 42,123,999 \\
+Transformer & BERT cased (ST) & Test News & Combined & 0.5763 & 0.0174 & 42,123,999 \\
+Transformer & BERT uncased (ST) & Test News & Hate Speech & 0.6674 & 0.0431 & 42,123,999 \\
+Transformer & BERT uncased (ST) & Test News & Stereotype & 0.6710 & 0.0309 & 42,123,999 \\
+Transformer & BERT uncased (ST) & Test News & Combined & 0.6692 & 0.0236 & 42,123,999 \\
+Transformer & UmBERTo (MTL) & Test News & Hate Speech & 0.7357 & 0.0078 & 42,123,999 \\
+Transformer & UmBERTo (MTL) & Test News & Stereotype & 0.7067 & 0.0194 & 42,123,999 \\
+Transformer & UmBERTo (MTL) & Test News & Combined & 0.7212 & 0.0126 & 42,123,999 \\
+Transformer & BERT cased (MTL) & Test News & Hate Speech & 0.5818 & 0.0439 & 42,123,999 \\
+Transformer & BERT cased (MTL) & Test News & Stereotype & 0.6356 & 0.0137 & 42,123,999 \\
+Transformer & BERT cased (MTL) & Test News & Combined & 0.6087 & 0.0281 & 42,123,999 \\
+Transformer & BERT uncased (MTL) & Test News & Hate Speech & 0.6463 & 0.0228 & 42,123,999 \\
+Transformer & BERT uncased (MTL) & Test News & Stereotype & 0.6888 & 0.0500 & 42,123,999 \\
+Transformer & BERT uncased (MTL) & Test News & Combined & 0.6675 & 0.0349 & 42,123,999 \\
+Transformer & UmBERTo (MTL prep) & Test News & Hate Speech & 0.6822 & 0.0325 & 42,123,999 \\
+Transformer & UmBERTo (MTL prep) & Test News & Stereotype & 0.6838 & 0.0389 & 42,123,999 \\
+Transformer & UmBERTo (MTL prep) & Test News & Combined & 0.6830 & 0.0328 & 42,123,999 \\
+LLM & Qwen 7B & Validation & Hate Speech & 0.7399 & -- & - \\
+LLM & Qwen 7B & Validation & Stereotype & 0.6951 & -- & - \\
+LLM & Qwen 7B & Validation & Combined & 0.7175 & -- & - \\
+LLM & Qwen 7B & Test Twitter & Hate Speech & 0.7197 & -- & - \\
+LLM & Qwen 7B & Test Twitter & Stereotype & 0.7047 & -- & - \\
+LLM & Qwen 7B & Test Twitter & Combined & 0.7122 & -- & - \\
+LLM & Qwen 7B & Test News & Hate Speech & 0.6890 & -- & - \\
+LLM & Qwen 7B & Test News & Stereotype & 0.5293 & -- & - \\
+LLM & Qwen 7B & Test News & Combined & 0.6092 & -- & - \\
+LLM & Qwen 7B & Validation & Hate Speech & 0.7249 & -- & - \\
+LLM & Qwen 7B & Validation & Stereotype & 0.6209 & -- & - \\
+LLM & Qwen 7B & Validation & Combined & 0.6729 & -- & - \\
+LLM & Qwen 7B & Test Twitter & Hate Speech & 0.7314 & -- & - \\
+LLM & Qwen 7B & Test Twitter & Stereotype & 0.6431 & -- & - \\
+LLM & Qwen 7B & Test Twitter & Combined & 0.6873 & -- & - \\
+LLM & Qwen 7B & Test News & Hate Speech & 0.5137 & -- & - \\
+LLM & Qwen 7B & Test News & Stereotype & 0.5973 & -- & - \\
+LLM & Qwen 7B & Test News & Combined & 0.5555 & -- & - \\
+LLM & Qwen 7B & Validation & Hate Speech & 0.6956 & -- & - \\
+LLM & Qwen 7B & Validation & Stereotype & 0.6419 & -- & - \\
+LLM & Qwen 7B & Validation & Combined & 0.6688 & -- & - \\
+LLM & Qwen 7B & Test Twitter & Hate Speech & 0.7068 & -- & - \\
+LLM & Qwen 7B & Test Twitter & Stereotype & 0.7040 & -- & - \\
+LLM & Qwen 7B & Test Twitter & Combined & 0.7054 & -- & - \\
+LLM & Qwen 7B & Test News & Hate Speech & 0.6010 & -- & - \\
+LLM & Qwen 7B & Test News & Stereotype & 0.5469 & -- & - \\
+LLM & Qwen 7B & Test News & Combined & 0.5740 & -- & - \\
+LLM & Qwen 14B & Validation & Hate Speech & 0.7635 & -- & - \\
+LLM & Qwen 14B & Validation & Stereotype & 0.7156 & -- & - \\
+LLM & Qwen 14B & Validation & Combined & 0.7395 & -- & - \\
+LLM & Qwen 14B & Test Twitter & Hate Speech & 0.7436 & -- & - \\
+LLM & Qwen 14B & Test Twitter & Stereotype & 0.7410 & -- & - \\
+LLM & Qwen 14B & Test Twitter & Combined & 0.7423 & -- & - \\
+LLM & Qwen 14B & Test News & Hate Speech & 0.7158 & -- & - \\
+LLM & Qwen 14B & Test News & Stereotype & 0.7426 & -- & - \\
+LLM & Qwen 14B & Test News & Combined & 0.7292 & -- & - \\
+LLM & Qwen 14B & Validation & Hate Speech & 0.7366 & -- & - \\
+LLM & Qwen 14B & Validation & Stereotype & 0.6931 & -- & - \\
+LLM & Qwen 14B & Validation & Combined & 0.7148 & -- & - \\
+LLM & Qwen 14B & Test Twitter & Hate Speech & 0.7710 & -- & - \\
+LLM & Qwen 14B & Test Twitter & Stereotype & 0.7211 & -- & - \\
+LLM & Qwen 14B & Test Twitter & Combined & 0.7461 & -- & - \\
+LLM & Qwen 14B & Test News & Hate Speech & 0.5659 & -- & - \\
+LLM & Qwen 14B & Test News & Stereotype & 0.6256 & -- & - \\
+LLM & Qwen 14B & Test News & Combined & 0.5958 & -- & - \\
+LLM & Qwen 14B & Validation & Hate Speech & 0.7594 & -- & - \\
+LLM & Qwen 14B & Validation & Stereotype & 0.6847 & -- & - \\
+LLM & Qwen 14B & Validation & Combined & 0.7220 & -- & - \\
+LLM & Qwen 14B & Test Twitter & Hate Speech & 0.7393 & -- & - \\
+LLM & Qwen 14B & Test Twitter & Stereotype & 0.7247 & -- & - \\
+LLM & Qwen 14B & Test Twitter & Combined & 0.7320 & -- & - \\
+LLM & Qwen 14B & Test News & Hate Speech & 0.6570 & -- & - \\
+LLM & Qwen 14B & Test News & Stereotype & 0.6804 & -- & - \\
+LLM & Qwen 14B & Test News & Combined & 0.6687 & -- & - \\
+LLM & Minerva 7B & Validation & Hate Speech & 0.3732 & -- & - \\
+LLM & Minerva 7B & Validation & Stereotype & 0.3569 & -- & - \\
+LLM & Minerva 7B & Validation & Combined & 0.3650 & -- & - \\
+LLM & Minerva 7B & Test Twitter & Hate Speech & 0.3367 & -- & - \\
+LLM & Minerva 7B & Test Twitter & Stereotype & 0.3546 & -- & - \\
+LLM & Minerva 7B & Test Twitter & Combined & 0.3456 & -- & - \\
+LLM & Minerva 7B & Test News & Hate Speech & 0.3895 & -- & - \\
+LLM & Minerva 7B & Test News & Stereotype & 0.3939 & -- & - \\
+LLM & Minerva 7B & Test News & Combined & 0.3917 & -- & - \\
+LLM & Minerva 7B & Validation & Hate Speech & 0.5639 & -- & - \\
+LLM & Minerva 7B & Validation & Stereotype & 0.4894 & -- & - \\
+LLM & Minerva 7B & Validation & Combined & 0.5266 & -- & - \\
+LLM & Minerva 7B & Test Twitter & Hate Speech & 0.5553 & -- & - \\
+LLM & Minerva 7B & Test Twitter & Stereotype & 0.3982 & -- & - \\
+LLM & Minerva 7B & Test Twitter & Combined & 0.4767 & -- & - \\
+LLM & Minerva 7B & Test News & Hate Speech & 0.5766 & -- & - \\
+LLM & Minerva 7B & Test News & Stereotype & 0.4583 & -- & - \\
+LLM & Minerva 7B & Test News & Combined & 0.5175 & -- & - \\
+LLM & Minerva 7B & Validation & Hate Speech & 0.6347 & -- & - \\
+LLM & Minerva 7B & Validation & Stereotype & 0.5897 & -- & - \\
+LLM & Minerva 7B & Validation & Combined & 0.6122 & -- & - \\
+LLM & Minerva 7B & Test Twitter & Hate Speech & 0.5688 & -- & - \\
+LLM & Minerva 7B & Test Twitter & Stereotype & 0.5772 & -- & - \\
+LLM & Minerva 7B & Test Twitter & Combined & 0.5730 & -- & - \\
+LLM & Minerva 7B & Test News & Hate Speech & 0.5964 & -- & - \\
+LLM & Minerva 7B & Test News & Stereotype & 0.6059 & -- & - \\
+LLM & Minerva 7B & Test News & Combined & 0.6011 & -- & - \\
+LLM & Velvet 14B & Validation & Hate Speech & 0.7485 & -- & - \\
+LLM & Velvet 14B & Validation & Stereotype & 0.5706 & -- & - \\
+LLM & Velvet 14B & Validation & Combined & 0.6595 & -- & - \\
+LLM & Velvet 14B & Test Twitter & Hate Speech & 0.7583 & -- & - \\
+LLM & Velvet 14B & Test Twitter & Stereotype & 0.5924 & -- & - \\
+LLM & Velvet 14B & Test Twitter & Combined & 0.6754 & -- & - \\
+LLM & Velvet 14B & Test News & Hate Speech & 0.6030 & -- & - \\
+LLM & Velvet 14B & Test News & Stereotype & 0.5238 & -- & - \\
+LLM & Velvet 14B & Test News & Combined & 0.5634 & -- & - \\
+LLM & Velvet 14B & Validation & Hate Speech & 0.7560 & -- & - \\
+LLM & Velvet 14B & Validation & Stereotype & 0.6476 & -- & - \\
+LLM & Velvet 14B & Validation & Combined & 0.7018 & -- & - \\
+LLM & Velvet 14B & Test Twitter & Hate Speech & 0.7327 & -- & - \\
+LLM & Velvet 14B & Test Twitter & Stereotype & 0.6887 & -- & - \\
+LLM & Velvet 14B & Test Twitter & Combined & 0.7107 & -- & - \\
+LLM & Velvet 14B & Test News & Hate Speech & 0.6910 & -- & - \\
+LLM & Velvet 14B & Test News & Stereotype & 0.5035 & -- & - \\
+LLM & Velvet 14B & Test News & Combined & 0.5973 & -- & - \\
+LLM & Velvet 14B & Validation & Hate Speech & 0.6610 & -- & - \\
+LLM & Velvet 14B & Validation & Stereotype & 0.6450 & -- & - \\
+LLM & Velvet 14B & Validation & Combined & 0.6530 & -- & - \\
+LLM & Velvet 14B & Test Twitter & Hate Speech & 0.6557 & -- & - \\
+LLM & Velvet 14B & Test Twitter & Stereotype & 0.6666 & -- & - \\
+LLM & Velvet 14B & Test Twitter & Combined & 0.6611 & -- & - \\
+LLM & Velvet 14B & Test News & Hate Speech & 0.6829 & -- & - \\
+LLM & Velvet 14B & Test News & Stereotype & 0.5996 & -- & - \\
+LLM & Velvet 14B & Test News & Combined & 0.6413 & -- & - \\
+\bottomrule
+\end{tabular}
+\caption{Macro-F1 per Hate Speech, Stereotype e Combined nei sistemi SVM, Transformer e LLM. Std è la deviazione standard campionaria sui seed; i trattini indicano run singole. Combined è la media dei punteggi dei due task.}
+\label{tab:all_results}
+\end{table*}

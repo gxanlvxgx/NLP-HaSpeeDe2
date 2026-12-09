@@ -100,8 +100,10 @@ class PairedBootstrapTests(unittest.TestCase):
         latex = format_latex_summary(summary)
 
         self.assertEqual(latex.count(r"\begin{table*}"), 2)
-        self.assertIn("Task A: Hate Speech", latex)
-        self.assertIn("Task B: Stereotype", latex)
+        self.assertIn("for Hate Speech", latex)
+        self.assertIn("for Stereotype", latex)
+        self.assertNotIn("Task A", latex)
+        self.assertNotIn("Task B", latex)
         self.assertIn("0.0090", latex)
         self.assertIn("-0.0110", latex)
 
