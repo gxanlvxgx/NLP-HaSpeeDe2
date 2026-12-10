@@ -76,7 +76,3 @@ bibtex relazione
 pdflatex relazione.tex
 pdflatex relazione.tex
 ```
-
-I capitoli 1–3 sono scritti; i capitoli 4–5 e l'abstract devono essere integrati prima della consegna. `results_chapter.tex`, `results_discussion.*` e `references.bib` sono materiali di lavoro precedenti, da preservare finché il capitolo 4 definitivo non sarà pronto. I PDF delle bozze non sono il documento finale.
-
-Per ulteriori dettagli e per la cronologia delle decisioni sperimentali consultare `WORKLOG.md` e `docs/code_corrections.md`.
