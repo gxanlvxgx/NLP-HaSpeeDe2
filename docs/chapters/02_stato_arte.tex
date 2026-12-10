@@ -1,0 +1,64 @@
+\subsection{Hate Speech e Stereotype Detection}
+
+La diffusione dei contenuti generati dagli utenti sulle piattaforme digitali ha contribuito a rendere il riconoscimento automatico del linguaggio d'odio (\textit{Hate Speech Detection}) un importante ambito di ricerca nell'elaborazione del linguaggio naturale.
+
+L'identificazione di tali contenuti rappresenta un problema complesso, poiché l'odio non viene necessariamente espresso attraverso insulti o termini esplicitamente offensivi, ma può manifestarsi mediante forme linguistiche implicite, ironia, sarcasmo e associazioni negative nei confronti di determinati gruppi sociali. La semplice presenza di determinate parole non è pertanto sufficiente per stabilire la natura offensiva di un messaggio, rendendo necessaria la comprensione del contesto e dell'intento comunicativo.
+
+Un fenomeno strettamente correlato è quello degli stereotipi, intesi come rappresentazioni generalizzate e semplificate attribuite a un gruppo sociale. Come evidenziato da \citet{sanguinetti2020haspeede2overview} e \citet{bosco2020haspeede2guidelines}, gli stereotipi possono rappresentare una modalità indiretta di espressione dell'odio, ostacolandone il riconoscimento automatico.
+
+La relazione tra questi due fenomeni rende particolarmente interessante lo studio di metodologie capaci di sfruttarne le informazioni condivise, mantenendo al contempo la distinzione tra i rispettivi problemi di classificazione.
+
+\subsection{EVALITA e i precedenti lavori sulla lingua italiana}
+
+Un importante riferimento per lo sviluppo e la valutazione di sistemi di elaborazione automatica della lingua italiana è EVALITA, una campagna periodica che promuove il confronto tra differenti metodologie di NLP attraverso benchmark e protocolli di valutazione condivisi \citep{basile2020evalitaoverview}.
+
+Nell'ambito di EVALITA 2018 è stata introdotta la prima edizione di HaSpeeDe, dedicata al riconoscimento automatico del linguaggio d'odio nei contenuti provenienti da Twitter e Facebook, considerando anche la capacità dei modelli di generalizzare tra piattaforme differenti.
+
+La seconda edizione, HaSpeeDe-2, proposta nel 2020, ha esteso il problema introducendo il riconoscimento degli stereotipi e la valutazione su titoli di giornale. È stata inoltre considerata la dimensione temporale, utilizzando tweet di test pubblicati in un periodo differente rispetto ai dati di addestramento \citep{sanguinetti2020haspeede2overview}.
+
+Questa evoluzione riflette la crescente attenzione della ricerca verso la capacità dei sistemi di generalizzare oltre le condizioni osservate durante l'addestramento. L'adozione di HaSpeeDe-2 nel presente progetto permette quindi di confrontare metodologie differenti su un benchmark consolidato, mantenendo un riferimento diretto ai risultati della letteratura precedente.
+
+\subsection{Approcci supervisionati e Multi-Task Learning}
+
+Gli approcci tradizionali alla classificazione testuale si basano sull'estrazione di caratteristiche statistiche e lessicali, mediante rappresentazioni come Bag-of-Words e TF-IDF, combinate con classificatori supervisionati quali le Support Vector Machine. Sebbene tali metodologie possano ottenere risultati competitivi, presentano limitazioni nella rappresentazione del contesto e delle relazioni semantiche tra le parole.
+
+L'introduzione dell'architettura Transformer \citep{vaswani2017attention}, basata sul meccanismo di self-attention, ha permesso di superare parte di queste limitazioni. Successivamente, modelli linguistici pre-addestrati come BERT \citep{devlin2019bert} e RoBERTa \citep{liu2019roberta} hanno consolidato il paradigma del \textit{transfer learning} nel NLP, consentendo di adattare rappresentazioni contestuali apprese su grandi corpora a specifici problemi mediante fine-tuning supervisionato.
+
+Un'ulteriore strategia è rappresentata dal Multi-Task Learning \citep{caruana1997multitask}, nel quale più problemi di apprendimento vengono affrontati congiuntamente attraverso la condivisione di parte dei parametri del modello. Tale approccio può favorire l'apprendimento di rappresentazioni comuni e migliorare la capacità di generalizzazione, soprattutto in presenza di task semanticamente correlati.
+
+Nel contesto del riconoscimento del linguaggio d'odio e degli stereotipi, l'apprendimento congiunto costituisce quindi una possibile alternativa alla classificazione indipendente, la cui efficacia deve tuttavia essere verificata sperimentalmente.
+
+\subsection{Large Language Models e strategie di prompting}
+
+L'evoluzione dei modelli linguistici verso architetture generative di grandi dimensioni ha introdotto un paradigma alternativo al fine-tuning supervisionato. I Large Language Models (LLM) possono affrontare diversi problemi di elaborazione del linguaggio naturale attraverso istruzioni formulate in linguaggio naturale, senza richiedere necessariamente un addestramento specifico per ciascun task.
+
+\citet{brown2020fewshot} hanno evidenziato le capacità di \textit{In-Context Learning} dei modelli linguistici, mostrando come questi possano adattare il proprio comportamento alle informazioni fornite nel contesto di input, senza aggiornare i propri parametri. In particolare, lo Zero-shot Prompting si basa esclusivamente sulle istruzioni relative al problema, mentre il Few-shot Prompting introduce un numero limitato di esempi dimostrativi.
+
+Un ulteriore sviluppo è rappresentato dal Chain-of-Thought Prompting \citep{wei2022cot}, che mira a favorire la risoluzione di problemi complessi attraverso la generazione di passaggi intermedi di ragionamento.
+
+Nel contesto del riconoscimento del linguaggio d'odio e degli stereotipi, queste strategie risultano particolarmente interessanti per la potenziale capacità degli LLM di interpretare fenomeni semantici e pragmatici complessi. Tuttavia, le prestazioni possono dipendere significativamente dalla formulazione delle istruzioni, dagli esempi forniti e dalle caratteristiche del modello utilizzato.
+
+Il confronto con gli approcci supervisionati permette quindi di valutare se le conoscenze acquisite durante il pre-addestramento degli LLM siano sufficienti a ottenere prestazioni competitive rispetto a modelli esplicitamente adattati al problema di classificazione.
+
+\subsection{Lavori correlati e posizionamento del progetto}
+
+Tra i lavori maggiormente rilevanti per il presente progetto figura quello di \citet{lavergne2020thenorth}, sviluppato nell'ambito della competizione HaSpeeDe-2. Gli autori hanno confrontato diversi modelli basati su BERT, sia monolingue sia multilingue, analizzando inoltre il contributo del Multi-Task Learning nel riconoscimento congiunto del linguaggio d'odio e degli stereotipi.
+
+I risultati hanno evidenziato la competitività di UmBERTo e i benefici dell'apprendimento congiunto nel riconoscimento dell'Hate Speech sui tweet. Tuttavia, tali miglioramenti non sono risultati altrettanto evidenti nel dominio giornalistico e nel riconoscimento degli stereotipi, sottolineando come l'efficacia del Multi-Task Learning dipenda dalle caratteristiche del problema e del dominio di valutazione.
+
+Con la diffusione dei modelli linguistici generativi, l'attenzione della ricerca si è progressivamente estesa al confronto tra fine-tuning e prompting. \citet{ghorbanpour2025prompting} hanno analizzato differenti strategie di prompting per il riconoscimento dell'Hate Speech in otto lingue diverse dall'inglese, confrontandole con modelli encoder sottoposti a fine-tuning supervisionato. Lo studio ha mostrato una generale superiorità degli approcci supervisionati sulla maggior parte dei dataset costituiti da contenuti reali, mentre gli LLM hanno evidenziato una migliore capacità di generalizzazione su test funzionali controllati. Gli autori hanno inoltre sottolineato l'importanza della progettazione dei prompt e la dipendenza delle prestazioni dalle caratteristiche linguistiche dei dati.
+
+Nel contesto specifico della lingua italiana, \citet{magnini2025leaderboard} hanno proposto Evalita-LLM, un benchmark dedicato alla valutazione comparativa dei Large Language Models. I risultati evidenziano il potenziale beneficio derivante dall'aumento del numero di parametri e dall'impiego di strategie Few-shot, pur mostrando come nessun modello risulti sistematicamente superiore in tutti i task considerati.
+
+Il presente progetto si colloca all'intersezione di questi filoni di ricerca, proponendo un confronto sperimentale tra classificatori tradizionali, Transformer sottoposti a fine-tuning supervisionato e LLM generativi sul medesimo benchmark italiano.
+
+In particolare, il lavoro si propone di valutare:
+\begin{itemize}
+    \item L'efficacia del Multi-Task Learning rispetto alla classificazione indipendente.
+    \item La competitività degli LLM rispetto ai modelli supervisionati.
+    \item L'influenza delle strategie di prompting, della dimensione e dell'orientamento linguistico degli LLM.
+    \item L'effetto del preprocessing e la capacità di generalizzazione inter-dominio.
+    \item Il rapporto tra prestazioni, affidabilità ed efficienza computazionale.
+\end{itemize}
+
+L'obiettivo non è introdurre una nuova architettura, bensì analizzare sistematicamente i vantaggi e le limitazioni delle diverse metodologie attraverso un protocollo sperimentale comune.

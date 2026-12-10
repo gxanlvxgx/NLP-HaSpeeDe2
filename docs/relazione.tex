@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{graphicx,float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../results/figures/}}
+\begin{document}
+\begin{titlepage}
+  \centering
+  \thispagestyle{empty}
+  \vspace*{1.1cm}
+  {\Large\bfseries Alma Mater Studiorum\par}
+  \vspace{0.25cm}
+  {\large Università di Bologna\par}
+  \vspace{1.15cm}
+  {\large Corso di Laurea Magistrale in Informatica\par}
+  \vspace{0.25cm}
+  {\large Natural Language Processing\par}
+  \vfill
+  \rule{\textwidth}{0.8pt}\par
+  \vspace{0.6cm}
+  {\Huge\bfseries Fine-tuning e prompting a confronto\par}
+  \vspace{0.6cm}
+  {\LARGE Riconoscimento del linguaggio d'odio\\[0.15cm]
+  e degli stereotipi in italiano\par}
+  \vspace{0.6cm}
+  \rule{\textwidth}{0.8pt}\par
+  \vfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \raggedright
+    \textbf{Docente}\\[0.2cm]
+    Prof. Fabio Tamburini
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \raggedleft
+    \textbf{Studenti}\\[0.2cm]
+    Gianluigi Romano\\
+    {\small Mat. 0001263478}\\[0.2cm]
+    Kevin Sica\\
+    {\small Mat. 0001264951}
+  \end{minipage}
+  \vfill
+  {\large Anno accademico 2026/2027\par}
+  \vspace*{0.7cm}
+\end{titlepage}
+\pagenumbering{arabic}
+\begin{abstract}
+\input{chapters/abstract}
+\end{abstract}
+\tableofcontents
+\clearpage
+\section{Introduzione}
+\input{chapters/01_introduzione}
+\section{Stato dell'arte}
+\input{chapters/02_stato_arte}
+\section{Metodologia}
+\input{chapters/03_metodologia}
+\section{Risultati}
+\input{chapters/04_risultati}
+\section{Conclusioni}
+\input{chapters/05_conclusioni}
+\bibliographystyle{plainnat}
+\bibliography{references_relazione}
+\end{document}
