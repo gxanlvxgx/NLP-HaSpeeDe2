@@ -1,112 +1,126 @@
+"""Offline regression tests for the frozen V3 inference protocol."""
 import json
-import os
 import sys
 import tempfile
 import unittest
-from contextlib import ExitStack
+from pathlib import Path
 from unittest.mock import patch
 
 import pandas as pd
+import requests
+from sklearn.metrics import f1_score
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
-from prompt_llm import InferenceResponseError, parse_ollama_response
-import prompt_llm
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import prompt_llm as llm
+
+
+def response(content, **overrides):
+    return {"done": True, "done_reason": "stop", "message": {"content": content}, **overrides}
 
 
 class ParseOllamaResponseTests(unittest.TestCase):
-    def test_parses_valid_standard_response(self):
-        parsed = parse_ollama_response({
-            "message": {"content": '{"hs": 1, "stereotype": 0}'}
-        })
+    def test_valid_standard_response(self):
+        for mode in ("zero_shot", "few_shot"):
+            self.assertEqual(llm.parse_ollama_response(response('{"hs":1,"stereotype":0}'), mode),
+                             {"hs": 1, "stereotype": 0, "reasoning": ""})
 
-        self.assertEqual(parsed, {"hs": 1, "stereotype": 0, "reasoning": ""})
+    def test_valid_cot(self):
+        self.assertEqual(llm.parse_ollama_response(response('{"reasoning":"Motivo","hs":0,"stereotype":1}'), "cot"),
+                         {"hs": 0, "stereotype": 1, "reasoning": "Motivo"})
 
-    def test_parses_valid_cot_response(self):
-        parsed = parse_ollama_response({
-            "message": {"content": '{"reasoning": "Motivo", "hs": 0, "stereotype": 1}'}
-        })
+    def test_rejects_bad_json_and_labels(self):
+        for content in ('{"hs":0}', '{"hs":2,"stereotype":0}', '{"hs":true,"stereotype":0}',
+                        '{"hs":"1","stereotype":0}', 'not json', '{"hs":0,"hs":1,"stereotype":0}',
+                        '{"hs":1,"stereotype":0,"reasoning":"extra"}'):
+            with self.subTest(content=content), self.assertRaises(llm.InferenceResponseError):
+                llm.parse_ollama_response(response(content), "zero_shot")
 
-        self.assertEqual(parsed, {"hs": 0, "stereotype": 1, "reasoning": "Motivo"})
+    def test_rejects_missing_or_blank_cot_rationale(self):
+        for content in ('{"hs":1,"stereotype":0}', '{"hs":1,"stereotype":0,"reasoning":"  "}'):
+            with self.subTest(content=content), self.assertRaises(llm.InferenceResponseError):
+                llm.parse_ollama_response(response(content), "cot")
 
-    def test_rejects_missing_label_instead_of_defaulting_to_zero(self):
-        with self.assertRaises(InferenceResponseError):
-            parse_ollama_response({"message": {"content": '{"hs": 0}'}})
+    def test_rejects_incomplete_generation(self):
+        for overrides in ({"done": False}, {"done_reason": "length"}):
+            with self.subTest(overrides=overrides), self.assertRaises(llm.InferenceResponseError):
+                llm.parse_ollama_response(response('{"hs":1,"stereotype":0}', **overrides), "zero_shot")
 
-    def test_rejects_non_binary_or_non_integer_labels(self):
-        for content in (
-            '{"hs": 2, "stereotype": 0}',
-            '{"hs": true, "stereotype": 0}',
-            '{"hs": "1", "stereotype": 0}',
-        ):
-            with self.subTest(content=content):
-                with self.assertRaises(InferenceResponseError):
-                    parse_ollama_response({"message": {"content": content}})
-
-    def test_rejects_malformed_response_content(self):
-        with self.assertRaises(InferenceResponseError):
-            parse_ollama_response({"message": {"content": "not json"}})
+    def test_infrastructure_error_is_distinct(self):
+        with self.assertRaises(llm.InfrastructureError):
+            llm.parse_ollama_response({"error": "server unavailable"}, "zero_shot")
 
 
-class LlmEvaluationFailureTests(unittest.TestCase):
-    def test_failed_inference_is_logged_and_excluded_from_metrics(self):
-        with tempfile.TemporaryDirectory() as output_dir:
-            source_path = os.path.abspath(
-                os.path.join(os.path.dirname(__file__), "..", "data", "processed", "val_split.tsv")
-            )
-            full_validation = pd.read_csv(source_path, sep="\t")
-            selected_ids = []
-            for column in ("hs", "stereotype"):
-                for label in (0, 1):
-                    sample_id = int(full_validation.loc[full_validation[column] == label, "id"].iloc[0])
-                    if sample_id not in selected_ids:
-                        selected_ids.append(sample_id)
-            failed_id = int(full_validation.loc[~full_validation["id"].isin(selected_ids), "id"].iloc[0])
-            selected_ids.append(failed_id)
-            validation = (
-                full_validation[full_validation["id"].isin(selected_ids)]
-                .set_index("id")
-                .loc[selected_ids]
-                .reset_index()
-            )
+class InferenceTests(unittest.TestCase):
+    fallback = {"hs": 0, "stereotype": 0}
 
-            processed_dir = os.path.join(output_dir, "processed")
-            os.makedirs(processed_dir)
-            validation.to_csv(os.path.join(processed_dir, "val_split.tsv"), sep="\t", index=False)
-            successful_predictions = [
-                {
-                    "hs": int(row["hs"]),
-                    "stereotype": int(row["stereotype"]),
-                    "reasoning": "",
-                }
-                for _, row in validation.iloc[:-1].iterrows()
-            ]
-            responses = successful_predictions + [InferenceResponseError("invalid response")]
-            predictions_dir = os.path.join(output_dir, "predictions")
-            metrics_dir = os.path.join(output_dir, "metrics")
-            with ExitStack() as stack:
-                stack.enter_context(patch.object(prompt_llm, "PROCESSED_DIR", processed_dir))
-                stack.enter_context(patch.object(prompt_llm, "PREDICTIONS_DIR", predictions_dir))
-                stack.enter_context(patch.object(prompt_llm, "RESULTS_DIR", metrics_dir))
-                stack.enter_context(patch.object(prompt_llm, "query_ollama", side_effect=responses))
-                stack.enter_context(patch.object(prompt_llm, "print_metrics_summary"))
-                stack.enter_context(patch.object(prompt_llm, "tqdm", side_effect=lambda rows, **kwargs: rows))
-                prompt_llm.run_llm_evaluation(limit=len(validation))
+    def infer(self):
+        return llm.infer_sample(None, [], "mock:latest", "zero_shot", 1, 3, self.fallback)
 
-            prediction_path = os.path.join(predictions_dir, "llm_zero_shot_llama3.1_8b.tsv")
-            metrics_path = os.path.join(metrics_dir, "llm_zero_shot_llama3.1_8b_val.json")
-            predictions = pd.read_csv(prediction_path, sep="\t")
-            with open(metrics_path, encoding="utf-8") as metrics_file:
-                metrics = json.load(metrics_file)
+    def test_retry_then_success(self):
+        pred = {"hs": 1, "stereotype": 0, "reasoning": ""}
+        with patch.object(llm, "query_ollama", side_effect=[llm.InferenceResponseError("bad JSON"), pred]):
+            result = self.infer()
+        self.assertTrue(result["valid"])
+        self.assertFalse(result["fallback_used"])
+        self.assertEqual(result["attempts"], 2)
+        self.assertEqual([a["outcome"] for a in result["attempt_telemetry"]], ["model_output_error", "valid"])
 
-        self.assertEqual(metrics["evaluation_status"], "partial")
-        self.assertEqual(metrics["evaluated_count"], len(validation) - 1)
-        self.assertEqual(metrics["failed_count"], 1)
-        self.assertEqual(metrics["failed_sample_ids"], [failed_id])
-        self.assertTrue(pd.isna(predictions.loc[predictions["id"] == failed_id, "pred_hs"]).all())
-        self.assertIn(
-            "invalid response",
-            predictions.loc[predictions["id"] == failed_id, "inference_error"].iloc[0],
-        )
+    def test_output_errors_use_fallback_after_three_attempts(self):
+        with patch.object(llm, "query_ollama", side_effect=llm.InferenceResponseError("bad JSON")) as query:
+            result = self.infer()
+        self.assertEqual(query.call_count, 3)
+        self.assertFalse(result["valid"])
+        self.assertTrue(result["fallback_used"])
+        self.assertEqual({k: result[k] for k in self.fallback}, self.fallback)
+        self.assertEqual(result["attempts"], 3)
+
+    def test_transport_failure_aborts_without_fallback(self):
+        with patch.object(llm, "query_ollama", side_effect=requests.ConnectionError("offline")), patch.object(llm.time, "sleep"):
+            with self.assertRaises(llm.InfrastructureError):
+                self.infer()
+
+    def test_mixed_failures_abort_without_fallback(self):
+        errors = [requests.ConnectionError("offline"), llm.InferenceResponseError("bad"), llm.InferenceResponseError("bad")]
+        with patch.object(llm, "query_ollama", side_effect=errors), patch.object(llm.time, "sleep"):
+            with self.assertRaises(llm.InfrastructureError):
+                self.infer()
+
+
+class EvaluationTests(unittest.TestCase):
+    def test_full_metrics_include_fallback_and_resume_uses_journal(self):
+        # Synthetic independent train and validation sets; no GPU, real data or Ollama needed.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            processed, predictions, metrics = (root / x for x in ("processed", "predictions", "metrics"))
+            processed.mkdir()
+            pd.DataFrame([("tr1", "train one", 0, 0), ("tr2", "train two", 0, 0),
+                          ("tr3", "train three", 1, 1)], columns=["id", "text", "hs", "stereotype"]).to_csv(processed / "train_split.tsv", sep="\t", index=False)
+            pd.DataFrame([("a", "eval one", 0, 0), ("b", "eval two", 1, 1)],
+                         columns=["id", "text", "hs", "stereotype"]).to_csv(processed / "val_split.tsv", sep="\t", index=False)
+            good = {"hs": 0, "stereotype": 0, "reasoning": ""}
+            bad = llm.InferenceResponseError("bad JSON")
+            with patch.multiple(llm, PROCESSED_DIR=processed, PREDICTIONS_DIR=predictions, RESULTS_DIR=metrics), \
+                    patch.object(llm, "get_model_metadata", return_value={"name": "mock:latest", "digest": "mock-digest"}), \
+                    patch.object(llm, "query_ollama", side_effect=[good, bad, bad, bad]) as query, \
+                    patch.object(llm, "print_metrics_summary"):
+                result = llm.run_llm_evaluation("zero_shot", "mock:latest")
+                self.assertEqual(query.call_count, 4)
+                resumed = llm.run_llm_evaluation("zero_shot", "mock:latest")
+                self.assertEqual(query.call_count, 4)
+            self.assertEqual(result, resumed)
+            self.assertEqual(result["evaluated_count"], 2)
+            self.assertEqual(result["valid_count"], 1)
+            self.assertEqual(result["failed_sample_ids"], ["b"])
+            self.assertEqual(result["evaluation_status"], "complete_with_fallback")
+            self.assertEqual(result["retry_count"], 2)
+            self.assertAlmostEqual(result["hs"]["macro_f1"], f1_score([0,1], [0,0], labels=[0,1], average="macro"))
+            self.assertAlmostEqual(result["valid_only_metrics"]["hs"]["macro_f1"], 0.5)
+            stem = "llm_zero_shot_mock_latest_val_v3"
+            frame = pd.read_csv(predictions / f"{stem}.tsv", sep="\t")
+            self.assertEqual(frame["pred_hs"].tolist(), [0,0])
+            self.assertEqual(frame["fallback_used"].tolist(), [False, True])
+            self.assertEqual(len((predictions / f"{stem}.jsonl").read_text().splitlines()), 2)
+            self.assertEqual(json.loads((metrics / f"{stem}.json").read_text()), result)
 
 
 if __name__ == "__main__":

@@ -1,166 +1,98 @@
-"""Confrontare i migliori modelli locali con i risultati ufficiali HaSpeeDe-2."""
+"""Compare each local model family's observed test maximum with EVALITA 2020.
 
+Historical reference only, not a current SOTA claim or validation selection.
+Transformer scores are means across three seeds; SVM and LLM are single runs.
+"""
 import csv
 import json
 from pathlib import Path
+from statistics import mean, stdev
 
+from aggregate_results import LLM_MODELS, LLM_MODES, TRANSFORMER_NAMES
 
 ROOT = Path(__file__).resolve().parents[1]
-HELDOUT_PATH = ROOT / "results" / "metrics" / "supervised_heldout_multiseed_summary.json"
-TABLES_DIR = ROOT / "results" / "tables"
-
-TASKS = {
-    "hs": "Hate Speech",
-    "stereotype": "Stereotype",
-}
-
-CONFIG_NAMES = {
-    "umberto-commoncrawl-cased-v1_st": "UmBERTo (ST)",
-    "bert-base-italian-xxl-cased_st": "BERT cased (ST)",
-    "bert-base-italian-xxl-uncased_st": "BERT uncased (ST)",
-    "umberto-commoncrawl-cased-v1_mtl": "UmBERTo (MTL)",
-    "bert-base-italian-xxl-cased_mtl": "BERT cased (MTL)",
-    "bert-base-italian-xxl-uncased_mtl": "BERT uncased (MTL)",
-    "umberto-commoncrawl-cased-v1_mtl_preprocessed": "UmBERTo (MTL prep)",
-}
-
+METRICS_DIR = ROOT / 'results' / 'metrics'
+TABLES_DIR = ROOT / 'results' / 'tables'
+TASKS = {'hs': 'Hate Speech', 'stereotype': 'Stereotype'}
+SPLIT_NAMES = {'test_tw': 'Test Twitter', 'test_news': 'Test News'}
+# Historical reference: Sanguinetti et al. (2020), documented in docs/sota_evalita2020.md.
 OFFICIAL = {
-    ("hs", "test_tw"): {"score": 0.8088, "team": "TheNorth_2"},
-    ("hs", "test_news"): {"score": 0.7744, "team": "CHILab_1"},
-    ("stereotype", "test_tw"): {"score": 0.7719, "team": "TheNorth_1"},
-    ("stereotype", "test_news"): {"score": 0.7203, "team": "CHILab_1"},
+    ('hs', 'test_tw'): (0.8088, 'TheNorth_2'),
+    ('hs', 'test_news'): (0.7744, 'CHILab_1'),
+    ('stereotype', 'test_tw'): (0.7719, 'TheNorth_1'),
+    ('stereotype', 'test_news'): (0.7203, 'CHILab_1'),
 }
-
-SPLIT_NAMES = {
-    "test_tw": "Test Twitter",
-    "test_news": "Test News",
-}
+SEEDS = (42, 123, 999)
 
 
-def mean(values):
-    return sum(values) / len(values)
+def load_json(path):
+    return json.loads(path.read_text(encoding='utf-8'))
 
 
-def sample_std(values):
-    if len(values) < 2:
-        return 0.0
-    avg = mean(values)
-    return (sum((value - avg) ** 2 for value in values) / (len(values) - 1)) ** 0.5
+def build_rows(metrics_dir):
+    heldout = load_json(metrics_dir / 'supervised_heldout_multiseed_summary.json')
+    rows = []
+    for task, task_name in TASKS.items():
+        for split, split_name in SPLIT_NAMES.items():
+            info = heldout['splits'][split]
+            transformer = []
+            for key, name in TRANSFORMER_NAMES.items():
+                scores = [float(info['configurations'][key]['runs'][f'seed_{seed}'][task]['macro_f1']) for seed in SEEDS]
+                transformer.append((name, mean(scores), stdev(scores), scores))
+            llm = []
+            for model, slug in LLM_MODELS:
+                for mode, label in LLM_MODES:
+                    report = load_json(metrics_dir / f'llm_{mode}_{slug}_{split}_v3.json')
+                    llm.append((f'{model} ({label})', float(report[task]['macro_f1']), None, []))
+            candidates = {
+                'SVM': ('TF-IDF + LinearSVC', float(info['svm'][task]['macro_f1']), None, []),
+                'Transformer': max(transformer, key=lambda x: x[1]),
+                'LLM': max(llm, key=lambda x: x[1]),
+            }
+            official_score, official_team = OFFICIAL[(task, split)]
+            for family, (name, score, std, seeds) in candidates.items():
+                rows.append(dict(task=task_name, split=split_name, family=family,
+                                 our_model=name, our_mean=score, our_std=std,
+                                 **{f'seed_{s}': seeds[i] if seeds else None for i, s in enumerate(SEEDS)},
+                                 official_team=official_team, official_macro_f1=official_score,
+                                 delta=score-official_score, selection='observed_test_maximum'))
+    return rows
+
+
+def score_text(row, latex=False):
+    score = f"{row['our_mean']:.4f}"
+    if row['our_std'] is not None:
+        score += (r' $\pm$ ' if latex else ' ± ') + f"{row['our_std']:.4f}"
+    return score
 
 
 def main():
-    with HELDOUT_PATH.open("r", encoding="utf-8") as source:
-        heldout = json.load(source)
-
-    rows = []
-    for task_key, task_name in TASKS.items():
-        for split_key, split_name in SPLIT_NAMES.items():
-            configs = heldout["splits"][split_key]["configurations"]
-            candidates = []
-            for config_key, config in configs.items():
-                if task_key not in ("hs", "stereotype"):
-                    continue
-                scores = [
-                    config["runs"][f"seed_{seed}"][task_key]["macro_f1"]
-                    for seed in (42, 123, 999)
-                ]
-                candidates.append({
-                    "config_key": config_key,
-                    "scores": scores,
-                    "mean": mean(scores),
-                    "std": sample_std(scores),
-                })
-
-            best = max(candidates, key=lambda candidate: candidate["mean"])
-            official = OFFICIAL[(task_key, split_key)]
-            rows.append({
-                "task": task_name,
-                "split": split_name,
-                "our_model": CONFIG_NAMES[best["config_key"]],
-                "our_mean": best["mean"],
-                "our_std": best["std"],
-                "seed_42": best["scores"][0],
-                "seed_123": best["scores"][1],
-                "seed_999": best["scores"][2],
-                "official_team": official["team"],
-                "official_macro_f1": official["score"],
-                "delta": best["mean"] - official["score"],
-            })
-
+    rows = build_rows(METRICS_DIR)
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
-
-    csv_path = TABLES_DIR / "sota_comparison.csv"
-    fieldnames = [
-        "task", "split", "our_model", "our_mean", "our_std",
-        "seed_42", "seed_123", "seed_999", "official_team",
-        "official_macro_f1", "delta",
-    ]
-    with csv_path.open("w", encoding="utf-8", newline="") as target:
-        writer = csv.DictWriter(target, fieldnames=fieldnames)
+    csv_path = TABLES_DIR / 'sota_comparison.csv'
+    with csv_path.open('w', encoding='utf-8', newline='') as target:
+        writer = csv.DictWriter(target, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         for row in rows:
-            writer.writerow({key: (f"{value:.4f}" if isinstance(value, float) else value)
-                             for key, value in row.items()})
-
-    md_path = TABLES_DIR / "sota_comparison.md"
-    md_lines = [
-        "# Confronto con lo stato dell'arte ufficiale HaSpeeDe-2",
-        "",
-        "| Task | Split | Miglior configurazione locale | Media ± Std (3 seed) | SOTA ufficiale | Modello SOTA | Delta locale - SOTA |",
-        "| :--- | :--- | :--- | :---: | :---: | :--- | :---: |",
-    ]
+            writer.writerow({k: f'{v:.4f}' if isinstance(v, float) else v for k,v in row.items()})
+    md = ['# Confronto storico con EVALITA 2020', '',
+          '| Task | Split | Famiglia | Configurazione | Macro-F1 | Riferimento 2020 | Team | Delta |',
+          '|---|---|---|---|---:|---:|---|---:|']
+    tex = [r'\begin{table*}[t]', r'\centering', r'\small', r'\resizebox{\textwidth}{!}{%',
+           r'\begin{tabular}{llllrllr}', r'\toprule',
+           r'Task & Split & Famiglia & Configurazione & Macro-F1 & Rif. 2020 & Team & $\Delta$ \\', r'\midrule']
     for row in rows:
-        delta = f"{row['delta']:+.4f}"
-        md_lines.append(
-            f"| {row['task']} | {row['split']} | {row['our_model']} "
-            f"| {row['our_mean']:.4f} ± {row['our_std']:.4f} "
-            f"| {row['official_macro_f1']:.4f} | {row['official_team']} | {delta} |"
-        )
-    md_lines.extend([
-        "",
-        "Nota: i valori locali sono medie Macro-F1 su seed 42, 123 e 999 sul test ufficiale "
-        "Twitter/News. Il confronto è descrittivo: i punteggi ufficiali provengono da submission "
-        "diverse e non sono stati sottoposti nello stesso esperimento a test statistico.",
-        "",
-    ])
-    md_path.write_text("\n".join(md_lines), encoding="utf-8")
-
-    tex_path = TABLES_DIR / "sota_comparison.tex"
-    tex_lines = [
-        "% Confronto con lo stato dell'arte ufficiale HaSpeeDe-2",
-        r"\begin{table*}[t]",
-        r"\centering",
-        r"\small",
-        r"\resizebox{\textwidth}{!}{%",
-        r"\begin{tabular}{lllcclc}",
-        r"\toprule",
-        r"\textbf{Task} & \textbf{Split} & \textbf{Config. locale} & "
-        r"\textbf{Media loc. $\pm$ Std} & "
-        r"\textbf{Macro-F1 SOTA} & \textbf{Modello SOTA} & "
-        r"\textbf{$\Delta$ loc.-SOTA} \\",
-        r"\midrule",
-    ]
-    for row in rows:
-        our_model = row["our_model"].replace("&", r"\&")
-        official_team = row["official_team"].replace("_", r"\_")
-        tex_lines.append(
-            f"{row['task']} & {row['split']} & {our_model} "
-            f"& {row['our_mean']:.4f} $\\pm$ {row['our_std']:.4f} "
-            f"& {row['official_macro_f1']:.4f} & {official_team} "
-            f"& {row['delta']:+.4f} \\\\"
-        )
-    tex_lines.extend([
-        r"\bottomrule",
-        r"\end{tabular}}",
-        r"\caption{Confronto per Hate Speech e Stereotype tra i migliori risultati locali e i massimi ufficiali EVALITA 2020 (Macro-F1).}",
-        r"\label{tab:sota_comparison}",
-        r"\end{table*}",
-        "",
-    ])
-    tex_path.write_text("\n".join(tex_lines), encoding="utf-8")
-
-    print(f"[+] Creati:\n - {csv_path}\n - {md_path}\n - {tex_path}")
+        md.append(f"| {row['task']} | {row['split']} | {row['family']} | {row['our_model']} | {score_text(row)} | {row['official_macro_f1']:.4f} | {row['official_team']} | {row['delta']:+.4f} |")
+        team = row['official_team'].replace('_', r'\_')
+        tex.append(f"{row['task']} & {row['split']} & {row['family']} & {row['our_model']} & {score_text(row, True)} & {row['official_macro_f1']:.4f} & {team} & {row['delta']:+.4f}" + r' \\')
+    md += ['', 'Massimi osservati sul test per famiglia: confronto descrittivo a posteriori, non selezione sulla validation. Transformer: media e deviazione standard campionaria sui tre seed; SVM e LLM: una run, deviazione standard non disponibile. Riferimento storico, non stato dell’arte corrente. Nessun test statistico contro le submission ufficiali; i protocolli di training differiscono.', '']
+    tex += [r'\bottomrule', r'\end{tabular}}',
+            r'\caption{Massimi locali osservati sul test per famiglia e riferimenti storici EVALITA 2020. Media $\pm$ deviazione standard su tre seed per i Transformer, singola run per SVM e LLM. Confronto descrittivo a posteriori, non selezione sulla validation.}',
+            r'\label{tab:sota_comparison}', r'\end{table*}', '']
+    (TABLES_DIR / 'sota_comparison.md').write_text('\n'.join(md), encoding='utf-8')
+    (TABLES_DIR / 'sota_comparison.tex').write_text('\n'.join(tex), encoding='utf-8')
+    print(f'[+] {len(rows)} confronti storici per famiglia: {csv_path}')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
