@@ -1,0 +1,479 @@
+% Capitolo 3: da includere con \input{chapters/03_metodologia}
+% La sezione principale Metodologia è definita in relazione.tex.
+
+\subsection{Il benchmark HaSpeeDe-2 e la definizione dei task}
+\label{sec:benchmark}
+
+Il progetto si basa su HaSpeeDe-2 (\textit{Hate Speech Detection Task, Second Edition}), proposto nell'ambito della campagna EVALITA 2020 per la valutazione di sistemi di elaborazione automatica della lingua italiana \citep{sanguinetti2020haspeede2overview}. Il benchmark comprende testi relativi a tre gruppi bersaglio: immigrati, musulmani e comunità rom. Il presente lavoro si concentra sui due task di classificazione binaria proposti dalla competizione \citep{bosco2020haspeede2guidelines}:
+
+\begin{itemize}
+    \item \textbf{Task A -- Hate Speech Detection (HS):} identificare la presenza (1) o l'assenza (0) di contenuto d'odio rivolto a uno dei gruppi bersaglio.
+    \item \textbf{Task B -- Stereotype Detection (ST):} identificare la presenza (1) o l'assenza (0) di uno stereotipo, inteso come una rappresentazione semplificata o un'associazione generalizzata riferita a uno dei gruppi considerati.
+\end{itemize}
+
+Le due etichette sono distinte e possono coesistere nello stesso testo: uno stereotipo non implica necessariamente la presenza di linguaggio d'odio e quest'ultimo può essere espresso anche senza ricorrere a stereotipi. Questa distinzione motiva il confronto tra classificazione indipendente dei due task e apprendimento congiunto.
+
+Il corpus originale utilizzato comprende 6.839 tweet di sviluppo e due insiemi di test ufficiali: 1.263 tweet (\textit{in-domain}) e 500 titoli di giornale (\textit{out-of-domain}). Poiché l'addestramento supervisionato avviene su tweet, la valutazione sui titoli giornalistici permette di analizzare la capacità di generalizzazione a un diverso dominio testuale, caratterizzato da differenti registri e modalità espressive. I dati di sviluppo sono stati sottoposti a una procedura di pulizia e suddivisi in training e validation set, come descritto nella sezione successiva.
+
+\subsection{Preparazione e integrità del dataset}
+\label{sec:dataset-prep}
+
+Il dataset HaSpeeDe-2 è stato acquisito attraverso la piattaforma Hugging Face, utilizzando la raccolta \texttt{evalitahf/hatespeech\_detection}. Prima di procedere con gli esperimenti, è stata condotta un'analisi di integrità dei dati, finalizzata a individuare eventuali duplicati, annotazioni conflittuali e sovrapposizioni tra gli insiemi di sviluppo e di test.
+
+Particolare attenzione è stata dedicata alla prevenzione del \textit{data leakage}, fenomeno che si verifica quando informazioni appartenenti agli insiemi di valutazione vengono utilizzate durante l'addestramento, rischiando di produrre una stima eccessivamente ottimistica delle prestazioni del modello.
+
+Per identificare eventuali duplicati è stata utilizzata una rappresentazione normalizzata dei testi, mediante l'uniformazione dei caratteri maiuscoli e minuscoli e degli spazi bianchi. Tale normalizzazione è stata impiegata esclusivamente ai fini del confronto, senza modificare i testi originali forniti ai modelli.
+
+La procedura di pulizia ha comportato l'eliminazione di:
+\begin{itemize}
+    \item 1 campione sovrapposto a un test set ufficiale;
+    \item 30 campioni appartenenti a 15 gruppi di testi duplicati con annotazioni conflittuali;
+    \item 25 duplicati con annotazioni consistenti, conservando una sola occorrenza per ciascun testo.
+\end{itemize}
+
+Complessivamente, sono stati rimossi 56 campioni dai 6.839 originali, ottenendo un insieme di sviluppo definitivo composto da 6.783 osservazioni.
+
+Il dataset risultante è stato successivamente suddiviso in training set (80\%) e validation set (20\%), utilizzando un seed fisso pari a 42. La suddivisione è stata effettuata mediante stratificazione congiunta delle etichette HS e ST, considerando le quattro possibili combinazioni $(0,0)$, $(0,1)$, $(1,0)$ e $(1,1)$, in modo da preservarne approssimativamente la distribuzione nei due insiemi.
+
+La composizione finale del dataset è riportata nella Tabella~\ref{tab:dataset-composition}.
+
+\begin{table}[H]
+\centering
+\caption{Composizione finale degli insiemi di dati e percentuali di etichette positive.}
+\label{tab:dataset-composition}
+\begin{tabular}{lrrr}
+\toprule
+Insieme & Campioni & HS positivi & ST positivi \\
+\midrule
+Training & 5.426 & 40,51\% & 44,49\% \\
+Validation & 1.357 & 40,46\% & 44,51\% \\
+Test Tweets & 1.263 & 49,25\% & 45,05\% \\
+Test News & 500 & 36,20\% & 35,00\% \\
+\midrule
+\textbf{Totale} & \textbf{8.546} & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+I due test set ufficiali sono stati mantenuti invariati, preservando anche gli eventuali duplicati interni, al fine di mantenere la comparabilità con i risultati della competizione originale.
+
+Infine, sono stati eseguiti controlli automatici che hanno confermato l'assenza di sovrapposizioni tra gli insiemi in termini di identificativi e testi normalizzati, nonché l'assenza di duplicati interni al training e al validation set. La suddivisione ottenuta è stata mantenuta fissa durante l'intera campagna sperimentale, garantendo condizioni di valutazione omogenee per tutti gli approcci considerati.
+
+\subsection{Baseline: TF-IDF e Support Vector Machine}
+\label{sec:svm}
+
+Come riferimento per la valutazione degli approcci basati su modelli linguistici pre-addestrati, è stata implementata una baseline supervisionata che combina una rappresentazione statistica del testo mediante TF-IDF (\textit{Term Frequency -- Inverse Document Frequency}) con un classificatore Support Vector Machine (SVM) a kernel lineare.
+
+La rappresentazione TF-IDF assegna un peso alle caratteristiche testuali in funzione della loro frequenza all'interno del documento e della loro rarità nel corpus. Per ottenere una rappresentazione che tenga conto sia delle informazioni lessicali sia delle caratteristiche morfologiche e ortografiche, sono stati combinati due vettorizzatori:
+\begin{itemize}
+    \item \textbf{Word n-grams (1--2):} singole parole e coppie di parole consecutive, utili per catturare informazioni lessicali ed espressioni ricorrenti.
+    \item \textbf{Character n-grams (2--5):} sequenze di caratteri di lunghezza compresa tra due e cinque, utili per gestire variazioni morfologiche, errori ortografici e forme espressive tipiche dei social media.
+\end{itemize}
+
+Per ridurre la dimensionalità della rappresentazione, sono stati esclusi gli n-grammi presenti in meno di tre documenti per il vettorizzatore a parole e in meno di cinque documenti per quello a caratteri. È stata inoltre applicata una trasformazione logaritmica della frequenza dei termini (\textit{sublinear term frequency}).
+
+Le due rappresentazioni sono state concatenate mediante \texttt{FeatureUnion} e utilizzate come input del classificatore \texttt{LinearSVC} della libreria scikit-learn. Sono stati addestrati due classificatori indipendenti, rispettivamente per Hate Speech Detection e Stereotype Detection, applicando una pesatura delle classi inversamente proporzionale alla loro frequenza per contrastare lo sbilanciamento delle etichette.
+
+Il parametro di regolarizzazione $C$ è stato selezionato mediante cross-validation stratificata a cinque fold, condotta esclusivamente sul training set. Sono stati considerati sei valori candidati: 0,05; 0,1; 0,5; 1; 2 e 5. L'intera procedura di estrazione delle caratteristiche e classificazione è stata racchiusa in una pipeline, garantendo che il vocabolario e i pesi TF-IDF venissero appresi esclusivamente sui dati di addestramento di ciascun fold.
+
+\begin{table}[H]
+\centering
+\caption{Configurazione della baseline TF-IDF e SVM.}
+\label{tab:svm-config}
+\begin{tabular}{ll}
+\toprule
+Parametro & Configurazione \\
+\midrule
+Word n-grams & 1--2 \\
+Character n-grams & 2--5 \\
+Frequenza documentale minima (word) & 3 \\
+Frequenza documentale minima (char) & 5 \\
+Class weighting & Balanced \\
+Cross-validation & 5 fold stratificati \\
+$C$ ottimale (HS) & 0,1 \\
+$C$ ottimale (ST) & 0,1 \\
+Random seed & 42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Per entrambi i task, il valore ottimale di $C$ è risultato pari a 0,1, selezionato sulla base della Macro-F1 media ottenuta durante la cross-validation. Le configurazioni selezionate sono state successivamente addestrate sull'intero training set e valutate sul validation set e sui due test set ufficiali, senza ulteriori aggiornamenti dei parametri.
+
+L'introduzione di questa baseline permette di valutare il beneficio effettivo derivante dall'utilizzo di architetture più complesse rispetto a un approccio tradizionale che non richiede rappresentazioni contestuali pre-addestrate.
+
+\subsection{Transformer supervisionati: Single-Task e Multi-Task Learning}
+\label{sec:transformers}
+
+Il secondo approccio sperimentale si basa sul fine-tuning supervisionato di modelli Transformer pre-addestrati per la lingua italiana. L'obiettivo è sfruttare rappresentazioni contestuali del testo, adattando le conoscenze acquisite durante il pre-addestramento ai due specifici problemi di classificazione.
+
+Sono stati selezionati tre modelli:
+\begin{itemize}
+    \item \textbf{UmBERTo:} modello basato sull'architettura RoBERTa \citep{liu2019roberta}, pre-addestrato su un corpus in lingua italiana.
+    \item \textbf{BERT Italian XXL Cased:} variante italiana di BERT \citep{devlin2019bert} che mantiene la distinzione tra caratteri maiuscoli e minuscoli.
+    \item \textbf{BERT Italian XXL Uncased:} variante italiana di BERT che non mantiene tale distinzione durante la tokenizzazione.
+\end{itemize}
+
+La scelta di questi modelli permette di confrontare differenti architetture e strategie di pre-addestramento, oltre a valutare eventuali differenze tra le varianti cased e uncased di BERT.
+
+Per ciascun modello sono state implementate due configurazioni di apprendimento supervisionato: Single-Task Learning e Multi-Task Learning. In entrambi i casi è stato effettuato un \textit{full fine-tuning}, aggiornando sia i parametri dell'encoder pre-addestrato sia quelli delle componenti di classificazione, senza congelare gli strati del modello.
+
+\subsubsection*{Single-Task Learning (STL)}
+
+Nella configurazione Single-Task, i due problemi di classificazione sono stati affrontati separatamente. Per ciascun modello sono state quindi addestrate due istanze indipendenti, una dedicata al riconoscimento dell'Hate Speech e l'altra al riconoscimento degli stereotipi.
+
+L'implementazione utilizza la classe \texttt{AutoModelForSequenceClassification} della libreria Hugging Face Transformers, configurata per produrre due logits corrispondenti alle classi binarie del task considerato. L'addestramento avviene minimizzando la Cross-Entropy Loss rispetto alle rispettive etichette gold.
+
+Questa configurazione permette a ciascun modello di specializzarsi sul proprio task, senza condividere informazioni apprese durante l'ottimizzazione dell'altro.
+
+\subsubsection*{Multi-Task Learning (MTL)}
+
+Nella configurazione Multi-Task è stata implementata un'architettura personalizzata mediante PyTorch, seguendo il principio dell'\textit{hard parameter sharing} \citep{caruana1997multitask}.
+
+L'architettura è costituita da un unico encoder Transformer condiviso e da due teste di classificazione indipendenti, ciascuna associata a uno dei due task. La rappresentazione contestuale del primo token della sequenza, estratta dall'ultimo strato dell'encoder, viene sottoposta a dropout con probabilità pari a 0,1 e successivamente fornita alle due teste lineari, ciascuna delle quali produce due logits.
+
+Durante l'addestramento, per ogni testo vengono considerate entrambe le etichette. La funzione obiettivo complessiva è definita come media delle due Cross-Entropy Loss, assegnando lo stesso peso ai due task:
+\begin{equation}
+\mathcal{L}_{\mathrm{MTL}}=0{,}5\,\mathcal{L}_{\mathrm{HS}}+0{,}5\,\mathcal{L}_{\mathrm{ST}}.
+\label{eq:mtl-loss}
+\end{equation}
+
+La minimizzazione della funzione obiettivo congiunta permette di aggiornare simultaneamente l'encoder condiviso e le due teste di classificazione. L'encoder riceve quindi informazioni provenienti da entrambi i problemi, mentre ciascuna testa mantiene una componente di specializzazione indipendente.
+
+L'ipotesi alla base di questa configurazione è che la correlazione semantica tra linguaggio d'odio e stereotipi possa favorire l'apprendimento di rappresentazioni condivise più informative. Tale beneficio non è tuttavia garantito: la condivisione dei parametri potrebbe anche introdurre interferenze negative tra i task (\textit{negative transfer}).
+
+\begin{figure}[H]
+\centering
+\setlength{\fboxsep}{5pt}
+\small
+\begin{tabular}{c@{\hspace{1.4em}}c}
+\textbf{Single-Task Learning} & \textbf{Multi-Task Learning} \\[3pt]
+Testo & Testo \\
+$\downarrow\quad\downarrow$ & $\downarrow$ \\
+\fbox{Tokenizer}\quad\fbox{Tokenizer} & \fbox{Tokenizer} \\
+$\downarrow\qquad\downarrow$ & $\downarrow$ \\
+\fbox{Encoder 1}\quad\fbox{Encoder 2} & \fbox{Encoder condiviso} \\
+$\downarrow\qquad\downarrow$ & $\swarrow\qquad\searrow$ \\
+\fbox{Head HS}\quad\fbox{Head ST} & \fbox{Head HS}\quad\fbox{Head ST} \\
+$\downarrow\qquad\downarrow$ & $\downarrow\qquad\downarrow$ \\
+HS: 0/1\qquad ST: 0/1 & HS: 0/1\qquad ST: 0/1
+\end{tabular}
+\caption{Confronto tra classificazione indipendente e architettura ad encoder condiviso. Entrambe prevedono il full fine-tuning.}
+\label{fig:stl-mtl}
+\end{figure}
+
+\subsubsection*{Configurazioni sperimentali}
+
+Per garantire una maggiore robustezza dei risultati rispetto alla casualità dell'addestramento, ogni configurazione è stata eseguita utilizzando tre seed differenti (42, 123 e 999), mantenendo invariata la suddivisione del dataset.
+
+\begin{table}[H]
+\centering
+\caption{Numero di addestramenti dei Transformer per configurazione.}
+\label{tab:transformer-runs}
+\begin{tabular}{lrrr}
+\toprule
+Configurazione & Modelli & Seed & Addestramenti \\
+\midrule
+Single-Task HS & 3 & 3 & 9 \\
+Single-Task ST & 3 & 3 & 9 \\
+Multi-Task & 3 & 3 & 9 \\
+Multi-Task con preprocessing & 1 & 3 & 3 \\
+\midrule
+\textbf{Totale} & & & \textbf{30} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Il confronto tra Single-Task e Multi-Task Learning consente di valutare empiricamente l'effetto dell'apprendimento congiunto sulle prestazioni dei singoli task, sulla stabilità degli addestramenti e sulla capacità di generalizzazione inter-dominio. L'ulteriore configurazione Multi-Task con preprocessing è descritta nella sezione successiva.
+
+\subsection{Studio di ablazione sul preprocessing}
+\label{sec:ablation}
+
+I testi provenienti dai social media sono spesso caratterizzati da una struttura linguistica informale, dalla presenza di URL, menzioni, hashtag, ripetizioni di caratteri e utilizzi non convenzionali della punteggiatura. Tali elementi possono introdurre variabilità nella rappresentazione del testo, ma possono anche veicolare informazioni semantiche e pragmatiche rilevanti per i problemi di classificazione considerati.
+
+Per valutare l'effetto della normalizzazione testuale sulle prestazioni dei modelli, è stato condotto uno studio di ablazione (\textit{ablation study}) utilizzando UmBERTo nella configurazione Multi-Task.
+
+È stata implementata una procedura deterministica di preprocessing, basata sulle seguenti trasformazioni:
+\begin{itemize}
+    \item Sostituzione degli URL e del segnaposto \texttt{URL} con il token \texttt{[URL]}.
+    \item Sostituzione delle menzioni degli utenti con il token \texttt{[USER]}.
+    \item Rimozione del simbolo \texttt{\#} dagli hashtag, preservandone il contenuto lessicale.
+    \item Riduzione delle ripetizioni consecutive di uno stesso carattere alfabetico a un massimo di due occorrenze.
+    \item Riduzione delle ripetizioni consecutive di punti, punti interrogativi e punti esclamativi a un massimo di due occorrenze.
+    \item Normalizzazione degli spazi bianchi.
+\end{itemize}
+
+Sono stati preservati caratteri maiuscoli e minuscoli, accenti, numeri ed emoji, evitando trasformazioni eccessivamente invasive che potessero compromettere il contenuto informativo dei testi.
+
+Un esempio illustrativo della procedura è riportato nella Tabella~\ref{tab:preprocess-examples}.
+\begin{table}[H]
+\centering
+\caption{Esempi illustrativi delle trasformazioni di preprocessing.}
+\label{tab:preprocess-examples}
+\begin{tabular}{ll}
+\toprule
+Testo originale & Testo normalizzato \\
+\midrule
+\texttt{@utente} & \texttt{[USER]} \\
+\texttt{https://esempio.it} & \texttt{[URL]} \\
+\texttt{\#immigrazione} & \texttt{immigrazione} \\
+\texttt{Bastaaaa!!!} & \texttt{Bastaa!!} \\
+\texttt{Ma davvero????} & \texttt{Ma davvero??} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Il confronto sperimentale è stato effettuato tra due configurazioni della medesima architettura:
+\begin{itemize}
+    \item \textbf{UmBERTo MTL Raw:} utilizzo dei testi senza normalizzazione linguistica aggiuntiva.
+    \item \textbf{UmBERTo MTL Preprocessed:} applicazione della procedura di normalizzazione prima della tokenizzazione.
+\end{itemize}
+
+Entrambe le configurazioni sono state addestrate utilizzando gli stessi iperparametri, la medesima suddivisione del dataset e i tre seed precedentemente definiti. Nella variante Preprocessed, la trasformazione è stata applicata in maniera uniforme ai dati di training, validation e test, inclusi i titoli di giornale.
+
+Il mantenimento delle altre condizioni sperimentali consente di isolare l'effetto del preprocessing, valutando se la riduzione della variabilità formale dei testi favorisca la classificazione oppure comporti una perdita di informazioni linguistiche rilevanti.
+
+Particolare interesse è rivolto alla generalizzazione inter-dominio, verificando se una procedura di normalizzazione progettata per il linguaggio dei social media produca benefici anche su testi appartenenti al dominio giornalistico.
+
+\subsection{Large Language Models e strategie di prompting}
+\label{sec:llm}
+
+Il terzo approccio sperimentale prevede l'utilizzo di Large Language Models (LLM) generativi per affrontare i due problemi di classificazione mediante tecniche di prompting. A differenza dell'approccio supervisionato precedentemente descritto, i parametri dei modelli non vengono aggiornati: la classificazione avviene esclusivamente sulla base delle conoscenze già acquisite dal modello durante l'addestramento precedente e delle informazioni fornite nel contesto di input.
+
+\subsubsection*{Selezione dei modelli}
+
+Sono stati selezionati quattro LLM, considerando due principali dimensioni di confronto: il numero di parametri e l'orientamento linguistico del modello.
+
+\begin{table}[H]
+\centering
+\caption{Large Language Models considerati nel confronto sperimentale.}
+\label{tab:llm-models}
+\begin{tabular}{lll}
+\toprule
+Modello & Parametri nominali & Orientamento linguistico \\
+\midrule
+Qwen 2.5 7B & 7 miliardi & Multilingue \\
+Qwen 2.5 14B & 14 miliardi & Multilingue \\
+Minerva 7B & 7 miliardi & Italiano \\
+Velvet 14B & 14 miliardi & Orientato all'italiano \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+L'impiego di due modelli appartenenti alla famiglia Qwen permette di analizzare l'effetto dell'aumento del numero di parametri (\textit{model scaling}), mantenendo la stessa famiglia architetturale. L'introduzione di Minerva e Velvet consente invece di esplorare le prestazioni di modelli maggiormente orientati alla lingua italiana rispetto a modelli multilingue di dimensioni comparabili.
+
+Quest'ultimo confronto non permette tuttavia di isolare completamente l'effetto della specializzazione linguistica, poiché i modelli differiscono anche per architettura, dati e procedure di addestramento.
+
+Tutti i modelli sono stati eseguiti localmente mediante Ollama, utilizzando la quantizzazione Q4\_K\_M in formato GGUF. Tale tecnica consente di ridurre l'occupazione di memoria dei pesi del modello, rendendo possibile l'esecuzione di LLM di grandi dimensioni anche in presenza di risorse hardware limitate.
+
+\subsubsection*{Strategie di prompting}
+
+Per garantire condizioni di confronto omogenee, è stato definito un \textit{system prompt} comune, redatto in lingua inglese, contenente le definizioni dei due task, l'indicazione dei gruppi bersaglio del benchmark e le istruzioni relative al formato della risposta.
+
+Particolare attenzione è stata dedicata alla distinzione tra espressione diretta di odio, citazione, descrizione di contenuti offensivi e sostegno di rappresentazioni stereotipate.
+
+Per ciascun testo, al modello viene richiesto di produrre entrambe le etichette mediante un'unica inferenza, valutando separatamente la presenza di Hate Speech e di stereotipi.
+
+Sono state confrontate tre strategie:
+\begin{itemize}
+    \item \textbf{Zero-shot:} al modello vengono fornite esclusivamente le istruzioni di classificazione e il testo da analizzare, senza esempi dimostrativi.
+    \item \textbf{Few-shot:} alle istruzioni vengono aggiunti quattro esempi annotati, allo scopo di fornire riferimenti concreti sul comportamento atteso \citep{brown2020fewshot}.
+    \item \textbf{Chain-of-Thought (CoT):} vengono utilizzati gli stessi quattro esempi del Few-shot, richiedendo inoltre al modello di produrre una breve spiegazione linguistica in italiano prima di assegnare le due etichette, secondo una variante ispirata al Chain-of-Thought prompting \citep{wei2022cot}.
+\end{itemize}
+
+Gli esempi dimostrativi sono stati selezionati esclusivamente dal training set, considerando un campione per ciascuna delle quattro possibili combinazioni delle etichette HS e ST:
+
+\begin{table}[H]
+\centering
+\caption{Identificativi ed etichette dei quattro esempi dimostrativi.}
+\label{tab:demonstrations}
+\begin{tabular}{rrrr}
+\toprule
+Esempio & ID & HS & ST \\
+\midrule
+1 & 2528 & 0 & 0 \\
+2 & 1114 & 0 & 1 \\
+3 & 9149 & 1 & 0 \\
+4 & 8029 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La selezione e l'ordine degli esempi sono stati mantenuti invariati per tutti i modelli e gli insiemi di valutazione, evitando che eventuali differenze nelle prestazioni fossero influenzate dalla scelta di dimostrazioni differenti.
+
+La variante Chain-of-Thought adottata non contiene spiegazioni negli esempi dimostrativi, ma richiede esplicitamente una motivazione per il testo da classificare. L'obiettivo è verificare se la generazione di una breve analisi linguistica prima della classificazione possa favorire il riconoscimento di fenomeni semantici e pragmatici complessi.
+
+\begin{figure}[H]
+\centering
+\small
+\setlength{\fboxsep}{5pt}
+\fbox{System prompt comune: definizioni, gruppi bersaglio e formato di risposta}\\[3pt]
+$\swarrow\hspace{6em}\downarrow\hspace{6em}\searrow$\\[3pt]
+\begin{tabular}{c@{\hspace{1.5em}}c@{\hspace{1.5em}}c}
+\textbf{Zero-shot} & \textbf{Few-shot} & \textbf{CoT} \\
+Nessun esempio & 4 esempi & 4 esempi \\
+$\downarrow$ & $\downarrow$ & $\downarrow$ \\
+Testo & Testo & Testo \\
+$\downarrow$ & $\downarrow$ & $\downarrow$ \\
+\fbox{LLM} & \fbox{LLM} & \fbox{LLM} \\
+$\downarrow$ & $\downarrow$ & $\downarrow$ \\
+HS + ST & HS + ST & Spiegazione + HS + ST
+\end{tabular}
+\caption{Confronto delle tre strategie di prompting. I pesi del modello non vengono aggiornati.}
+\label{fig:prompt-strategies}
+\end{figure}
+
+\subsubsection*{Gestione e validazione delle risposte}
+
+Poiché gli LLM generativi producono sequenze testuali anziché direttamente etichette di classificazione, è stato definito uno schema JSON strutturato, utilizzato per vincolare il formato delle risposte.
+
+Nelle configurazioni Zero-shot e Few-shot, l'output contiene esclusivamente i campi \texttt{hs} e \texttt{stereotype}, entrambi associati a valori interi binari. Nella configurazione Chain-of-Thought è presente un ulteriore campo, \texttt{reasoning}, contenente la spiegazione generata.
+
+È stato implementato un meccanismo di validazione automatica delle risposte, verificando la correttezza sintattica del JSON, la presenza dei campi richiesti e la validità delle etichette.
+
+In caso di risposta non valida, sono consentiti fino a tre tentativi complessivi di generazione. Qualora nessuno di essi produca una risposta utilizzabile, viene applicata una strategia di fallback basata sulla classe maggioritaria del training set, corrispondente al valore 0 per entrambi i task.
+
+Gli errori infrastrutturali persistenti vengono invece gestiti interrompendo l'esecuzione e consentendone la successiva ripresa, evitando di attribuire al modello errori riconducibili al servizio di inferenza.
+
+Le predizioni ottenute mediante fallback sono incluse nel calcolo delle metriche principali, evitando una sovrastima delle prestazioni derivante dall'esclusione delle risposte non valide. Sono inoltre registrati il numero di tentativi, la percentuale di risposte valide e i tempi di inferenza, così da valutare anche l'affidabilità e l'efficienza computazionale dei modelli.
+
+Complessivamente, il confronto tra quattro LLM, tre strategie di prompting e tre insiemi di valutazione ha prodotto 36 configurazioni di valutazione, senza alcun aggiornamento dei parametri dei modelli.
+
+\subsection{Configurazione e protocollo sperimentale}
+\label{sec:experimental-protocol}
+
+La campagna sperimentale è stata organizzata adottando un protocollo di valutazione comune ai tre approcci, mantenendo invariati gli insiemi di training, validation e test e utilizzando la Macro-F1 come principale criterio di valutazione.
+
+\subsubsection*{Configurazione del fine-tuning}
+
+Per gli esperimenti di fine-tuning supervisionato è stata adottata una configurazione comune ai tre modelli Transformer, sia nella variante Single-Task sia in quella Multi-Task, al fine di limitare l'influenza di differenti scelte di ottimizzazione sul confronto sperimentale.
+
+L'addestramento è stato effettuato utilizzando l'ottimizzatore AdamW, con un learning rate iniziale pari a $2\times 10^{-5}$, weight decay e una fase iniziale di warm-up. La lunghezza massima delle sequenze di input è stata fissata a 128 token, considerando la natura prevalentemente breve dei testi appartenenti al benchmark.
+
+\begin{table}[H]
+\centering
+\caption{Iperparametri del fine-tuning supervisionato.}
+\label{tab:training-hyperparameters}
+\begin{tabular}{ll}
+\toprule
+Iperparametro & Valore \\
+\midrule
+Ottimizzatore & AdamW \\
+Learning rate & $2\times 10^{-5}$ \\
+Batch size & 32 \\
+Numero massimo di epoche & 4 \\
+Early stopping patience & 2 \\
+Lunghezza massima della sequenza & 128 token \\
+Weight decay & 0,01 \\
+Warm-up ratio & 0,1 \\
+Random seed & 42, 123, 999 \\
+Precisione di addestramento & Mixed precision FP16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Per limitare il rischio di overfitting, è stato utilizzato un meccanismo di early stopping basato sulle prestazioni ottenute sul validation set.
+
+Nella configurazione Single-Task, il checkpoint migliore è stato selezionato sulla base della Macro-F1 del task corrispondente. Nella configurazione Multi-Task, è stata utilizzata la media aritmetica delle Macro-F1 dei due task, in modo da attribuire la stessa importanza a entrambi gli obiettivi di classificazione.
+
+\subsubsection*{Configurazione dell'inferenza degli LLM}
+
+Per gli esperimenti basati sul prompting è stata adottata una configurazione di generazione comune ai quattro LLM.
+
+È stato utilizzato il greedy decoding, privilegiando la selezione del token con probabilità maggiore a ogni passo di generazione, senza introdurre intenzionalmente variabilità attraverso il campionamento probabilistico.
+
+\begin{table}[H]
+\centering
+\caption{Parametri di inferenza degli LLM.}
+\label{tab:llm-inference}
+\begin{tabular}{ll}
+\toprule
+Parametro & Valore \\
+\midrule
+Temperature & 0 \\
+Top-k & 1 \\
+Top-p & 1 \\
+Random seed & 42 \\
+Context window & 4.096 token \\
+Numero massimo di token generati & 256 \\
+Repeat penalty & 1,0 \\
+Tentativi massimi & 3 \\
+Quantizzazione & Q4\_K\_M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Questa configurazione è stata mantenuta invariata durante tutti gli esperimenti, allo scopo di rendere il confronto tra modelli e strategie di prompting il più controllato possibile. L'utilizzo del greedy decoding riduce la variabilità legata alla generazione, pur non garantendo necessariamente una riproducibilità numerica assoluta tra differenti ambienti hardware e software.
+
+\subsubsection*{Protocollo di valutazione}
+
+Il training set è stato utilizzato per l'addestramento dei classificatori supervisionati e per la selezione degli esempi dimostrativi degli LLM. Il validation set è stato impiegato per la selezione dei checkpoint e l'individuazione delle configurazioni con le migliori prestazioni.
+
+I due test set ufficiali sono stati utilizzati per la valutazione delle configurazioni sperimentali, senza ulteriori aggiornamenti dei pesi o selezione dei checkpoint.
+
+Per i Transformer supervisionati, le prestazioni sono state aggregate calcolando la media e la deviazione standard dei risultati ottenuti con i tre seed. Per gli LLM è stata invece eseguita una singola campagna di inferenza per ciascuna combinazione di modello, strategia di prompting e insieme di valutazione.
+
+\subsubsection*{Ambiente hardware e software}
+
+Gli esperimenti sono stati condotti localmente su un sistema Fedora Linux, dotato di processore Intel Core i7-14700HX, 32 GB di RAM e GPU NVIDIA GeForce RTX 4070 Laptop con 8 GB di VRAM. L'implementazione è stata sviluppata in Python mediante PyTorch, Hugging Face Transformers e scikit-learn, utilizzando Ollama per l'inferenza degli LLM. I vincoli di memoria della GPU hanno motivato l'utilizzo di modelli quantizzati e l'esecuzione ibrida CPU-GPU per quelli da 14 miliardi di parametri, aspetto rilevante nell'interpretazione dei tempi di inferenza.
+
+\subsubsection*{Riproducibilità e tracciabilità}
+
+Per ciascun esperimento sono stati salvati i risultati delle metriche e le singole predizioni associate agli identificativi dei campioni. Per gli esperimenti LLM sono state inoltre registrate le configurazioni di inferenza, gli identificativi delle versioni dei modelli, gli hash dei file rilevanti e i log delle generazioni.
+
+Al termine della campagna sperimentale sono stati effettuati controlli automatici sull'allineamento delle predizioni con le annotazioni originali e sulla coerenza delle metriche salvate. La conservazione di tali artefatti permette di riprodurre le successive analisi comparative e statistiche senza dover ripetere gli addestramenti o le inferenze.
+
+\subsection{Metriche di valutazione e analisi statistica}
+\label{sec:metrics-statistics}
+
+\subsubsection*{Metriche di valutazione}
+
+In accordo con il protocollo ufficiale di HaSpeeDe-2 \citep{sanguinetti2020haspeede2overview}, è stata adottata la Macro-F1 come metrica principale per la valutazione delle prestazioni dei modelli.
+
+La F1-score rappresenta la media armonica di precision e recall, consentendo di valutare congiuntamente la capacità del classificatore di limitare i falsi positivi e di identificare correttamente i campioni appartenenti a una determinata classe. La Macro-F1 è ottenuta calcolando la media aritmetica delle F1-score delle due classi:
+\begin{equation}
+F_{1,\mathrm{macro}}=\frac{F_{1,0}+F_{1,1}}{2}.
+\label{eq:macro-f1}
+\end{equation}
+
+A differenza dell'accuracy, questa metrica attribuisce la stessa importanza a entrambe le classi, indipendentemente dalla loro frequenza nel dataset. Risulta pertanto particolarmente appropriata in presenza di distribuzioni non uniformi delle etichette.
+
+Oltre alla Macro-F1, sono state calcolate le seguenti metriche:
+\begin{itemize}
+    \item \textbf{Accuracy:} proporzione complessiva di predizioni corrette.
+    \item \textbf{Precision:} proporzione di predizioni corrette tra quelle assegnate a una determinata classe.
+    \item \textbf{Recall:} proporzione di campioni appartenenti a una classe correttamente identificati.
+    \item \textbf{F1-score per classe:} media armonica di precision e recall.
+    \item \textbf{Matrice di confusione:} rappresentazione della distribuzione delle predizioni corrette ed errate.
+\end{itemize}
+
+Le metriche sono state calcolate separatamente per i task Hate Speech e Stereotype e per ciascun insieme di valutazione.
+
+\subsubsection*{Analisi della variabilità sperimentale}
+
+Per i Transformer supervisionati, le prestazioni sono state sintetizzate mediante la media aritmetica e la deviazione standard campionaria delle Macro-F1 ottenute nei tre addestramenti indipendenti.
+
+La media fornisce una stima delle prestazioni della configurazione, mentre la deviazione standard permette di osservare la sensibilità dei risultati alla casualità del processo di addestramento.
+
+\subsubsection*{Paired Bootstrap}
+
+Per approfondire la solidità delle differenze osservate tra i modelli, è stata utilizzata la tecnica del \textit{paired bootstrap}.
+
+La procedura consiste nel generare 2.000 campioni mediante ricampionamento con reinserimento delle osservazioni appartenenti al test set. A ogni iterazione vengono selezionati gli stessi campioni per entrambi i modelli confrontati, preservando la natura appaiata delle predizioni.
+
+Per ciascun ricampionamento viene calcolata la differenza tra le Macro-F1 dei due modelli. Nel caso dei Transformer, la Macro-F1 viene calcolata separatamente per ciascuno dei tre seed e successivamente mediata.
+
+Dalla distribuzione empirica delle differenze sono stati ricavati gli intervalli di confidenza individuali al 95\%, utilizzando il 2,5\textsuperscript{o} e il 97,5\textsuperscript{o} percentile. Un intervallo che non comprende lo zero fornisce evidenza a favore di una differenza nelle prestazioni dei modelli, relativamente ai campioni di valutazione e alle istanze addestrate considerate.
+
+La procedura è stata applicata a 24 confronti principali, ottenuti considerando sei coppie di configurazioni, due task e due domini testuali. Sono stati inoltre effettuati quattro confronti esplorativi aggiuntivi per valutare direttamente l'effetto del preprocessing nella configurazione UmBERTo Multi-Task.
+
+Gli intervalli bootstrap sono individuali e non sono stati sottoposti a correzione per confronti multipli.
+
+\subsubsection*{Test di McNemar e correzione di Holm-Bonferroni}
+
+Come analisi complementare è stato utilizzato il test esatto bilaterale di McNemar, finalizzato a verificare se due classificatori presentino differenze statisticamente significative nella correttezza delle predizioni effettuate sugli stessi campioni.
+
+Il test considera esclusivamente i casi discordanti, ossia quelli in cui un modello produce una predizione corretta e l'altro una predizione errata. Per i Transformer è stata utilizzata l'istanza corrispondente al seed 42.
+
+Al fine di controllare il rischio di falsi positivi statistici derivante dall'esecuzione di confronti multipli, è stata applicata la correzione di Holm-Bonferroni ai p-value dei 24 test di McNemar, adottando un livello di significatività complessivo pari a 0,05.
+
+Le due metodologie statistiche forniscono informazioni complementari: il paired bootstrap quantifica l'incertezza associata alle differenze di Macro-F1, mentre il test di McNemar analizza le differenze nella correttezza delle predizioni. La loro interpretazione congiunta permette di ottenere una valutazione più articolata delle evidenze sperimentali, senza limitarsi al confronto diretto dei punteggi aggregati.
