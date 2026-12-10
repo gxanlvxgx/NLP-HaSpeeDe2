@@ -18,9 +18,14 @@
 
 \makeatletter
 \if@twocolumn\else
-  \renewenvironment{table*}[1][htbp]{\@float{table}[htbp]}{\end@float}
+  \renewenvironment{table*}[1][htbp]{\begin{table}[H]}{\end{table}}
 \fi
 \makeatother
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
 \preto\section{\FloatBarrier}
 \preto\subsection{\FloatBarrier}
 
@@ -84,7 +89,7 @@ sono medie su tre seed, mentre gli LLM rappresentano configurazioni singole.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\textwidth]{../results/figures/macro_f1_heatmap.pdf}
+\includegraphics[width=0.78\textwidth]{../results/figures/macro_f1_heatmap.pdf}
 \caption{Heatmap dei risultati Macro-F1 sui quattro test ufficiali.}
 \label{fig:ris-macro-f1-heatmap}
 \end{figure}
@@ -132,11 +137,18 @@ posteriori, non di configurazioni selezionate sulla validation né di una prova
 di superiorità statistica: i protocolli di training differiscono e non sono
 state confrontate predizioni appaiate delle submission ufficiali.
 
-La Tabella~\ref{tab:sota_comparison} separa il riferimento ufficiale dal
-risultato locale e riporta il delta solo come confronto descrittivo. Un delta
-positivo non dimostra superiorità statistica, perché le submission EVALITA non
-sono disponibili con predizioni appaiate e non sono state valutate nello stesso
-protocollo.
+La Tabella~\ref{tab:sota_comparison} separa il riferimento ufficiale dai
+risultati locali delle tre famiglie: SVM, Transformer e LLM. La configurazione
+riportata per ciascuna famiglia è il massimo osservato sul test e non una scelta
+operata dopo aver consultato il test. Il delta resta un confronto descrittivo:
+un valore positivo non dimostra superiorità statistica, perché le submission
+EVALITA non sono disponibili con predizioni appaiate e i protocolli differiscono.
+
+Sul News Stereotype, per esempio, Qwen 14B Zero-shot raggiunge $0.7426$ e la
+SVM $0.7296$, entrambi sopra il riferimento storico $0.7203$, mentre UmBERTo
+MTL raggiunge $0.7067$. Questo completa il quadro rispetto al solo confronto
+con i Transformer: il riferimento storico non definisce una classifica causale
+tra famiglie e il risultato va letto come confronto a posteriori.
 
 \input{../results/tables/sota_comparison.tex}
 
@@ -173,8 +185,8 @@ Minerva 7B è l'unico modello per cui Few-shot e CoT migliorano tutti i sei
 confronti disponibili rispetto a Zero-shot. Il vantaggio CoT è massimo su
 Validation Hate Speech ($+0.2615$). In diverse altre configurazioni, tuttavia,
 Few-shot o CoT producono peggioramenti rilevanti. Qwen 7B registra il peggior
-Few-shot su News Hate Speech ($-0.1753$), mentre Velvet 14B registra il peggior
-CoT su Twitter Hate Speech ($-0.1026$).
+Few-shot su News Hate Speech ($\text{-}0.1753$), mentre Velvet 14B registra il peggior
+CoT su Twitter Hate Speech ($\text{-}0.1026$).
 
 Il quadro indica che fornire esempi o chiedere una catena di ragionamento non
 equivale a migliorare automaticamente il classificatore. Gli effetti sono
@@ -193,7 +205,7 @@ interpretare CoT come un miglioramento garantito.
 Sono disponibili 36 confronti appaiati tra coppie della stessa dimensione:
 18 per 7B e 18 per 14B. Su 7B, il modello italiano Minerva supera Qwen 7B in
 soli 2 casi su 18. Sullo stesso confronto il peggior svantaggio è
-$-0.3831$ su Twitter Hate Speech Zero-shot.
+$\text{-}0.3831$ su Twitter Hate Speech Zero-shot.
 
 Tra i modelli 14B, Velvet supera Qwen in 4 casi su 18. Il vantaggio positivo
 più ampio è $+0.1251$ su News Hate Speech Few-shot. In molti altri casi Velvet
@@ -236,8 +248,8 @@ variazione della Std.
 
 La normalizzazione testuale migliora UmBERTo MTL su Validation Hate Speech
 (+$0.0014$) e Twitter Hate Speech (+$0.0028$). Peggiora invece tutti gli altri
-quattro casi considerati: Stereotype Validation $-0.0039$, Stereotype Twitter
-$-0.0059$, Hate Speech News $-0.0535$ e Stereotype News $-0.0229$.
+quattro casi considerati: Stereotype Validation $\text{-}0.0039$, Stereotype Twitter
+$\text{-}0.0059$, Hate Speech News $\text{-}0.0535$ e Stereotype News $\text{-}0.0229$.
 
 Il peggior effetto si osserva su News Hate Speech, dove il preprocessing porta
 anche la deviazione standard da $0.0078$ a $0.0325$. Questo risultato non
@@ -251,17 +263,25 @@ Il delta va letto insieme alla Std, soprattutto su News, dove una media più
 bassa accompagnata da maggiore variabilità segnala una perdita sia di qualità
 sia di stabilità.
 
-\input{../results/tables/umberto_mtl_preprocessing.tex}
-
 Il confronto diretto fra MTL preprocessed e MTL raw è stato inoltre valutato
-con un paired bootstrap esplorativo (2.000 ricampionamenti, seed 42, media
-delle Macro-F1 sui tre seed). Gli intervalli percentile al 95\% delle
-differenze prep.--raw includono lo zero su Twitter HS $[-0.0056,0.0113]$
-e ST $[-0.0154,0.0039]$, ma non su News HS $[-0.0767,-0.0335]$ e ST
-$[-0.0434,-0.0044]$. Gli intervalli sono individuali, non corretti per
-confronti multipli; questa analisi aggiuntiva non modifica la famiglia dei
-24 test di McNemar con correzione Holm. I risultati sono riproducibili
-tramite lo script \texttt{compare\_preprocessing\_bootstrap.py}.
+con un paired bootstrap esplorativo su 2.000 ricampionamenti, usando le
+predizioni esistenti dei tre seed. Gli intervalli percentile al 95\% delle
+differenze prep.--raw includono lo zero su Twitter Hate Speech
+($[\text{-}0.0056,0.0113]$) e Stereotype ($[\text{-}0.0154,0.0039]$), ma non su News Hate
+Speech ($[\text{-}0.0767,\text{-}0.0335]$) e Stereotype ($[\text{-}0.0434,\text{-}0.0044]$).
+Le differenze osservate sono $+0.0028$, $\text{-}0.0059$, $\text{-}0.0535$ e $\text{-}0.0229$,
+rispettivamente. Gli intervalli sono individuali e non corretti per confronti
+multipli; il risultato non viene aggiunto alla famiglia dei 24 test appaiati
+corretti con Holm.
+
+Questa analisi rafforza l'interpretazione secondo cui la normalizzazione pensata
+per il linguaggio social può risultare controproducente quando il modello viene
+valutato su un dominio linguistico differente. Non dimostra tuttavia che il
+preprocessing sia la sola causa del calo in assoluto: il confronto isola il
+preprocessing all'interno dello stesso modello MTL, ma resta soggetto alla
+variabilità campionaria e ai limiti del protocollo.
+
+\input{../results/tables/umberto_mtl_preprocessing.tex}
 
 \section{Robustezza cross-domain}
 
@@ -278,17 +298,17 @@ Un valore negativo indica un peggioramento sul dominio News; valori positivi
 indicano che il punteggio News supera quello Twitter.
 
 Tutti i 14 shift Transformer sono negativi. Il dominio più robusto tra i
-Transformer è UmBERTo MTL, con uno shift medio sui due task di $-0.0726$,
-rispetto a $-0.1774$ per BERT cased MTL e $-0.1985$ per BERT cased ST.
+Transformer è UmBERTo MTL, con uno shift medio sui due task di $\text{-}0.0726$,
+rispetto a $\text{-}0.1774$ per BERT cased MTL e $\text{-}0.1985$ per BERT cased ST.
 Lo shift negativo più ampio tra i Transformer è quello di BERT cased MTL su
-Hate Speech, pari a $-0.2244$.
+Hate Speech, pari a $\text{-}0.2244$.
 
 Tra gli LLM, 16 dei 24 shift sono negativi. Gli shift positivi sono presenti per
 Minerva 7B in tutte le sei configurazioni e in alcuni casi isolati di Qwen 14B
 e Velvet 14B. Questi valori positivi devono essere letti insieme alle prestazioni
 assolute: le configurazioni Minerva hanno spesso Macro-F1 basse, quindi il fatto
 che il punteggio News superi quello Twitter non implica maggiore utilità pratica.
-Il peggior shift LLM è Qwen 7B Few-shot Hate Speech, pari a $-0.2178$.
+Il peggior shift LLM è Qwen 7B Few-shot Hate Speech, pari a $\text{-}0.2178$.
 
 La Tabella~\ref{tab:domain_shift} non misura una nuova accuracy: riassume
 la differenza tra due split già valutati. Per questo la robustezza non va
@@ -456,7 +476,7 @@ riuniscono le quattro figure generate separatamente per Twitter e News;
 all'interno di ogni pannello i modelli sono confrontabili perché usano lo
 stesso split e la stessa etichetta gold.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[height=0.40\textheight,keepaspectratio]{../results/figures/confusion_test_tw_hs.pdf}
 
@@ -466,7 +486,7 @@ stesso split e la stessa etichetta gold.
 \label{fig:ris-confusion-matrici-tw}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[height=0.40\textheight,keepaspectratio]{../results/figures/confusion_test_news_hs.pdf}
 
@@ -550,7 +570,89 @@ categorie, mentre la Tabella~\ref{tab:cot_reasoning_analysis} permette di contro
 valutazione umana della qualità delle spiegazioni.
 
 \input{../results/tables/cot_reasoning_analysis.tex}
+\FloatBarrier
 
+\subsection{Revisione qualitativa delle spiegazioni CoT}
+
+A integrazione dell'analisi euristica precedente è stata effettuata una revisione
+qualitativa esplorativa sui 40 esempi del campione bilanciato. Questa revisione
+non costituisce un nuovo esperimento, non modifica le etichette gold e non è una
+annotazione umana indipendente. Gli ID sono stati verificati contro le predizioni
+originali di UmBERTo ST seed 42, Qwen 14B Zero-shot e Qwen 14B CoT; nei 40 casi
+analizzati non sono stati rilevati fallback del modello Qwen.
+
+Il campione contiene cinque esempi per ciascuna combinazione di dominio
+(Test Twitter o Test News) e categoria di correttezza congiunta rispetto alle
+etichette Hate Speech/Stereotype. La revisione considera separatamente la
+posizione semantica rispetto all'Hate Speech: $1$ indica una posizione che
+attribuisce ostilità, $0$ una posizione che la nega o interpreta il testo come
+neutro o contro-odio, mentre ``?'' indica una posizione non determinabile.
+La coerenza confronta questa posizione con il bit Hate Speech predetto dal CoT,
+non con l'etichetta gold. Di conseguenza una spiegazione può essere coerente con
+la predizione del modello e allo stesso tempo interpretare erroneamente il testo,
+il bersaglio o la coppia di etichette.
+\clearpage
+\begin{table}[H]
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{Categoria della revisione} & \textbf{N} \\
+\midrule
+Coerente con la predizione HS & 32 \\
+Indeterminata & 8 \\
+Incoerente con la predizione HS & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Esito preliminare della revisione qualitativa esplorativa su 40 esempi bilanciati. La coerenza è valutata rispetto alla predizione Hate Speech del modello, non rispetto all'etichetta gold.}
+\label{tab:qualitative_cot_review}
+\end{table}
+\vspace{0.8em}
+
+La Tabella~\ref{tab:qualitative_cot_review} mostra che 32 spiegazioni esprimono
+una posizione HS coerente con la propria predizione, mentre in 8 casi la posizione
+non è sufficientemente esplicita per una classificazione. Nessuna spiegazione è
+stata giudicata incoerente con la propria predizione nella revisione qualitativa.
+Questo risultato non contraddice la precedente classificazione euristica, che
+aveva prodotto 12 casi coerenti, 7 incoerenti e 21 ambigui: le due procedure
+usano criteri diversi e devono essere mantenute separate.
+
+La lettura qualitativa evidenzia alcuni fenomeni ricorrenti. I modelli possono
+confondere l'ostilità con lo Stereotype, soprattutto quando il testo attribuisce
+una caratteristica negativa senza formulare un attacco diretto. Sono frequenti
+anche gli errori di identificazione del bersaglio: un insulto rivolto a un partito,
+a un governo o a un autore citato non deve necessariamente essere interpretato
+come Hate Speech contro il gruppo protetto. Nei titoli News emergono inoltre
+associazioni implicite tra nazionalità, criminalità, degrado, malattia o minaccia,
+che possono essere lette diversamente a seconda che il modello consideri il testo
+come posizione dell'autore, citazione o semplice cronaca.
+
+Un ulteriore fenomeno riguarda la contro-narrazione. In alcuni casi il testo
+riporta una posizione ostile per criticarla; una classificazione basata soltanto
+su parole offensive può quindi produrre falsi positivi. Al contrario, sarcasmo,
+generalizzazioni e riferimenti indiretti possono rendere difficile riconoscere
+un contenuto offensivo anche quando il lessico esplicito è limitato. Questi casi
+mostrano perché Hate Speech e Stereotype non siano sempre intercambiabili e perché
+la spiegazione CoT non basti da sola a dimostrare la correttezza della decisione.
+
+Tra gli esempi più rappresentativi, l'ID 10758 mostra la distinzione tra
+espulsione e attribuzione stereotipata di pigrizia; gli ID 11727 e 11889 mostrano
+come un frame giornalistico possa veicolare uno stereotipo implicito; gli ID
+11682 e 11613 riguardano rispettivamente domanda retorica e contro-narrazione;
+l'ID 10659 evidenzia l'importanza di identificare il bersaglio dell'insulto;
+l'ID 10223 mostra il caso di un'associazione sanitaria riportata in un titolo;
+l'ID 11199 mette in evidenza la differenza tra uso e menzione di termini
+problematici.
+
+La revisione non è cieca, le categorie non sono state definite prima
+dell'osservazione e non è stata calcolata una misura di accordo tra annotatori.
+Le note descrivono fenomeni osservabili e interpretazioni possibili, non cause
+interne dimostrate degli errori. Poiché il campione è bilanciato per costruzione,
+i conteggi non possono essere generalizzati alla frequenza degli errori nell'intero
+Test Twitter o Test News. I testi originali e le spiegazioni complete restano
+conservati nel file di error analysis; nella relazione vengono riportati soltanto
+ID ed esempi sintetici per evitare duplicazioni.
+
+\clearpage
 \section{Interpretazione dei risultati e limiti dell'analisi}
 
 La differenza osservata tra Twitter e News è il risultato più stabile del
