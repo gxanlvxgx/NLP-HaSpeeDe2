@@ -9,9 +9,7 @@ import seaborn as sns
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PREDICTIONS_DIR = Path(
-    r"C:\Users\kevin\Downloads\NLP-Project-final-results\resultsfinal\predictions"
-)
+PREDICTIONS_DIR = ROOT / "results" / "predictions"
 TABLES_DIR = ROOT / "results" / "tables"
 FIGURES_DIR = ROOT / "results" / "figures"
 

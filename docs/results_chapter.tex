@@ -34,9 +34,10 @@ selezione.
 I risultati dei Transformer supervisionati sono mediati sui seed 42, 123 e 999.
 Nei prospetti numerici viene riportata anche la deviazione standard campionaria,
 calcolata con $n-1$ al denominatore. I risultati degli LLM derivano invece da
-run singole deterministiche delle configurazioni locali: per questi sistemi non
-si presenta una deviazione standard tra seed e si evita di attribuire
-significatività statistica alle differenze osservate.
+singole run con decoding greedy (temperature zero): la ripetibilità empirica
+non è stata misurata con esecuzioni replicate. Per questi sistemi non si
+riporta una deviazione standard tra seed; i test appaiati sulle predizioni
+misurano invece le differenze sui campioni, condizionatamente alle run osservate.
 
 \subsection{Prestazioni complessive sui test ufficiali}
 
@@ -95,18 +96,19 @@ e necessità di ripetizioni indipendenti.
 
 \subsection{Confronto con EVALITA 2020}
 
-I risultati locali sono stati confrontati con i massimi ufficiali riportati dalla
-campagna, mantenendo separati task e split. Su Test Twitter il miglior locale
-supera il riferimento ufficiale sia su Hate Speech, $0.8159$ contro $0.8088$
-(delta $+0.0071$), sia su Stereotype, $0.7745$ contro $0.7719$
-(delta $+0.0026$).
+Il confronto storico considera i massimi osservati sul test per ciascuna
+famiglia (SVM, Transformer e LLM), mantenendo separati task e split. Su Test
+Twitter i massimi locali superano numericamente i riferimenti EVALITA 2020
+sia su Hate Speech, $0.8159$ contro $0.8088$ (delta $+0.0071$), sia su
+Stereotype, $0.7745$ contro $0.7719$ (delta $+0.0026$).
 
-Sul Test News i risultati locali restano sotto i massimi ufficiali:
-Hate Speech $0.7357$ contro $0.7744$ (delta $-0.0387$); Stereotype
-$0.7067$ contro $0.7203$ (delta $-0.0136$). Il confronto è descrittivo e non
-rappresenta una replica controllata della submission ufficiale, perché i sistemi
-dei team EVALITA non sono disponibili con predizioni per-sample nello stesso
-esperimento.
+Sul Test News, per Hate Speech il massimo locale rimane inferiore al riferimento
+($0.7357$ contro $0.7744$). Per Stereotype, Qwen 14B Zero-shot ($0.7426$) e
+la SVM ($0.7296$) superano numericamente il massimo storico ($0.7203$), mentre
+il miglior Transformer ottiene $0.7067$. Si tratta di confronti descrittivi a
+posteriori, non di configurazioni selezionate sulla validation né di una prova
+di superiorità statistica: i protocolli di training differiscono e non sono
+state confrontate predizioni appaiate delle submission ufficiali.
 
 \input{../results/tables/sota_comparison.tex}
 
@@ -194,6 +196,16 @@ sui dati disponibili migliora poco il dominio informale Twitter in un task, ma
 deteriora chiaramente il dominio News.
 
 \input{../results/tables/umberto_mtl_preprocessing.tex}
+
+Il confronto diretto fra MTL preprocessed e MTL raw è stato inoltre valutato
+con un paired bootstrap esplorativo (2.000 ricampionamenti, seed 42, media
+delle Macro-F1 sui tre seed). Gli intervalli percentile al 95\% delle
+differenze prep.--raw includono lo zero su Twitter HS $[-0.0056,0.0113]$
+e ST $[-0.0154,0.0039]$, ma non su News HS $[-0.0767,-0.0335]$ e ST
+$[-0.0434,-0.0044]$. Gli intervalli sono individuali, non corretti per
+confronti multipli; questa analisi aggiuntiva non modifica la famiglia dei
+24 test di McNemar con correzione Holm. I risultati sono riproducibili
+tramite lo script \texttt{compare\_preprocessing\_bootstrap.py}.
 
 \section{Robustezza cross-domain}
 

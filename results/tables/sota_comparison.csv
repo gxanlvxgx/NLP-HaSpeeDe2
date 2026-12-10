@@ -1,5 +1,13 @@
-task,split,our_model,our_mean,our_std,seed_42,seed_123,seed_999,official_team,official_macro_f1,delta
-Hate Speech,Test Twitter,UmBERTo (MTL prep),0.8159,0.0069,0.8234,0.8146,0.8098,TheNorth_2,0.8088,0.0071
-Hate Speech,Test News,UmBERTo (MTL),0.7357,0.0078,0.7337,0.7291,0.7444,CHILab_1,0.7744,-0.0387
-Stereotype,Test Twitter,UmBERTo (MTL),0.7745,0.0072,0.7791,0.7783,0.7662,TheNorth_1,0.7719,0.0026
-Stereotype,Test News,UmBERTo (MTL),0.7067,0.0194,0.6869,0.7074,0.7257,CHILab_1,0.7203,-0.0136
+task,split,family,our_model,our_mean,our_std,seed_42,seed_123,seed_999,official_team,official_macro_f1,delta,selection
+Hate Speech,Test Twitter,SVM,TF-IDF + LinearSVC,0.7365,,,,,TheNorth_2,0.8088,-0.0723,observed_test_maximum
+Hate Speech,Test Twitter,Transformer,UmBERTo (MTL prep),0.8159,0.0069,0.8234,0.8146,0.8098,TheNorth_2,0.8088,0.0071,observed_test_maximum
+Hate Speech,Test Twitter,LLM,Qwen 14B (Few-shot),0.7710,,,,,TheNorth_2,0.8088,-0.0378,observed_test_maximum
+Hate Speech,Test News,SVM,TF-IDF + LinearSVC,0.7153,,,,,CHILab_1,0.7744,-0.0591,observed_test_maximum
+Hate Speech,Test News,Transformer,UmBERTo (MTL),0.7357,0.0078,0.7337,0.7291,0.7444,CHILab_1,0.7744,-0.0387,observed_test_maximum
+Hate Speech,Test News,LLM,Qwen 14B (Zero-shot),0.7158,,,,,CHILab_1,0.7744,-0.0586,observed_test_maximum
+Stereotype,Test Twitter,SVM,TF-IDF + LinearSVC,0.7062,,,,,TheNorth_1,0.7719,-0.0657,observed_test_maximum
+Stereotype,Test Twitter,Transformer,UmBERTo (MTL),0.7745,0.0072,0.7791,0.7783,0.7662,TheNorth_1,0.7719,0.0026,observed_test_maximum
+Stereotype,Test Twitter,LLM,Qwen 14B (Zero-shot),0.7410,,,,,TheNorth_1,0.7719,-0.0309,observed_test_maximum
+Stereotype,Test News,SVM,TF-IDF + LinearSVC,0.7296,,,,,CHILab_1,0.7203,0.0093,observed_test_maximum
+Stereotype,Test News,Transformer,UmBERTo (MTL),0.7067,0.0194,0.6869,0.7074,0.7257,CHILab_1,0.7203,-0.0136,observed_test_maximum
+Stereotype,Test News,LLM,Qwen 14B (Zero-shot),0.7426,,,,,CHILab_1,0.7203,0.0223,observed_test_maximum
