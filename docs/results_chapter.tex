@@ -10,8 +10,19 @@
 \usepackage{longtable}
 \usepackage{hyperref}
 \usepackage{url}
+\usepackage{etoolbox}
+\usepackage{flafter}
+\usepackage{placeins}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{float}
+
+\makeatletter
+\if@twocolumn\else
+  \renewenvironment{table*}[1][htbp]{\@float{table}[htbp]}{\end@float}
+\fi
+\makeatother
+\preto\section{\FloatBarrier}
+\preto\subsection{\FloatBarrier}
 
 \title{Capitolo 4 -- Risultati}
 \author{}
@@ -22,8 +33,7 @@
 
 \section{Risultati sperimentali}
 
-Il presente capitolo descrive i risultati ottenuti sui dati HaSpeeDe-2 senza
-modificare il protocollo sperimentale o riaddestrare modelli. La valutazione
+Il presente capitolo descrive i risultati ottenuti sui dati HaSpeeDe-2. La valutazione
 principale utilizza la Macro-F1 separatamente per Hate Speech, Stereotype e,
 quando utile, per il punteggio combinato dei due task. I tre split considerati
 sono \textit{Validation}, \textit{Test Twitter} e \textit{Test News}. La
@@ -57,11 +67,23 @@ combinato sulla validation in entrambi i task. Sul Test Twitter ottiene
 $0.7436$ su Hate Speech e $0.7410$ su Stereotype; sul Test News ottiene
 $0.7158$ e $0.7426$.
 
+La Tabella~\ref{tab:fine_tuning_vs_prompting} va letta separando due livelli:
+la validation determina quale configurazione rappresenta ciascuna famiglia,
+mentre le colonne di test misurano la generalizzazione. In questo modo il
+confronto non seleziona il modello osservando direttamente il test. La colonna
+``Std test'' è interpretabile solo per i Transformer, perché SVM e LLM sono run
+singole.
+
 \input{../results/tables/fine_tuning_vs_prompting.tex}
+
+La Figura~\ref{fig:ris-macro-f1-heatmap} offre una lettura visiva della stessa
+comparazione su tutte le quattro combinazioni dominio-task. Le celle non devono
+essere confrontate come se avessero tutte la stessa variabilità: i Transformer
+sono medie su tre seed, mentre gli LLM rappresentano configurazioni singole.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.78\textwidth]{../results/figures/macro_f1_heatmap.pdf}
+\includegraphics[width=0.92\textwidth]{../results/figures/macro_f1_heatmap.pdf}
 \caption{Heatmap dei risultati Macro-F1 sui quattro test ufficiali.}
 \label{fig:ris-macro-f1-heatmap}
 \end{figure}
@@ -85,7 +107,7 @@ Stereotype ($0.7426$ contro $0.6997$). Il vantaggio è osservato su run singole
 dell'LLM e su medie Transformer a tre seed; perciò non può essere interpretato
 come effetto causale del solo prompting.
 
-La tabella centrale non consente di concludere che il fine-tuning sia sempre
+La Tabella~\ref{tab:fine_tuning_vs_prompting} non consente di concludere che il fine-tuning sia sempre
 preferibile o inutile. Per Twitter fornisce il segnale più forte a favore dei
 Transformer. Per News suggerisce che un modello generativo già addestrato può
 essere competitivo, soprattutto se il modello supervisionato perde qualità nel
@@ -108,6 +130,12 @@ rappresenta una replica controllata della submission ufficiale, perché i sistem
 dei team EVALITA non sono disponibili con predizioni per-sample nello stesso
 esperimento.
 
+La Tabella~\ref{tab:sota_comparison} separa il riferimento ufficiale dal
+risultato locale e riporta il delta solo come confronto descrittivo. Un delta
+positivo non dimostra superiorità statistica, perché le submission EVALITA non
+sono disponibili con predizioni appaiate e non sono state valutate nello stesso
+protocollo.
+
 \input{../results/tables/sota_comparison.tex}
 
 \section{Effetto del modello e delle configurazioni}
@@ -125,6 +153,11 @@ Stereotype il vantaggio è $+0.2132$ in Zero-shot, $+0.0284$ in Few-shot e
 $+0.1335$ in CoT. Il caso News Stereotype Zero-shot suggerisce che il modello
 7B sia particolarmente debole in quella configurazione, più che dimostrare un
 effetto generale uniforme della dimensione.
+
+La Tabella~\ref{tab:qwen_scaling} mostra quindi un confronto controllato
+all'interno della famiglia Qwen: ogni delta è calcolato mantenendo fissi split,
+task e strategia. La regolarità del segno è più informativa del singolo massimo,
+ma le run LLM non permettono di stimare una variabilità tra seed.
 
 \input{../results/tables/qwen_scaling.tex}
 
@@ -146,6 +179,11 @@ equivale a migliorare automaticamente il classificatore. Gli effetti sono
 modellati dall'istruzione, dalla quantità e qualità delle risposte prodotte e dal
 dominio testato.
 
+La Tabella~\ref{tab:llm_prompting_comparison} va interpretata per blocchi di
+modello: il confronto corretto è tra le tre strategie sulla stessa riga di
+modello, split e task. Non è corretto sommare i delta tra modelli diversi o
+interpretare CoT come un miglioramento garantito.
+
 \input{../results/tables/llm_prompting_comparison.tex}
 
 \subsection{Specializzazione italiana e modelli generalisti}
@@ -160,6 +198,12 @@ più ampio è $+0.1251$ su News Hate Speech Few-shot. In molti altri casi Velvet
 è peggiore o pressoché equivalente. Ne segue che l'addestramento o la lingua
 italiana non assicurano da soli un vantaggio uniforme: la prestazione dipende
 anche dalla dimensione del modello, dalla strategia e dallo split.
+
+La Tabella~\ref{tab:language_specialization} confronta soltanto modelli della
+stessa dimensione. Il campo ``Delta ital.-gen.'' è positivo quando il modello
+italiano supera il generalista; il confronto non isola però la lingua come
+unica variabile causale, perché i modelli differiscono anche per pretraining e
+implementazione.
 
 \input{../results/tables/language_specialization.tex}
 
@@ -178,6 +222,12 @@ Gli effetti non sono tutti positivi. Su Validation Stereotype UmBERTo perde
 $0.0121$ passando da ST a MTL; BERT uncased è negativo in cinque dei sei
 confronti. Il risultato MTL va quindi specificato per modello, task e split.
 
+La Tabella~\ref{tab:st_vs_mtl} riporta la differenza tra medie MTL e ST,
+insieme alla variabilità interna ai tre seed. Un delta positivo indica un
+vantaggio medio di MTL, ma non equivale da solo a significatività: per questa
+analisi la lettura principale è la coerenza del segno tra task e split e la
+variazione della Std.
+
 \input{../results/tables/st_vs_mtl.tex}
 
 \subsection{Effetto del preprocessing su UmBERTo MTL}
@@ -192,6 +242,12 @@ anche la deviazione standard da $0.0078$ a $0.0325$. Questo risultato non
 sostiene una generalizzazione della normalizzazione come tecnica sempre utile:
 sui dati disponibili migliora poco il dominio informale Twitter in un task, ma
 deteriora chiaramente il dominio News.
+
+La Tabella~\ref{tab:umberto_mtl_preprocessing} è un'ablation: il modello e
+l'addestramento restano uguali, mentre cambia la trasformazione del testo.
+Il delta va letto insieme alla Std, soprattutto su News, dove una media più
+bassa accompagnata da maggiore variabilità segnala una perdita sia di qualità
+sia di stabilità.
 
 \input{../results/tables/umberto_mtl_preprocessing.tex}
 
@@ -215,12 +271,17 @@ rispetto a $-0.1774$ per BERT cased MTL e $-0.1985$ per BERT cased ST.
 Lo shift negativo più ampio tra i Transformer è quello di BERT cased MTL su
 Hate Speech, pari a $-0.2244$.
 
-Tra gli LLM, 16 dei 24 shift sono negativi. I shift positivi sono presenti per
+Tra gli LLM, 16 dei 24 shift sono negativi. Gli shift positivi sono presenti per
 Minerva 7B in tutte le sei configurazioni e in alcuni casi isolati di Qwen 14B
 e Velvet 14B. Questi valori positivi devono essere letti insieme alle prestazioni
 assolute: le configurazioni Minerva hanno spesso Macro-F1 basse, quindi il fatto
 che il punteggio News superi quello Twitter non implica maggiore utilità pratica.
 Il peggior shift LLM è Qwen 7B Few-shot Hate Speech, pari a $-0.2178$.
+
+La Tabella~\ref{tab:domain_shift} non misura una nuova accuracy: riassume
+la differenza tra due split già valutati. Per questo la robustezza non va
+identificata con il solo delta: un valore positivo ottenuto da una configurazione
+con Macro-F1 assoluta bassa non rappresenta necessariamente un sistema migliore.
 
 \input{../results/tables/domain_shift.tex}
 
@@ -244,11 +305,21 @@ Qwen 14B, ma non rende automaticamente comparabili i costi di addestramento:
 la tabella misura latenza locale, throughput registrato da Ollama e affidabilità
 operativa, non tempo di fine-tuning o consumo energetico totale.
 
+La Tabella~\ref{tab:llm_efficiency} riporta misure operative e non una
+nuova misura di qualità. Latenza e throughput dipendono dall'hardware e dal
+runtime locale; validità, fallback e retry descrivono invece la capacità della
+pipeline di produrre output utilizzabili senza intervento aggiuntivo.
+
 \input{../results/tables/llm_efficiency.tex}
+
+La Figura~\ref{fig:ris-qualita-latenza} permette di cercare il compromesso tra
+qualità e costo di inferenza: punti più in alto sono preferibili per Macro-F1,
+mentre punti più a sinistra sono preferibili per latenza. Non rappresenta il
+costo di fine-tuning dei Transformer.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.82\textwidth]{../results/figures/quality_vs_latency.pdf}
+\includegraphics[width=0.96\textwidth]{../results/figures/quality_vs_latency.pdf}
 \caption{Qualità Macro-F1 e latenza media degli LLM per task e split.}
 \label{fig:ris-qualita-latenza}
 \end{figure}
@@ -268,12 +339,21 @@ individuali e non corretti per confronti multipli. Zero incluso nell'intervallo
 significa che la differenza osservata non è supportata da una separazione
 discriminante in quel confronto; non significa che i modelli siano identici.
 
+La Figura~\ref{fig:ris-bootstrap-forest} rende visibile il criterio usato
+nella tabella: intervalli interamente a destra dello zero favoriscono il modello
+A, mentre intervalli che attraversano zero non separano chiaramente i due
+sistemi in quel confronto individuale.
+
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.82\textwidth]{../results/figures/bootstrap_forest_plot.pdf}
+\includegraphics[width=0.94\textwidth]{../results/figures/bootstrap_forest_plot.pdf}
 \caption{Forest plot degli intervalli individuali bootstrap al 95\% e della linea di riferimento a zero.}
 \label{fig:ris-bootstrap-forest}
 \end{figure}
+
+La Tabella~\ref{tab:paired_bootstrap_ci_hs} e la Tabella~\ref{tab:paired_bootstrap_ci_stereotype}
+riportano intervalli individuali: non devono essere letti come una
+classifica globale e non sostituiscono la correzione per confronti multipli.
 
 \input{../results/tables/paired_bootstrap_ci.tex}
 
@@ -303,6 +383,11 @@ universale dei Transformer sugli LLM. La correzione Holm protegge il rischio
 di falsi positivi nella famiglia scelta, ma non risolve differenze di protocollo,
 numero di seed o architettura.
 
+La Tabella~\ref{tab:holm_mcnemar_hs} e la Tabella~\ref{tab:holm_mcnemar_stereotype} riportano la
+stessa struttura per i due task. I conteggi $b$ e $c$ sono più informativi del
+solo p-value perché mostrano la direzione delle correttezze discordanti; la
+decisione finale va però presa sul valore corretto di Holm.
+
 \input{../results/tables/holm_correction_results.tex}
 
 \section{Error analysis}
@@ -320,11 +405,16 @@ vantaggio esclusivo passa a Qwen, con 57 casi (11.40\%) contro 36 (7.20\%)
 per UmBERTo.
 
 Su News Hate Speech entrambi i modelli sbagliano in 82 casi (16.40\%),
-una quota maggiore rispetto ai 119 casi News dell'analogo Twitter (9.42\%).
+una quota maggiore rispetto ai 119 casi osservati su Test Twitter (9.42\%).
 La sovrapposizione degli errori indica che una parte dei casi rimane difficile
 indipendentemente dalla famiglia. Non prova tuttavia che un ensemble sia
 automaticamente migliore, perché la combinazione delle predizioni richiederebbe
 un protocollo separato di training o tuning.
+
+La Tabella~\ref{tab:common_error_categories} mostra la complementarità
+potenziale degli errori: le colonne ``Solo Transformer'' e ``Solo LLM'' non
+sono percentuali di accuratezza, ma conteggi di esempi in cui un solo modello
+è corretto. La colonna ``Entrambi errati'' misura invece la difficoltà condivisa.
 
 \input{../results/tables/common_error_categories.tex}
 
@@ -341,18 +431,37 @@ la differenza rispetto a ST nei falsi negativi, ma conserva pochi falsi positivi
 Qwen raggiunge il minor numero di falsi negativi tra i quattro sistemi ma
 comporta più falsi positivi.
 
-\input{../results/tables/confusion_matrices.tex}
+La Tabella~\ref{tab:confusion_matrices} fornisce la scomposizione dei
+conteggi che la figura rende visiva. FP misura falsi allarmi sulla classe
+positiva, mentre FN misura positivi non riconosciuti; la scelta tra i due errori
+ha un significato operativo diverso dalla sola Accuracy.
 
-\begin{figure}[H]
+\input{../results/tables/confusion_matrices.tex}
+\FloatBarrier
+
+Le Figure~\ref{fig:ris-confusion-matrici-tw} e~\ref{fig:ris-confusion-matrici-news}
+riuniscono le quattro figure generate separatamente per Twitter e News;
+all'interno di ogni pannello i modelli sono confrontabili perché usano lo
+stesso split e la stessa etichetta gold.
+
+\begin{figure}[htbp]
 \centering
-\begin{tabular}{cc}
-\includegraphics[width=0.46\textwidth]{../results/figures/confusion_test_tw_hs.pdf} &
-\includegraphics[width=0.46\textwidth]{../results/figures/confusion_test_tw_stereotype.pdf} \\
-\includegraphics[width=0.46\textwidth]{../results/figures/confusion_test_news_hs.pdf} &
-\includegraphics[width=0.46\textwidth]{../results/figures/confusion_test_news_stereotype.pdf}
-\end{tabular}
-\caption{Confusion matrix visive per i quattro test ufficiali, con SVM, UmBERTo ST, UmBERTo MTL e Qwen 14B.}
-\label{fig:ris-confusion-matrici}
+\includegraphics[height=0.40\textheight,keepaspectratio]{../results/figures/confusion_test_tw_hs.pdf}
+
+\vspace{0.4em}
+\includegraphics[height=0.40\textheight,keepaspectratio]{../results/figures/confusion_test_tw_stereotype.pdf}
+\caption{Confusion matrix visive su Test Twitter (Hate Speech e Stereotype) per SVM, UmBERTo ST, UmBERTo MTL e Qwen 14B.}
+\label{fig:ris-confusion-matrici-tw}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[height=0.40\textheight,keepaspectratio]{../results/figures/confusion_test_news_hs.pdf}
+
+\vspace{0.4em}
+\includegraphics[height=0.40\textheight,keepaspectratio]{../results/figures/confusion_test_news_stereotype.pdf}
+\caption{Confusion matrix visive su Test News (Hate Speech e Stereotype) per SVM, UmBERTo ST, UmBERTo MTL e Qwen 14B.}
+\label{fig:ris-confusion-matrici-news}
 \end{figure}
 
 \subsection{Combinazioni delle etichette Hate Speech/Stereotype}
@@ -369,11 +478,18 @@ Le predizioni positive congiunte sono ridotte a 37 casi per UmBERTo e 61 per
 Qwen. Il dominio News tende quindi a spostare i modelli verso combinazioni
 negative, soprattutto in presenza di una coppia $(1,1)$.
 
+La Tabella~\ref{tab:stereotype_label_combinations} separa il numero di
+casi per combinazione gold dalla correttezza della coppia completa. Le righe
+$(01)$ e $(10)$ sono quindi più sensibili a un singolo task errato; la
+Tabella~\ref{tab:stereotype_predicted_distributions} mostra invece la distribuzione delle coppie
+predette, utile per individuare bias verso $(00)$ o $(11)$.
+
 \input{../results/tables/stereotype_label_combinations.tex}
 
 \subsection{Euristiche su sarcasmo, citazioni e odio implicito}
 
-Le euristiche D2 e D4 sono riproducibili ma non sostituiscono annotazioni
+Le analisi euristiche su sarcasmo, odio implicito, citazioni, negazioni e
+ambiguità lessicale sono riproducibili ma non sostituiscono annotazioni
 umane. Su Twitter l'euristica di sarcasmo/ironia comprende 304 casi per task;
 UmBERTo identifica correttamente rispettivamente 244 casi su Hate Speech e
 251 su Stereotype, contro 219 e 226 per Qwen.
@@ -393,6 +509,12 @@ negazioni (39 contro 33). Poiché le categorie sono lessicali e possibili
 intersezioni non sono separate in questa analisi, i valori non autorizzano
 conclusioni linguistiche definitive.
 
+La Tabella~\ref{tab:implicit_sarcasm} e la Tabella~\ref{tab:quotes_negations_ambiguity}
+riportano conteggi condizionati a pattern lessicali, non categorie annotate
+manualmente. Per questo la colonna $N$ definisce il sottoinsieme analizzato e
+le colonne dei modelli vanno confrontate all'interno della stessa riga, senza
+interpretarle come stime dell'intero test.
+
 \input{../results/tables/implicit_sarcasm_analysis.tex}
 \input{../results/tables/quotes_negations_ambiguity.tex}
 
@@ -408,6 +530,12 @@ coerenti con la predizione Hate Speech. Una spiegazione può essere coerente con
 la predizione pur contenendo un ragionamento insoddisfacente; viceversa, una
 spiegazione può essere ambigua anche se il modello predice correttamente.
 La coerenza automatica non sostituisce una revisione semantica umana.
+
+La Tabella~\ref{tab:cot_reasoning_counts} riassume la distribuzione delle
+categorie, mentre la Tabella~\ref{tab:cot_reasoning_analysis} permette di controllare come l'euristica
+è stata applicata riga per riga. La distinzione tra ``ambiguous'' e
+``incoherent'' è quindi una proprietà della procedura lessicale, non una
+valutazione umana della qualità delle spiegazioni.
 
 \input{../results/tables/cot_reasoning_analysis.tex}
 

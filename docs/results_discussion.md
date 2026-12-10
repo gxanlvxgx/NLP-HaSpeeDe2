@@ -65,7 +65,7 @@ L'analisi delle coppie HS/ST mostra forti difficoltà sulle celle discordanti e 
 
 Le confusion matrix confermano questo comportamento. Su News HS, UmBERTo MTL ha 100 FN e 4 FP; UmBERTo ST ha 137 FN e 2 FP. Qwen Zero-shot ha 93 FN e 25 FP. Sul test Twitter HS, UmBERTo ST riduce i falsi positivi rispetto a SVM ma Qwen riduce i falsi negativi.
 
-Nel campione qualitativo D5, 12 delle 40 spiegazioni CoT sono coerenti con la predizione HS secondo l'euristica lessicale, 7 incoerenti, 21 ambigue e nessuna mancante.
+Nel campione qualitativo bilanciato di 40 esempi, 12 delle 40 spiegazioni CoT sono coerenti con la predizione HS secondo l'euristica lessicale, 7 incoerenti, 21 ambigue e nessuna mancante.
 
 ## 2. Discussione
 

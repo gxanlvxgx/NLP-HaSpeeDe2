@@ -18,7 +18,10 @@
   - *Obiettivo da mantenere*: confrontare i metodi per Hate Speech e Stereotype in italiano su HaSpeeDe-2, interpretando con cautela fine-tuning, prompting LLM, differenze tra Twitter e News, analisi degli errori e limiti sperimentali.
 - **F4 completato**: creato `docs/results_chapter.tex` con il capitolo Risultati; compilato in `docs/results_chapter.pdf`, 14 pagine. Il PDF è una verifica temporanea del capitolo, non il PDF finale della relazione.
   - *Correzione impaginazione tabelle*: nelle tabelle ampie sono stati introdotti acronimi leggibili (`ZS`, `FS`, `CoT`, `HS`, `ST`, `Macro-F1`, `UmB`, `Qwn`, `Gold+/-`, `Ctx warn.`) e wrapping al bordo pagina; rigenerati i frammenti LaTeX dei confronti coinvolti e ricompilato il capitolo senza `Overfull hbox`.
-  - *Figure aggiunte*: nella panoramica iniziale è stata inserita `macro_f1_heatmap.pdf`; accanto ai risultati bootstrap è stato inserito `bootstrap_forest_plot.pdf`; nella sezione delle matrici di confusione sono stati inseriti i quattro PDF `confusion_test_tw_hs.pdf`, `confusion_test_tw_stereotype.pdf`, `confusion_test_news_hs.pdf` e `confusion_test_news_stereotype.pdf`. Mantenuto `quality_vs_latency.pdf` già presente. Il PDF F4 aggiornato ha 16 pagine.
+  - *Figure aggiunte*: nella panoramica iniziale è stata inserita `macro_f1_heatmap.pdf`; accanto ai risultati bootstrap è stato inserito `bootstrap_forest_plot.pdf`; nella sezione delle matrici di confusione sono stati inseriti i quattro PDF `confusion_test_tw_hs.pdf`, `confusion_test_tw_stereotype.pdf`, `confusion_test_news_hs.pdf` e `confusion_test_news_stereotype.pdf`. Mantenuto `quality_vs_latency.pdf` già presente.
+  - *Correzione ordine float e dimensione Tabella 17*: aggiunti `\usepackage{flafter}`, `\usepackage{placeins}` (`\FloatBarrier` prima di ogni `\section` e `\subsection` e dopo `confusion_matrices.tex`) e mapping di `table*` a `table` `[htbp]` in modalità colonna singola in `docs/results_chapter.tex`, eliminando lo slittamento delle tabelle tra sottosezioni diverse; rimosso `\resizebox{\textwidth}{!}` dalla seconda tabella di `src/analyze_stereotype_combinations.py` (`tab:stereotype_predicted_distributions`) così da evitare l'ingrandimento anomalo rispetto alle altre tabelle; separate le figure delle matrici di confusione Twitter e News con caption dedicate e ridotta `quality_vs_latency.pdf` a `0.96\textwidth`. Ricompilato `docs/results_chapter.pdf` (24 pagine, 0 `Overfull \hbox`, 0 riferimenti indefiniti).
+  - *Rimozione codici interni di processo*: sostituiti i riferimenti interni (`D2`, `D4`, `D5`) e i rimandi generici (`dello stesso frammento`, `tabella analoga`, ecc.) in `docs/results_chapter.tex`, `src/analyze_cot_reasoning.py` (`results/tables/cot_reasoning_analysis.tex`), `docs/results_discussion.tex` e `docs/results_discussion.md` con descrizioni esplicite e riferimenti incrociati LaTeX (`\ref{...}`).
+  - *Revisione interpretativa*: aggiunte frasi di lettura per le tabelle di confronto fine-tuning/prompting, SOTA, scaling, prompting, specializzazione, ST/MTL, preprocessing, domain shift, efficienza, bootstrap, Holm, errori comuni, confusion matrix, combinazioni HS/ST, euristiche linguistiche e CoT. Le figure principali sono state portate al 92--96% della larghezza utile.
 - **ULTIMO PASSO COMPLETATO**: `[x] E6 — Documentare i risultati principali`
   - *Output prodotti*: `docs/results_discussion.md`, `docs/results_discussion.tex`
   - *Risultato*: bozza completa delle sezioni Results e Discussion con prestazioni, statistica, letteratura, error analysis e limiti.
@@ -438,6 +441,15 @@ nomenclatura delle tabelle e interpretazione dei risultati con gli artefatti gi�
 verificati. Le bozze analitiche esistenti sono materiale sorgente, non capitoli
 finali da copiare senza revisione.
 
+**Regola di leggibilità esterna (obbligatoria per tutti i capitoli F1--F6)**:
+non inserire mai nel testo della relazione o nelle caption LaTeX i codici
+interni di processo (`A1..A4`, `B1..B5`, `C1..C10`, `D1..D6`, `E1..E7`, `F1..F6`)
+né termini di lavorazione interna (`frammento`, `script`, `report JSON`, ecc.).
+Sostituirli sempre con nomi descrittivi comprensibili a un lettore esterno
+(es. *analisi multi-seed*, *test di McNemar con correzione di Holm-Bonferroni*,
+*campione qualitativo bilanciato di 40 esempi*, *analisi euristica su sarcasmo e
+odio implicito*) e usare riferimenti incrociati LaTeX espliciti (`\ref{...}`).
+
 ### [ ] F1 — Scrivere l'Introduzione
 - **STATO**: IN ATTESA; verrà scritto dopo Risultati e Metodologia.
 - **CONTENUTO PREVISTO**: contesto del rilevamento automatico di Hate Speech e stereotipi in italiano; problema affrontato; obiettivo e contributi del progetto; panoramica della relazione.
@@ -454,7 +466,7 @@ finali da copiare senza revisione.
 - **VINCOLO**: distinguere chiaramente run singole LLM e risultati multi-seed Transformer; non selezionare configurazioni dai test.
 
 ### [x] F4 — Scrivere i Risultati
-- **STATO**: COMPLETATO. Il capitolo sorgente è `docs/results_chapter.tex` e la verifica PDF è `docs/results_chapter.pdf` (14 pagine).
+- **STATO**: COMPLETATO. Il capitolo sorgente è `docs/results_chapter.tex` e la verifica PDF è `docs/results_chapter.pdf` (24 pagine).
 - **CONTENUTO PREVISTO**: aggregazione dei risultati, confronto fine-tuning/prompting, domain shift, analisi statistica e analisi degli errori, con tabelle e figure pertinenti.
 - **FONTI DATI**: gli output verificati in `results/tables/`, `results/figures/` e la legenda `docs/table_legend.md`.
 - **VINCOLO**: separare risultati osservati, interpretazione e limiti; i confronti cross-famiglia restano descrittivi quando manca un test statistico appropriato.
