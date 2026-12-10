@@ -82,9 +82,10 @@ def format_latex_intervals(intervals):
     tables = []
     for task, (task_label, table_label) in TASK_LABELS.items():
         lines = [
-            r"\begin{table*}[t]",
+            r"\begin{table*}[H]",
             r"\centering",
-            r"\small",
+            r"\scriptsize",
+            r"\setlength{\tabcolsep}{3pt}",
             r"\begin{tabular}{lp{5.4cm}rrr}",
             r"\toprule",
             r"\textbf{Split} & \textbf{Comparison} & "
