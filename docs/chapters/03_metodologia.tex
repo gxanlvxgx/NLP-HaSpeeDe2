@@ -1,6 +1,3 @@
-% Capitolo 3: da includere con \input{chapters/03_metodologia}
-% La sezione principale Metodologia è definita in relazione.tex.
-
 \subsection{Il benchmark HaSpeeDe-2 e la definizione dei task}
 \label{sec:benchmark}
 
@@ -39,8 +36,6 @@ La composizione finale del dataset è riportata nella Tabella~\ref{tab:dataset-c
 
 \begin{table}[H]
 \centering
-\caption{Composizione finale degli insiemi di dati e percentuali di etichette positive.}
-\label{tab:dataset-composition}
 \begin{tabular}{lrrr}
 \toprule
 Insieme & Campioni & HS positivi & ST positivi \\
@@ -53,6 +48,8 @@ Test News & 500 & 36,20\% & 35,00\% \\
 \textbf{Totale} & \textbf{8.546} & -- & -- \\
 \bottomrule
 \end{tabular}
+\caption{Composizione finale degli insiemi di dati e percentuali di etichette positive.}
+\label{tab:dataset-composition}
 \end{table}
 
 I due test set ufficiali sono stati mantenuti invariati, preservando anche gli eventuali duplicati interni, al fine di mantenere la comparabilità con i risultati della competizione originale.
@@ -78,8 +75,6 @@ Il parametro di regolarizzazione $C$ è stato selezionato mediante cross-validat
 
 \begin{table}[H]
 \centering
-\caption{Configurazione della baseline TF-IDF e SVM.}
-\label{tab:svm-config}
 \begin{tabular}{ll}
 \toprule
 Parametro & Configurazione \\
@@ -95,6 +90,8 @@ $C$ ottimale (ST) & 0,1 \\
 Random seed & 42 \\
 \bottomrule
 \end{tabular}
+\caption{Configurazione della baseline TF-IDF e SVM.}
+\label{tab:svm-config}
 \end{table}
 
 Per entrambi i task, il valore ottimale di $C$ è risultato pari a 0,1, selezionato sulla base della Macro-F1 media ottenuta durante la cross-validation. Le configurazioni selezionate sono state successivamente addestrate sull'intero training set e valutate sul validation set e sui due test set ufficiali, senza ulteriori aggiornamenti dei parametri.
@@ -167,8 +164,6 @@ Per garantire una maggiore robustezza dei risultati rispetto alla casualità del
 
 \begin{table}[H]
 \centering
-\caption{Numero di addestramenti dei Transformer per configurazione.}
-\label{tab:transformer-runs}
 \begin{tabular}{lrrr}
 \toprule
 Configurazione & Modelli & Seed & Addestramenti \\
@@ -181,6 +176,8 @@ Multi-Task con preprocessing & 1 & 3 & 3 \\
 \textbf{Totale} & & & \textbf{30} \\
 \bottomrule
 \end{tabular}
+\caption{Numero di addestramenti dei Transformer per configurazione.}
+\label{tab:transformer-runs}
 \end{table}
 
 Il confronto tra Single-Task e Multi-Task Learning consente di valutare empiricamente l'effetto dell'apprendimento congiunto sulle prestazioni dei singoli task, sulla stabilità degli addestramenti e sulla capacità di generalizzazione inter-dominio. L'ulteriore configurazione Multi-Task con preprocessing è descritta nella sezione successiva.
@@ -207,8 +204,6 @@ Sono stati preservati caratteri maiuscoli e minuscoli, accenti, numeri ed emoji,
 Un esempio illustrativo della procedura è riportato nella Tabella~\ref{tab:preprocess-examples}.
 \begin{table}[H]
 \centering
-\caption{Esempi illustrativi delle trasformazioni di preprocessing.}
-\label{tab:preprocess-examples}
 \begin{tabular}{ll}
 \toprule
 Testo originale & Testo normalizzato \\
@@ -220,6 +215,8 @@ Testo originale & Testo normalizzato \\
 \texttt{Ma davvero????} & \texttt{Ma davvero??} \\
 \bottomrule
 \end{tabular}
+\caption{Esempi illustrativi delle trasformazioni di preprocessing.}
+\label{tab:preprocess-examples}
 \end{table}
 
 Il confronto sperimentale è stato effettuato tra due configurazioni della medesima architettura:
@@ -245,8 +242,6 @@ Sono stati selezionati quattro LLM, considerando due principali dimensioni di co
 
 \begin{table}[H]
 \centering
-\caption{Large Language Models considerati nel confronto sperimentale.}
-\label{tab:llm-models}
 \begin{tabular}{lll}
 \toprule
 Modello & Parametri nominali & Orientamento linguistico \\
@@ -257,6 +252,8 @@ Minerva 7B & 7 miliardi & Italiano \\
 Velvet 14B & 14 miliardi & Orientato all'italiano \\
 \bottomrule
 \end{tabular}
+\caption{Large Language Models considerati nel confronto sperimentale.}
+\label{tab:llm-models}
 \end{table}
 
 L'impiego di due modelli appartenenti alla famiglia Qwen permette di analizzare l'effetto dell'aumento del numero di parametri (\textit{model scaling}), mantenendo la stessa famiglia architetturale. L'introduzione di Minerva e Velvet consente invece di esplorare le prestazioni di modelli maggiormente orientati alla lingua italiana rispetto a modelli multilingue di dimensioni comparabili.
@@ -284,8 +281,6 @@ Gli esempi dimostrativi sono stati selezionati esclusivamente dal training set, 
 
 \begin{table}[H]
 \centering
-\caption{Identificativi ed etichette dei quattro esempi dimostrativi.}
-\label{tab:demonstrations}
 \begin{tabular}{rrrr}
 \toprule
 Esempio & ID & HS & ST \\
@@ -296,6 +291,8 @@ Esempio & ID & HS & ST \\
 4 & 8029 & 1 & 1 \\
 \bottomrule
 \end{tabular}
+\caption{Identificativi ed etichette dei quattro esempi dimostrativi.}
+\label{tab:demonstrations}
 \end{table}
 
 La selezione e l'ordine degli esempi sono stati mantenuti invariati per tutti i modelli e gli insiemi di valutazione, evitando che eventuali differenze nelle prestazioni fossero influenzate dalla scelta di dimostrazioni differenti.
@@ -351,8 +348,6 @@ L'addestramento è stato effettuato utilizzando l'ottimizzatore AdamW, con un le
 
 \begin{table}[H]
 \centering
-\caption{Iperparametri del fine-tuning supervisionato.}
-\label{tab:training-hyperparameters}
 \begin{tabular}{ll}
 \toprule
 Iperparametro & Valore \\
@@ -369,6 +364,8 @@ Random seed & 42, 123, 999 \\
 Precisione di addestramento & Mixed precision FP16 \\
 \bottomrule
 \end{tabular}
+\caption{Iperparametri del fine-tuning supervisionato.}
+\label{tab:training-hyperparameters}
 \end{table}
 
 Per limitare il rischio di overfitting, è stato utilizzato un meccanismo di early stopping basato sulle prestazioni ottenute sul validation set.
@@ -383,8 +380,6 @@ Per gli esperimenti basati sul prompting è stata adottata una configurazione di
 
 \begin{table}[H]
 \centering
-\caption{Parametri di inferenza degli LLM.}
-\label{tab:llm-inference}
 \begin{tabular}{ll}
 \toprule
 Parametro & Valore \\
@@ -400,6 +395,8 @@ Tentativi massimi & 3 \\
 Quantizzazione & Q4\_K\_M \\
 \bottomrule
 \end{tabular}
+\caption{Parametri di inferenza degli LLM.}
+\label{tab:llm-inference}
 \end{table}
 
 Questa configurazione è stata mantenuta invariata durante tutti gli esperimenti, allo scopo di rendere il confronto tra modelli e strategie di prompting il più controllato possibile. L'utilizzo del greedy decoding riduce la variabilità legata alla generazione, pur non garantendo necessariamente una riproducibilità numerica assoluta tra differenti ambienti hardware e software.

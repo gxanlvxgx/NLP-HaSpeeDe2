@@ -30,3 +30,15 @@ results/predictions/
 *.log
 
 *.joblib
+
+# LaTeX: generated files for the final report
+/docs/relazione.aux
+/docs/relazione.bbl
+/docs/relazione.blg
+/docs/relazione.fdb_latexmk
+/docs/relazione.fls
+/docs/relazione.out
+/docs/relazione.toc
+/docs/relazione.log
+/docs/relazione.pdf
+/docs/relazione.synctex.gz
