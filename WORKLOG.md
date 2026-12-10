@@ -438,33 +438,33 @@ nomenclatura delle tabelle e interpretazione dei risultati con gli artefatti gi�
 verificati. Le bozze analitiche esistenti sono materiale sorgente, non capitoli
 finali da copiare senza revisione.
 
-### [ ] F1 — Scrivere l'Introduzione
-- **STATO**: IN ATTESA; verrà scritto dopo Risultati e Metodologia.
+### [x] F1 — Scrivere l'Introduzione
+- **STATO**: STESURA COMPLETATA; `docs/chapters/01_introduzione.tex`, con sei domande di ricerca. Da revisionare insieme alla relazione finale.
 - **CONTENUTO PREVISTO**: contesto del rilevamento automatico di Hate Speech e stereotipi in italiano; problema affrontato; obiettivo e contributi del progetto; panoramica della relazione.
 - **VINCOLO**: introdurre il confronto tra sistemi supervisionati e LLM senza anticipare come universali risultati validi solo per task o dominio specifici.
 
-### [ ] F2 — Scrivere lo Stato dell'arte
-- **STATO**: IN ATTESA DI F4; verrà scritto dopo Metodologia.
+### [x] F2 — Scrivere lo Stato dell'arte
+- **STATO**: STESURA COMPLETATA; `docs/chapters/02_stato_arte.tex`. Bibliografia della relazione in `docs/references_relazione.bib`.
 - **CONTENUTO PREVISTO**: HaSpeeDe-2/EVALITA, approcci supervisionati e Transformer italiani, prompting di LLM, risultati correlati e limiti di confrontabilità.
 - **FONTI**: citare `docs/references.bib` e riusare criticamente la ricognizione `docs/sota_evalita2020.md`.
 
-### [ ] F3 — Scrivere la Metodologia
-- **STATO**: DA INIZIARE; prossimo passo, dopo il completamento di F4.
+### [x] F3 — Scrivere la Metodologia
+- **STATO**: STESURA COMPLETATA; `docs/chapters/03_metodologia.tex`, otto sottosezioni. Da sintetizzare dopo l'integrazione dei risultati.
 - **CONTENUTO PREVISTO**: dataset e split; definizione dei task; modelli, seed e prompting; metriche; protocolli di selezione su validation; analisi statistica ed error analysis.
 - **VINCOLO**: distinguere chiaramente run singole LLM e risultati multi-seed Transformer; non selezionare configurazioni dai test.
 
-### [x] F4 — Scrivere i Risultati
-- **STATO**: COMPLETATO. Il capitolo sorgente è `docs/results_chapter.tex` e la verifica PDF è `docs/results_chapter.pdf` (14 pagine).
+### [ ] F4 — Scrivere i Risultati
+- **STATO**: BOZZA ANALITICA COMPLETATA; integrazione e sintesi in corso a cura di Kevin. `docs/results_chapter.tex` è il sorgente di riferimento; `docs/results_chapter.pdf` è una versione precedente. Il capitolo definitivo va inserito in `docs/chapters/04_risultati.tex`.
 - **CONTENUTO PREVISTO**: aggregazione dei risultati, confronto fine-tuning/prompting, domain shift, analisi statistica e analisi degli errori, con tabelle e figure pertinenti.
 - **FONTI DATI**: gli output verificati in `results/tables/`, `results/figures/` e la legenda `docs/table_legend.md`.
 - **VINCOLO**: separare risultati osservati, interpretazione e limiti; i confronti cross-famiglia restano descrittivi quando manca un test statistico appropriato.
 
 ### [ ] F5 — Scrivere le Conclusioni
-- **STATO**: IN ATTESA dei capitoli precedenti; verrà scritto per ultimo, dopo aver sintetizzato i risultati ottenuti.
+- **STATO**: IN ATTESA dei risultati definitivi; a cura di Kevin, in `docs/chapters/05_conclusioni.tex`. Rispondere alle sei domande di ricerca del capitolo 1.
 - **CONTENUTO PREVISTO**: risposte alle domande di ricerca, implicazioni pratiche circoscritte ai dati, limiti e sviluppi futuri.
 
 ### [ ] F6 — Assemblare e verificare la relazione completa
-- **STATO**: IN ATTESA DI F1-F5.
+- **STATO**: STRUTTURA COMPLETATA (`docs/relazione.tex`); mancano capitoli 4 e 5 definitivi e abstract. La compilazione presente nell'archivio è parziale (17 pagine). Revisione e sintesi finale congiunta.
 - **CONTENUTO PREVISTO**: sorgente LaTeX unico, bibliografia e riferimenti incrociati; controllo di compilazione, coerenza, lunghezza superiore a 10 pagine e uniformità di tabelle/caption.
 - **PDF**: generare e conservare il PDF finale solo dopo l'assemblaggio; i PDF dei singoli capitoli sono verifiche temporanee.
 
@@ -497,3 +497,12 @@ finali da copiare senza revisione.
 - Distinguere significatività statistica e rilevanza pratica.
 - Non attribuire causalità a semplici differenze osservate.
 - Documentare le limitazioni del protocollo sperimentale.
+
+
+## Aggiornamento finale della struttura (10 dicembre 2026)
+
+- Correzioni precedenti documentate in `docs/code_corrections.md`.
+- Verificati nuovamente 29 test unitari, 129 TSV di predizioni e 204 valori Macro-F1; tutti coerenti con i report JSON. I 36 manifest LLM coincidono con le rispettive configurazioni.
+- `README.md` documenta come orientarsi e riprodurre le analisi senza riaddestrare i modelli.
+- Il vecchio script McNemar per Llama è conservato in `legacy/` e non appartiene alla pipeline definitiva.
+- La relazione finale utilizza `docs/relazione.tex` e `docs/references_relazione.bib`; le bozze del capitolo 4 restano disponibili fino al completamento del lavoro di Kevin.
