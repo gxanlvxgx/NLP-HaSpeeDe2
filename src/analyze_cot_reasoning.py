@@ -179,7 +179,7 @@ def main():
     tex_path = TABLES_DIR / "cot_reasoning_analysis.tex"
     tex_lines = [
         "% D6 - Coerenza delle spiegazioni CoT",
-        r"\begin{table}[t]",
+        r"\begin{table}[H]",
         r"\centering",
         r"\begin{tabular}{lr}",
         r"\toprule",
