@@ -259,7 +259,6 @@ def main():
         r"\begin{table*}[t]",
         r"\centering",
         r"\small",
-        r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{llrrrrr}",
         r"\toprule",
         r"\textbf{Split} & \textbf{Modello} & \textbf{00} & "
@@ -273,7 +272,7 @@ def main():
         )
     tex_lines.extend([
         r"\bottomrule",
-        r"\end{tabular}}",
+        r"\end{tabular}",
         r"\caption{Distribuzione delle coppie predette nell'ordine Hate Speech/Stereotype (00=0/0, 01=0/1, 10=1/0, 11=1/1).}",
         r"\label{tab:stereotype_predicted_distributions}",
         r"\end{table*}",

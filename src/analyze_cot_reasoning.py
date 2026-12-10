@@ -191,7 +191,7 @@ def main():
     tex_lines.extend([
         r"\bottomrule",
         r"\end{tabular}",
-        r"\caption{Conteggi della coerenza euristica nel campione D5.}",
+        r"\caption{Conteggi della coerenza euristica nel campione bilanciato di 40 esempi.}",
         r"\label{tab:cot_reasoning_counts}",
         r"\end{table}",
         "",
@@ -221,7 +221,7 @@ def main():
     tex_lines.extend([
         r"\bottomrule",
         r"\end{tabular}}",
-        r"\caption{Coerenza euristica delle spiegazioni CoT nel campione D5; le coppie sono nell'ordine Hate Speech/Stereotype.}",
+        r"\caption{Coerenza euristica delle spiegazioni CoT nel campione bilanciato di 40 esempi; le coppie sono nell'ordine Hate Speech/Stereotype.}",
         r"\label{tab:cot_reasoning_analysis}",
         r"\end{table*}",
         "",
