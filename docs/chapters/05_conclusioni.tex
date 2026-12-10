@@ -1,1 +1,56 @@
-% Risposte alle domande di ricerca; limitazioni; conclusioni.
+% Capitolo 5 -- Conclusioni
+% Incluso da relazione.tex: la numerazione delle sottosezioni è automatica.
+
+\subsection{Sintesi dei risultati e risposte alle domande di ricerca}
+
+Il presente lavoro ha analizzato l'efficacia di differenti metodologie per il riconoscimento automatico del linguaggio d'odio e degli stereotipi in lingua italiana. I risultati sperimentali mostrano come nessuno degli approcci considerati risulti sistematicamente superiore agli altri, evidenziando vantaggi e limitazioni differenti in funzione del task e del dominio testuale.
+
+\paragraph{RQ1 -- Fine-Tuning vs Prompting.} I Transformer sottoposti a fine-tuning supervisionato ottengono complessivamente le migliori prestazioni nel dominio dei tweet, evidenziando i vantaggi della specializzazione sul task. Tuttavia, Qwen 2.5 14B nella configurazione Zero-shot emerge come una valida alternativa, soprattutto nel dominio giornalistico, raggiungendo il migliore risultato osservato nel riconoscimento degli stereotipi sui titoli di giornale, con una Macro-F1 pari a 0,7426. Anche la baseline SVM mantiene prestazioni competitive, dimostrando come una maggiore complessità architetturale non garantisca necessariamente risultati migliori.
+
+\paragraph{RQ2 -- Single-Task vs Multi-Task Learning.} L'apprendimento congiunto può favorire le prestazioni e la stabilità dei modelli, sebbene i benefici dipendano dall'architettura e dal task considerato. Il risultato più rilevante riguarda UmBERTo nel riconoscimento dell'Hate Speech sui titoli di giornale, dove il passaggio dalla configurazione Single-Task a quella Multi-Task determina un incremento della Macro-F1 media da 0,6535 a 0,7357, accompagnato da una riduzione della variabilità tra i seed.
+
+\paragraph{RQ3 -- Configurazione degli LLM: dimensione, specializzazione linguistica e prompting.} Il confronto tra le due varianti di Qwen evidenzia un beneficio complessivo derivante dall'utilizzo del modello di dimensioni maggiori. Per quanto riguarda la specializzazione linguistica, i risultati mostrano come i modelli generalisti multilingue della famiglia Qwen risultino complessivamente più competitivi rispetto ai modelli orientati alla lingua italiana, Minerva e Velvet, anche a parità approssimativa di numero di parametri. La specializzazione linguistica non costituisce pertanto una garanzia di superiorità nei task considerati. Tale osservazione deve tuttavia essere interpretata considerando le differenze nei dati di pre-addestramento, nelle architetture e nelle procedure di addestramento dei modelli. Anche l'efficacia delle strategie di prompting risulta dipendente dal modello: mentre Qwen ottiene risultati competitivi mediante Zero-shot, Minerva beneficia sensibilmente dell'introduzione degli esempi dimostrativi e della generazione di spiegazioni attraverso Chain-of-Thought.
+
+\paragraph{RQ4 -- Preprocessing.} La normalizzazione dei testi social non produce miglioramenti sistematici. Il confronto diretto tra le configurazioni Multi-Task di UmBERTo evidenzia variazioni contenute nel dominio dei tweet e un peggioramento più marcato nel dominio giornalistico. Gli intervalli bootstrap individuali supportano quest'ultima osservazione, suggerendo la necessità di valutare attentamente l'applicabilità delle procedure di preprocessing a domini differenti.
+
+\paragraph{RQ5 -- Generalizzazione inter-dominio.} Il passaggio dai tweet ai titoli di giornale rappresenta una difficoltà per i Transformer supervisionati. Alcune configurazioni degli LLM, così come la baseline tradizionale, mostrano invece una maggiore capacità di mantenere le proprie prestazioni. La generalizzazione risulta pertanto influenzata non soltanto dalla complessità del modello, ma anche dal paradigma di apprendimento e dalle caratteristiche dei dati.
+
+\paragraph{RQ6 -- Efficienza computazionale.} L'aumento delle dimensioni degli LLM comporta un incremento dei tempi di inferenza nell'ambiente hardware considerato. Anche il Chain-of-Thought introduce un costo computazionale aggiuntivo, senza garantire miglioramenti sistematici delle prestazioni. In particolare, Qwen 14B Zero-shot rappresenta un compromesso favorevole tra qualità della classificazione, affidabilità delle risposte e costo computazionale rispetto alle configurazioni più elaborate dello stesso modello.
+
+Nel complesso, le evidenze raccolte suggeriscono che la scelta della metodologia debba essere guidata dalle caratteristiche del problema applicativo, dalla disponibilità di dati annotati e dalle risorse computazionali disponibili, piuttosto che esclusivamente dalla dimensione, dalla specializzazione linguistica o dalla complessità del modello.
+
+\subsection{Limitazioni dello studio}
+
+Nonostante l'ampiezza della campagna sperimentale, il presente lavoro presenta alcune limitazioni che devono essere considerate nell'interpretazione dei risultati.
+
+In primo luogo, l'analisi è circoscritta a un singolo benchmark, caratterizzato da specifici gruppi bersaglio e domini testuali. I risultati ottenuti non possono pertanto essere generalizzati direttamente ad altre tipologie di linguaggio d'odio o ad altri contesti linguistici.
+
+Per quanto riguarda gli LLM, il confronto tra modelli multilingue e modelli orientati all'italiano non consente di isolare completamente l'effetto della specializzazione linguistica, poiché intervengono ulteriori fattori, quali l'architettura, i corpora di pre-addestramento e le procedure di ottimizzazione. Inoltre, l'utilizzo di modelli quantizzati e i vincoli hardware possono influenzare sia le prestazioni sia i tempi di inferenza.
+
+La valutazione delle strategie di prompting è stata condotta utilizzando una formulazione fissa delle istruzioni e un unico insieme di quattro esempi dimostrativi. Non è stata quindi analizzata la sensibilità dei risultati a differenti formulazioni dei prompt o selezioni degli esempi. Analogamente, mentre gli esperimenti supervisionati sono stati ripetuti utilizzando tre seed, per ciascuna configurazione LLM è stata effettuata una singola esecuzione.
+
+Non è inoltre possibile escludere un'eventuale presenza dei testi del benchmark nei corpora di pre-addestramento dei modelli linguistici. I controlli di integrità effettuati garantiscono la separazione degli insiemi utilizzati nel protocollo definitivo, ma non eliminano la possibile contaminazione durante il pre-addestramento né la precedente esposizione ai test nelle fasi preliminari del progetto.
+
+Infine, l'analisi qualitativa degli errori si basa su un campione limitato di osservazioni e ha carattere esplorativo. Le interpretazioni proposte consentono di individuare fenomeni linguistici rilevanti, ma non di stimarne la frequenza nell'intero corpus o di stabilire con certezza i meccanismi responsabili delle decisioni dei modelli.
+
+\subsection{Considerazioni finali e sviluppi futuri}
+
+Il confronto sperimentale condotto conferma la rilevanza del fine-tuning supervisionato nei problemi di classificazione testuale, anche in presenza di modelli linguistici generativi di dimensioni significativamente maggiori. La possibilità di adattare direttamente le rappresentazioni contestuali alle caratteristiche del problema consente ai Transformer supervisionati di ottenere prestazioni particolarmente competitive nel dominio di addestramento. Gli LLM rappresentano tuttavia un'alternativa flessibile, soprattutto nei contesti in cui la disponibilità di dati annotati è limitata o le caratteristiche dei testi differiscono da quelle osservate durante l'addestramento dei classificatori.
+
+Un'ulteriore evidenza riguarda il rapporto tra specializzazione e generalizzazione. Da un lato, il Multi-Task Learning mostra come la condivisione delle rappresentazioni tra problemi semanticamente correlati possa migliorare la capacità di generalizzazione. Dall'altro, il confronto tra Qwen, Minerva e Velvet evidenzia come la specializzazione linguistica non costituisca necessariamente un vantaggio rispetto alle capacità acquisite da modelli generalisti multilingue. Analogamente, i risultati della baseline SVM confermano l'importanza di includere approcci tradizionali nella valutazione, evitando di assumere a priori la superiorità delle architetture più complesse.
+
+Anche il confronto tra le strategie di prompting suggerisce che una maggiore quantità di informazioni fornite nel contesto o la generazione di spiegazioni intermedie non comportino necessariamente una classificazione più accurata. L'efficacia di tali strategie dipende dalle caratteristiche del modello e deve essere valutata considerando anche l'affidabilità delle risposte e il costo computazionale. L'analisi qualitativa degli errori evidenzia inoltre la persistenza di difficoltà legate alla comprensione dell'odio implicito, degli stereotipi, del sarcasmo e dell'intento comunicativo, indipendentemente dal paradigma adottato.
+
+Alla luce di queste osservazioni, possibili sviluppi futuri del lavoro riguardano:
+
+\begin{itemize}
+    \item L'estensione della valutazione ad altri benchmark, gruppi bersaglio e domini testuali, per verificare la generalizzabilità delle evidenze raccolte.
+    \item L'analisi sistematica della sensibilità degli LLM alla formulazione dei prompt, al numero e alla selezione degli esempi dimostrativi.
+    \item Il confronto tra differenti livelli di quantizzazione, per approfondire il compromesso tra prestazioni e risorse computazionali.
+    \item L'esplorazione di approcci ibridi, nei quali classificatori supervisionati efficienti vengano affiancati da modelli generativi per l'analisi dei casi maggiormente ambigui.
+    \item L'ampliamento dell'analisi linguistica degli errori, attraverso una valutazione sistematica dei fenomeni semantici e pragmatici che influenzano le decisioni dei modelli.
+\end{itemize}
+
+In conclusione, il progetto mostra come il riconoscimento automatico del linguaggio d'odio e degli stereotipi non possa essere ricondotto esclusivamente alla scelta del modello con il maggior numero di parametri o con il migliore punteggio aggregato. La selezione della metodologia richiede una valutazione congiunta delle prestazioni, della robustezza, della capacità di generalizzazione e dell'efficienza computazionale.
+
+Il fine-tuning supervisionato e il prompting rappresentano pertanto due paradigmi con caratteristiche e potenzialità differenti, la cui efficacia deve essere interpretata in relazione alle specifiche esigenze del problema applicativo.
