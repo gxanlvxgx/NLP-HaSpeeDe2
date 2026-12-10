@@ -1,1 +1,41 @@
-% Contesto e motivazioni; obiettivi e domande di ricerca; organizzazione del lavoro.
+% Capitolo 1 -- Introduzione
+% Incluso da relazione.tex: la numerazione delle sottosezioni è automatica.
+
+\subsection{Contesto e motivazioni}
+
+La crescente diffusione delle piattaforme digitali e dei social media ha favorito la produzione e la circolazione di contenuti caratterizzati da linguaggio d'odio e rappresentazioni stereotipate. La quantità di informazioni generate quotidianamente rende complessa la loro identificazione manuale, motivando lo sviluppo di sistemi automatici basati su tecniche di Natural Language Processing (NLP).
+
+Negli ultimi anni, l'evoluzione dei modelli linguistici ha introdotto differenti paradigmi per affrontare problemi di classificazione testuale. Accanto agli approcci tradizionali di Machine Learning, il fine-tuning supervisionato dei Transformer ha permesso di sfruttare rappresentazioni contestuali adattate a specifici problemi. Più recentemente, la diffusione dei Large Language Models ha reso possibile affrontare gli stessi problemi mediante istruzioni ed esempi forniti direttamente nel contesto di input, senza aggiornare i parametri del modello.
+
+La disponibilità di queste metodologie solleva una questione centrale: in quale misura un modello linguistico generativo, utilizzato attraverso strategie di prompting, può rappresentare una valida alternativa a un modello supervisionato specificamente addestrato per il problema considerato?
+
+A partire da tale interrogativo, il presente progetto propone uno studio comparativo sul riconoscimento automatico del linguaggio d'odio e degli stereotipi in lingua italiana, considerando non soltanto le prestazioni di classificazione, ma anche la capacità di generalizzazione, la robustezza sperimentale e l'efficienza computazionale.
+
+\subsection{Obiettivi e domande di ricerca}
+
+L'obiettivo principale del progetto è valutare comparativamente l'efficacia di differenti approcci al riconoscimento automatico del linguaggio d'odio e degli stereotipi in lingua italiana, utilizzando il benchmark HaSpeeDe-2 di EVALITA 2020.
+
+Il confronto integra due paradigmi di apprendimento: il fine-tuning supervisionato di modelli Transformer pre-addestrati e l'utilizzo di Large Language Models mediante strategie di prompting. A questi si affianca una baseline basata su TF-IDF e Support Vector Machine, introdotta come riferimento per valutare il beneficio derivante dall'impiego di architetture più complesse.
+
+A partire da tale obiettivo, sono state formulate le seguenti domande di ricerca:
+
+\begin{itemize}
+    \item \textbf{RQ1 -- Fine-Tuning vs Prompting:} in quale misura gli LLM utilizzati mediante prompting risultano competitivi rispetto ai Transformer sottoposti a fine-tuning supervisionato e alla baseline tradizionale?
+    \item \textbf{RQ2 -- Single-Task vs Multi-Task Learning:} l'apprendimento congiunto del linguaggio d'odio e degli stereotipi favorisce le prestazioni e la stabilità dei modelli rispetto alla classificazione indipendente?
+    \item \textbf{RQ3 -- Configurazione degli LLM:} come variano le prestazioni al variare delle strategie di prompting, della dimensione e dell'orientamento linguistico dei modelli?
+    \item \textbf{RQ4 -- Preprocessing:} quale effetto produce la normalizzazione dei testi social sulle prestazioni di classificazione?
+    \item \textbf{RQ5 -- Generalizzazione inter-dominio:} in quale misura i differenti approcci mantengono le proprie capacità di classificazione nel passaggio dai tweet ai titoli di giornale?
+    \item \textbf{RQ6 -- Efficienza computazionale:} quale compromesso emerge tra prestazioni di classificazione, tempi di inferenza e affidabilità delle risposte generate dagli LLM?
+\end{itemize}
+
+L'analisi quantitativa è affiancata da procedure statistiche e da un approfondimento qualitativo degli errori, con l'obiettivo di comprendere non soltanto l'entità delle differenze osservate, ma anche i fenomeni linguistici che caratterizzano i successi e le limitazioni dei modelli considerati.
+
+\subsection{Organizzazione del lavoro}
+
+La relazione è organizzata in cinque capitoli. A seguito della presente introduzione, il Capitolo 2 presenta lo stato dell'arte, inquadrando il problema del riconoscimento automatico del linguaggio d'odio e degli stereotipi nel contesto della letteratura scientifica.
+
+Il Capitolo 3 descrive la metodologia adottata, comprendendo la preparazione del dataset, le architetture implementate, le strategie di prompting e il protocollo sperimentale.
+
+Il Capitolo 4 presenta e discute i risultati ottenuti, integrando il confronto quantitativo delle prestazioni con l'analisi statistica e l'analisi qualitativa degli errori.
+
+Infine, il Capitolo 5 sintetizza le principali evidenze sperimentali, risponde alle domande di ricerca e discute le limitazioni del lavoro e le possibili direzioni future.
